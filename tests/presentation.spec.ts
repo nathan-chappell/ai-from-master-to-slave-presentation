@@ -72,34 +72,30 @@ test("wheel gesture moves exactly one section and permits the next gesture", asy
   await expect(page).toHaveURL(/#history$/);
 });
 
-test("sigmoid sliders cover positive, negative, zero, and reset states", async ({
+test("approximation starts with the band and builds adjustable sigmoid steps", async ({
   page,
 }) => {
-  const input = async (id: string, value: string) =>
-    page.locator(id).evaluate((el, v) => {
-      (el as HTMLInputElement).value = v;
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-    }, value);
-  const curve = () =>
-    page.locator("#approx-chart path").last().getAttribute("d");
+  await expect(page.locator('[data-step="band"]')).toBeVisible();
+  await expect(page.locator(".theorem")).toBeHidden();
+  await expect(page.locator("#sigmoid-sum")).toHaveCount(0);
+  await page.locator('[data-approx="sigmoid"]').click();
+  await expect(page.locator("#approx-band")).toBeVisible();
+  await expect(page.locator(".sigmoid-piece")).toHaveCount(8);
+  await expect(page.locator("#approx-staircase")).toBeVisible();
+  const curve = () => page.locator("#sigmoid-sum").getAttribute("d");
   const initial = await curve();
-  await input("#sigmoid-a", "4");
+  await page.locator("#sigmoid-sharpness").evaluate((el) => {
+    (el as HTMLInputElement).value = "1";
+    el.dispatchEvent(new Event("input"));
+  });
   expect(await curve()).not.toBe(initial);
-  await input("#sigmoid-b", "2");
-  await expect(page.locator("#approx-error")).toContainText("−b/a = -0.50");
-  await input("#sigmoid-a", "-2");
-  await expect(page.locator("#approx-error")).toContainText("−b/a = 1.00");
-  await input("#sigmoid-a", "0");
-  await expect(page.locator("#approx-error")).toContainText(
-    "curve is constant",
-  );
-  await expect(page.locator("#sigmoid-equation .katex")).toHaveCount(1);
   await page.locator("#sigmoid-reset").click();
   expect(await curve()).toBe(initial);
   await page.locator('[data-approx="fit"]').click();
-  await expect(page.locator("#sigmoid-controls")).toBeHidden();
-  await expect(page.locator("#epsilon-control")).toBeHidden();
+  await expect(page.locator(".theorem")).toBeVisible();
+  await expect(page.locator("#epsilon-control")).toBeVisible();
   await expect(page.locator("#sigmoid-count-control")).toBeVisible();
+  await expect(page.locator(".sigmoid-piece")).toHaveCount(0);
   await expect(page.locator("#approx-error")).toContainText(
     "Guaranteed uniform error",
   );
@@ -157,7 +153,7 @@ for (const size of [
   });
 }
 
-test("sum count controls the curve independently of band tolerance", async ({
+test("Cybenko count controls the curve independently of band tolerance", async ({
   page,
 }, info) => {
   await page.locator('[data-approx="fit"]').click();
@@ -171,10 +167,10 @@ test("sum count controls the curve independently of band tolerance", async ({
   await expect(page.locator("#approx-error")).toContainText(
     "1 weighted sigmoid plus",
   );
-  await setCount("128");
+  await setCount("20");
   const fine = await page.locator("#sigmoid-sum").getAttribute("d");
   expect(fine).not.toBe(coarse);
-  await expect(page.locator("#sigmoid-count-value")).toHaveText("128");
+  await expect(page.locator("#sigmoid-count-value")).toHaveText("20");
   await page.locator('[data-approx="band"]').click();
   await expect(page.locator("#epsilon-control")).toBeVisible();
   await expect(page.locator("#sigmoid-count-control")).toBeHidden();

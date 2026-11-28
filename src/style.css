@@ -1755,7 +1755,8 @@ blockquote {
 
 #sigmoid-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 10px 24px;
 }
 #sigmoid-controls .slider {
@@ -1763,12 +1764,12 @@ blockquote {
   gap: 8px;
 }
 #sigmoid-reset {
-  grid-column: 1 / -1;
   justify-self: start;
+  align-self: center;
 }
 @media (min-width: 701px) {
   #approx-chart svg {
-    max-height: 240px;
+    max-height: 320px;
   }
 }
 @media (max-width: 450px) {

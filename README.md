@@ -27,7 +27,7 @@ The presentation content and dataset claims are preserved from the supplied arch
 
 Scroll a mouse wheel or trackpad to move smoothly between sections. Longer sections scroll normally until their edge. Touch uses native scroll snapping. Page Up/Down and Left/Right navigate, and N opens notes. Reduced-motion preferences are respected.
 
-The sigmoid tab plots `sigma(a*x + b)` over [-4, 4], with independent a/b sliders and a reset button. The band tab controls epsilon. The sum tab independently controls 1–128 weighted sigmoids, with steepness proportional to their count. The tape illustration plots x = encoded left stack and y = encoded right stack, retaining the last 30 positions with older points fading; Reset clears the trail.
+Universal approximation starts with a uniform ε-band, then shows 1–20 weighted sigmoid steps and their sum inside the same band. Independent count and sharpness controls reveal the staircase construction; Reset steps restores eight units and sharpness 12. The Cybenko tab introduces the full theorem and optional construction/error-bound details. Tolerance stays adjustable in all three views. Sampled errors are distinguished from the conservative uniform bound. The tape illustration plots x = encoded left stack and y = encoded right stack, retaining the last 30 positions with older points fading; Reset clears the trail.
 
 Select ELIZA in the history timeline to try ten local regex/substitution rules and inspect the matched rule. The computation section demonstrates a two-state controller using an affine map, ReLU, and a linear readout; its state feedback control is independent of the tape illustration. These explainers live in `src/explainers.ts`.
 
@@ -38,7 +38,7 @@ npx playwright install chromium
 npm test
 ```
 
-Tests run against the exported `file://` HTML, covering offline resources/downloads, keyboard and wheel navigation, long slides, reduced motion, sigmoid edge cases, and desktop/mobile overflow. Screenshots of every section are saved under `test-results/` for visual review.
+Tests run against the exported `file://` HTML, covering offline resources/downloads, keyboard and wheel navigation, long slides, reduced motion, approximation tabs and controls, and desktop/mobile overflow. Screenshots of every section are saved under `test-results/` for visual review.
 
 ## Repository and built presentation
 

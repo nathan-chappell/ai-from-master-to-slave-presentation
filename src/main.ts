@@ -29,8 +29,7 @@ interface Controls {
   "#data-dialog": HTMLDialogElement;
   "#epsilon": HTMLInputElement;
   "#sigmoid-count": HTMLInputElement;
-  "#sigmoid-a": HTMLInputElement;
-  "#sigmoid-b": HTMLInputElement;
+  "#sigmoid-sharpness": HTMLInputElement;
   "#temperature": HTMLInputElement;
   "#language-only": HTMLInputElement;
   "#data-search": HTMLInputElement;
@@ -519,9 +518,9 @@ const approxTarget = (x: number) =>
   0.28 * Math.sin(2 * Math.PI * x - 0.3) +
   0.12 * Math.cos(5 * Math.PI * x + 0.5);
 const logistic = (z: number) => 1 / (1 + Math.exp(-z));
-function approximation(n: number) {
+function approximation(n: number, sharpness: number) {
   const L = 1.16 * Math.PI,
-    k = 4 * n * Math.log(2);
+    k = n * sharpness;
   const units = Array.from({ length: n }, (_, i) => ({
     t: (i + 0.5) / n,
     c: approxTarget((i + 1) / n) - approxTarget(i / n),
@@ -537,94 +536,71 @@ function approximation(n: number) {
     bound: L / (2 * n) + (2 * L * Math.log(2)) / k,
   };
 }
-let approxStep = "sigmoid";
+let approxStep = "band";
 function drawApprox() {
   const epsilon = Number($("#epsilon").value),
-    a = approximation(Number($("#sigmoid-count").value)),
-    sigmoid = approxStep === "sigmoid",
-    domain = (v: number) => (sigmoid ? 8 * v - 4 : v),
+    sharpness = Number($("#sigmoid-sharpness").value),
+    a = approximation(Number($("#sigmoid-count").value), sharpness),
+    showSteps = approxStep === "sigmoid",
+    showFit = approxStep !== "band",
     X = (v: number) => 48 + 484 * v,
     Y = (v: number) => 279 - 212 * v;
-  const path = (f: (x: number) => number, n = 600) =>
-    Array.from(
-      { length: n + 1 },
-      (_, i) =>
-        (i ? "L" : "M") +
-        X(i / n).toFixed(2) +
-        " " +
-        Y(f(domain(i / n))).toFixed(2),
-    ).join(" ");
-  let b = "";
+  const path = (f: (x: number) => number, start = 0, end = 1, n = 1200) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const x = start + ((end - start) * i) / n;
+      return `${i ? "L" : "M"}${X(x).toFixed(2)} ${Y(f(x)).toFixed(2)}`;
+    }).join(" ");
+  let b =
+    '<defs><clipPath id="approx-clip"><rect x="48" y="15" width="484" height="300"/></clipPath></defs>';
   for (let i = 0; i <= 4; i++) {
     const v = i / 4;
-    b += `<line x1="48" x2="532" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce2e8"/><text x="37" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text><line x1="${X(v)}" x2="${X(v)}" y1="35" y2="279" stroke="#e8edf1"/><text x="${X(v)}" y="302" text-anchor="middle">${domain(v)}</text>`;
+    b += `<line x1="48" x2="532" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce2e8"/><text x="37" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text><line x1="${X(v)}" x2="${X(v)}" y1="35" y2="279" stroke="#e8edf1"/><text x="${X(v)}" y="325" text-anchor="middle">${v}</text>`;
   }
-  let description;
-  if (approxStep === "sigmoid") {
-    const weight = Number($("#sigmoid-a").value),
-      bias = Number($("#sigmoid-b").value);
-    b += `<path d="${path(logistic)}" fill="none" stroke="#8795a2" stroke-width="2" stroke-dasharray="5 4"/><path d="${path((x) => logistic(weight * x + bias))}" fill="none" stroke="#08776b" stroke-width="3"/>`;
-    if (weight !== 0 && Math.abs(-bias / weight) <= 4) {
-      const center = X((-bias / weight + 4) / 8);
-      b += `<line x1="${center}" x2="${center}" y1="35" y2="279" stroke="#ae6333" stroke-dasharray="3 4"/><circle cx="${center}" cy="${Y(0.5)}" r="4" fill="#ae6333"/>`;
-    }
-    $("#sigmoid-a-value").textContent = weight.toFixed(1);
-    $("#sigmoid-b-value").textContent = bias.toFixed(1);
-    renderFormula(
-      $("#sigmoid-equation"),
-      String.raw`\sigma(${weight.toFixed(1)}x ${bias < 0 ? "-" : "+"} ${Math.abs(bias).toFixed(1)})`,
-    );
-    description =
-      weight === 0
-        ? `With a = 0, the curve is constant: σ(b) = ${logistic(bias).toFixed(3)}. Changing b changes its height.`
-        : `Dashed: σ(x). Green: σ(ax + b). Larger |a| makes the transition narrower; negative a reverses it. Midpoint x = −b/a = ${(-bias / weight).toFixed(2)}${Math.abs(-bias / weight) > 4 ? " (outside the plot)" : ""}.`;
-  } else {
-    const top = Array.from(
-      { length: 601 },
-      (_, i) =>
-        `${X(i / 600).toFixed(2)},${Y(approxTarget(i / 600) + epsilon).toFixed(2)}`,
-    ).join(" ");
-    const bottom = Array.from(
-      { length: 601 },
-      (_, i) =>
-        `${X(1 - i / 600).toFixed(2)},${Y(approxTarget(1 - i / 600) - epsilon).toFixed(2)}`,
-    ).join(" ");
-    if (approxStep === "band")
-      b += `<polygon points="${top} ${bottom}" fill="#08776b" fill-opacity=".12"/><path d="${path((x) => approxTarget(x) + epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path((x) => approxTarget(x) - epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path(approxTarget)}" fill="none" stroke="#6e7d8a" stroke-width="2" stroke-dasharray="5 3"/><text x="55" y="20">Band: f(x) ± ε</text>`;
-    if (approxStep === "band") {
-      const t = 0.48,
-        f = approxTarget(t),
-        d = epsilon / (2 * 1.16 * Math.PI);
-      b += `<rect x="${X(t - d)}" y="${Y(f + epsilon / 2)}" width="${X(t + d) - X(t - d)}" height="${212 * epsilon}" fill="#ae6333" fill-opacity=".25" stroke="#ae6333"/><line x1="${X(t)}" x2="${X(t)}" y1="${Y(f - epsilon / 2)}" y2="279" stroke="#ae6333" stroke-dasharray="3 3"/><text x="${X(t) + 14}" y="${Y(f) + 4}" fill="#ae6333">local variation &lt; ε/2</text>`;
-      description = `The shaded tube has half-width ε = ${epsilon.toFixed(2)}. The small rectangle marks a neighborhood of radius δ = ${d.toFixed(4)}. Uniform continuity controls the variation everywhere, not just at this point.`;
-    } else {
-      b += `<path d="${path(approxTarget)}" fill="none" stroke="#6e7d8a" stroke-width="2" stroke-dasharray="5 3"/><path id="sigmoid-sum" d="${path(a.fit, 1200)}" fill="none" stroke="#08776b" stroke-width="2.5"/><text x="330" y="20" fill="#08776b">${a.n} sigmoid units</text>`;
-      const err = Math.max(
-        ...Array.from({ length: 2001 }, (_, i) =>
-          Math.abs(approxTarget(i / 2000) - a.fit(i / 2000)),
-        ),
-      );
-      description = `${a.n} weighted sigmoid${a.n === 1 ? "" : "s"} plus a constant offset. Green: their sum. Dashed: the target. Measured error on 2,001 points: ${err.toFixed(4)}. Guaranteed uniform error ≤ ${a.bound.toFixed(4)}. Weights are constructed, not trained.`;
-    }
+  const top = Array.from(
+    { length: 601 },
+    (_, i) => `${X(i / 600)},${Y(approxTarget(i / 600) + epsilon)}`,
+  ).join(" ");
+  const bottom = Array.from(
+    { length: 601 },
+    (_, i) => `${X(1 - i / 600)},${Y(approxTarget(1 - i / 600) - epsilon)}`,
+  ).join(" ");
+  b += `<g clip-path="url(#approx-clip)"><polygon id="approx-band" points="${top} ${bottom}" fill="#08776b" fill-opacity=".12"/><path d="${path((x) => approxTarget(x) + epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path((x) => approxTarget(x) - epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path(approxTarget)}" fill="none" stroke="#556574" stroke-width="2"/>`;
+  if (showSteps) {
+    let stairs = `M${X(0)} ${Y(approxTarget(0))}`;
+    a.units.forEach((u, i) => {
+      stairs += `H${X(u.t)}V${Y(approxTarget((i + 1) / a.n))}`;
+      // Each local sigmoid is vertically offset to its corresponding stair height.
+      b += `<path class="sigmoid-piece" d="${path((x) => approxTarget(i / a.n) + u.c * logistic(a.k * (x - u.t)), i / a.n, (i + 1) / a.n, 100)}" fill="none" stroke="#ae6333" stroke-width="4" stroke-opacity=".7"/>`;
+    });
+    stairs += `H${X(1)}`;
+    b += `<path id="approx-staircase" d="${stairs}" fill="none" stroke="#ae6333" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   }
-  b += '<text x="547" y="302">x</text>';
+  if (showFit)
+    b += `<path id="sigmoid-sum" d="${path(a.fit)}" fill="none" stroke="#08776b" stroke-width="2.5"/>`;
+  b += '</g><text x="547" y="325">x</text>';
   $("#approx-chart").innerHTML = svg(
     b,
-    "0 0 570 320",
-    approxStep === "sigmoid"
-      ? "Sigmoid of a x plus b, compared with the standard sigmoid, from x minus four to four"
-      : approxStep === "fit"
-        ? "A continuous target and a sum of adjustable sigmoid units"
-        : "A continuous target with an epsilon error band",
+    "0 0 570 345",
+    showSteps
+      ? "Target with a uniform epsilon band, a staircase, local sigmoid steps and their sum"
+      : showFit
+        ? "Target with a uniform epsilon band and a sum of sigmoid units"
+        : "Continuous target with a uniform epsilon band",
   );
-  $("#sigmoid-controls").hidden = !sigmoid;
-  $("#epsilon-control").hidden = approxStep !== "band";
-  $("#sigmoid-count-control").hidden = approxStep !== "fit";
+  $("#sigmoid-controls").hidden = !showFit;
+  $("#sigmoid-count-control").hidden = !showFit;
   $("#sigmoid-count-value").textContent = String(a.n);
-  $("#construction-details").hidden = sigmoid;
-  $("#sigmoid-equation").hidden = !sigmoid;
+  $("#sigmoid-sharpness-value").textContent = String(sharpness);
+  $("#construction-details").hidden = approxStep !== "fit";
   $("#epsilon-value").textContent = epsilon.toFixed(2);
-  $("#approx-error").textContent = description;
+  const err = Math.max(
+    ...Array.from({ length: 2001 }, (_, i) =>
+      Math.abs(approxTarget(i / 2000) - a.fit(i / 2000)),
+    ),
+  );
+  $("#approx-error").textContent = showFit
+    ? `${a.n} weighted sigmoid${a.n === 1 ? "" : "s"} plus a constant offset. Green: sum. Gray: target. ${showSteps ? "Orange: local sigmoid steps and dashed staircase. " : ""}Sampled maximum error: ${err.toFixed(4)} ${err < epsilon ? "<" : "≥"} ε = ${epsilon.toFixed(2)}. ${err < epsilon ? "Inside the band at all 2,001 sampled points." : "The curve leaves the band; try more steps or a wider tolerance."} ${approxStep === "fit" ? `Guaranteed uniform error ≤ ${a.bound.toFixed(4)}. Weights are constructed from the target.` : ""}`
+    : `Gray: target f(x). Shaded band: f(x) ± ε, with the same vertical tolerance ε = ${epsilon.toFixed(2)} everywhere. Narrow the band to ask for a more accurate approximation.`;
   $$("[data-step]").forEach(
     (el) => (el.hidden = el.dataset.step !== approxStep),
   );
@@ -642,11 +618,10 @@ $$("[data-approx]").forEach(
 );
 $("#epsilon").oninput = drawApprox;
 $("#sigmoid-count").oninput = drawApprox;
-$("#sigmoid-a").oninput = drawApprox;
-$("#sigmoid-b").oninput = drawApprox;
+$("#sigmoid-sharpness").oninput = drawApprox;
 $("#sigmoid-reset").onclick = () => {
-  $("#sigmoid-a").value = "1";
-  $("#sigmoid-b").value = "0";
+  $("#sigmoid-sharpness").value = "12";
+  $("#sigmoid-count").value = "8";
   drawApprox();
 };
 drawApprox();

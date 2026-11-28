@@ -27,16 +27,14 @@
     <main>
       <section id="start" class="cover dark" data-name="Introduction">
         <div class="eyebrow">Nathan Chappell / Protostar Labs / Osijek</div>
-        <h1>AI: from Master<br />to <em>Slave.</em></h1>
+        <h1>AI: from Master to <em>Slave.</em></h1>
+        <h3>Expensive servants or obedient overloards?</h3>
         <div class="cover-bottom">
-          <div>
-            <h2>Why are LLMs so good<br />at programming?</h2>
-            <p>I intend to approach the question in a roundabout way.</p>
-          </div>
+          <div></div>
           <ol class="route">
-            <li><span>01</span> The history of automated reasoning</li>
-            <li><span>02</span> What neural networks can compute</li>
-            <li><span>03</span> What it takes to make them useful</li>
+            <li><span>01</span> The program of mathematical perfection</li>
+            <li><span>02</span> The computational power of Nerual Networks</li>
+            <li><span>03</span> The trajectory of AI in programming</li>
           </ol>
         </div>
         <a class="begin" href="#perfection">Scroll to begin <span>↓</span></a>
@@ -395,14 +393,7 @@
               Linear bar lengths · published, rounded parameter counts.<br />175
               ÷ 1.5 = 116.7. More than two orders of magnitude.
             </p>
-            <div class="comparison">
-              <strong>≈10×</strong>
-              <p>
-                larger than the previous largest <em>non-sparse</em> language
-                model, according to the GPT-3 paper. The 117× figure compares
-                successive GPT generations.
-              </p>
-            </div>
+            <div class="comparison"></div>
           </div>
         </div>
         <div class="sources">
@@ -452,76 +443,106 @@
         <div class="eyebrow">05 / Computational power</div>
         <div class="section-head">
           <h2>Universal approximation</h2>
-          <p>
-            Start with a sigmoid: a continuous function that approaches 0 at one
-            end and 1 at the other. A smooth step. What can we build out of
-            those?
-          </p>
         </div>
         <div class="approx-layout">
           <div class="approx-explanation">
-            <div class="approx-copy" data-step="sigmoid">
-              <span class="micro">1 / The building block</span>
-              <h3>Shift and squeeze a sigmoid.</h3>
-              <div
-                class="math"
-                data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"
-              ></div>
+            <p>
+              Why invest so much time, money, and effort in neural networks?
+              Before asking how to train one, we can ask a mathematical
+              question:
+              <b>what functions can this family of networks represent?</b>
+            </p>
+            <div class="approx-copy" data-step="band">
+              <span class="micro">1 / What counts as close enough?</span>
+              <h3>A little error, everywhere.</h3>
               <p>
-                Change <span data-tex="a"></span> to squeeze or stretch the
-                transition. Change <span data-tex="b"></span> to move it along
-                the axis. A negative <span data-tex="a"></span> reverses the
-                curve; at <span data-tex="a=0"></span>, it becomes constant.
-              </p>
-              <p>
-                For <span data-tex="a \ne 0"></span>, the midpoint is
-                <span data-tex="x=-b/a"></span>. To build a curve, combine
-                shifted sigmoids with different output weights.
-              </p>
-            </div>
-            <div class="approx-copy" data-step="band" hidden>
-              <span class="micro">2 / Make room for the approximation</span>
-              <h3>Continuity gives us a band.</h3>
-              <p>
-                Draw the band f(x) ± ε. On a compact interval, f is
-                <em>uniformly continuous</em>: one sufficiently small horizontal
-                scale works everywhere.
+                Choose a continuous target function and draw a band around it.
+                An approximation succeeds if it stays inside that band over the
+                whole input interval. The tolerance
+                <span data-tex="\varepsilon"></span> is the largest error we are
+                willing to accept.
               </p>
               <div
                 class="math small"
-                data-tex="|x-y|&lt;\delta\implies |f(x)-f(y)|&lt;\frac{\varepsilon}{2}"
+                data-tex="\lVert f-N\rVert_\infty=\sup_x|f(x)-N(x)|&lt;\varepsilon"
               ></div>
               <p>
-                So divide the interval finely enough that the function barely
-                moves in each piece. There is room inside the band for small,
-                smooth transitions.
+                A family is a <b>universal approximator</b> if, for every target
+                in the chosen function class and every positive tolerance, some
+                member of the family gets close enough.
+              </p>
+              <p>
+                That is a good property for an architecture: its expressive
+                power does not put a fixed floor under our error. We may need
+                more neurons and different weights as the band narrows. Finding
+                those weights from data is the next question.
+              </p>
+            </div>
+            <div class="approx-copy" data-step="sigmoid" hidden>
+              <span class="micro">2 / Walk through the band</span>
+              <h3>Make a smooth curve out of steps.</h3>
+              <p>
+                A sigmoid rises smoothly from 0 to 1. Squeeze it horizontally
+                and it becomes a near step. Shift it to the right place and
+                multiply it by the change in height: now we have a step up or
+                down.
+              </p>
+              <div
+                class="math small"
+                data-tex="\sigma(k(x-t))=\frac{1}{1+e^{-k(x-t)}}"
+              ></div>
+              <p>
+                The orange pieces show these shifted, scaled sigmoids at their
+                staircase heights. The green curve adds their changes in height
+                to a starting value. Increase the sharpness to see the smooth
+                transitions approach the dashed staircase.
+              </p>
+              <p>
+                A continuous function on a compact interval is uniformly
+                continuous: small enough intervals keep its variation small
+                everywhere. That gives us room to walk through the band with
+                small steps, then round their corners.
               </p>
             </div>
             <div class="approx-copy" data-step="fit" hidden>
-              <span class="micro">3 / Fit the pieces inside</span>
-              <h3>Smoosh and crush the sigmoids.</h3>
+              <span class="micro">3 / Cybenko, 1989</span>
+              <h3>One hidden layer is enough.</h3>
               <p>
-                Shift a sigmoid to each boundary, squeeze its transition, and
-                scale it by the change in height. Add them up.
+                The picture gives us intuition in one dimension. Cybenko's
+                theorem covers any finite input dimension:
               </p>
-              <div
-                class="math small"
-                data-tex="N(x)=f(0)+\sum_{j=1}^{n}c_j\sigma(k(x-t_j))"
-              ></div>
+              <div class="theorem">
+                <p>
+                  Fix any continuous sigmoidal activation
+                  <span data-tex="\sigma"></span>, with limits 0 and 1 at
+                  negative and positive infinity. For every
+                  <span data-tex="f\in C([0,1]^d)"></span> and every
+                  <span data-tex="\varepsilon&gt;0"></span>, there exist a
+                  finite number of units <span data-tex="m"></span> and real
+                  weights
+                  <span
+                    data-tex="\alpha_j,b_j\in\mathbb R,\ w_j\in\mathbb R^d"
+                  ></span>
+                  such that
+                </p>
+                <div
+                  class="math small"
+                  data-tex="N(x)=\sum_{j=1}^{m}\alpha_j\sigma(w_j\cdot x+b_j)"
+                ></div>
+                <div
+                  class="math small"
+                  data-tex="\sup_{x\in[0,1]^d}|f(x)-N(x)|&lt;\varepsilon."
+                ></div>
+              </div>
               <p>
-                Increase the number of sigmoids to resolve finer changes in the
-                target. The transitions become narrower as more units are added.
+                So even this simple architecture has the capacity to approximate
+                every continuous function on the cube. The number of units and
+                the size of their weights are unrestricted.
               </p>
-            </div>
-            <div class="theorem">
-              <span class="micro">Cybenko / 1989</span>
-              <div
-                class="math small"
-                data-tex="\begin{gathered}\forall f\in C([0,1]^d),\ \forall\varepsilon&gt;0\\\exists N(x)=\sum_j\alpha_j\sigma(w_j\cdot x+b_j)\\\text{such that }\lVert f-N\rVert_\infty&lt;\varepsilon\end{gathered}"
-              ></div>
               <p>
-                Any continuous sigmoidal activation; one hidden layer. Existence
-                does not guarantee efficient training.
+                Our 20-unit illustration is a small example of that family. The
+                theorem does not promise that 20 units suffice for every target,
+                or tell us how to train them efficiently.
               </p>
             </div>
           </div>
@@ -533,45 +554,34 @@
               class="segmented approx-tabs"
               aria-label="Approximation construction"
             >
-              <button class="active" data-approx="sigmoid" aria-pressed="true">
-                1. Sigmoid</button
-              ><button data-approx="band" aria-pressed="false">2. ε-band</button
-              ><button data-approx="fit" aria-pressed="false">3. Sum</button>
+              <button class="active" data-approx="band" aria-pressed="true">
+                1. ε-band
+              </button>
+              <button data-approx="sigmoid" aria-pressed="false">
+                2. Sigmoids
+              </button>
+              <button data-approx="fit" aria-pressed="false">3. Cybenko</button>
             </div>
             <div id="approx-chart"></div>
-            <div id="sigmoid-equation" class="math small"></div>
-            <div id="sigmoid-controls">
+            <div id="sigmoid-controls" hidden>
               <label class="slider"
-                ><span>Weight <span data-tex="a"></span></span>
-                <output id="sigmoid-a-value" for="sigmoid-a">1.0</output>
+                ><span>Step sharpness</span>
+                <output id="sigmoid-sharpness-value" for="sigmoid-sharpness"
+                  >12</output
+                >
                 <input
-                  id="sigmoid-a"
-                  aria-label="Sigmoid weight a"
+                  id="sigmoid-sharpness"
+                  aria-label="Step sharpness"
                   type="range"
-                  min="-10"
-                  max="10"
-                  step="0.1"
-                  value="1"
+                  min="1"
+                  max="40"
+                  step="1"
+                  value="12"
                 />
               </label>
-              <label class="slider"
-                ><span>Bias <span data-tex="b"></span></span>
-                <output id="sigmoid-b-value" for="sigmoid-b">0.0</output>
-                <input
-                  id="sigmoid-b"
-                  aria-label="Sigmoid bias b"
-                  type="range"
-                  min="-10"
-                  max="10"
-                  step="0.1"
-                  value="0"
-                />
-              </label>
-              <button id="sigmoid-reset" type="button">
-                Reset a = 1, b = 0
-              </button>
+              <button id="sigmoid-reset" type="button">Reset steps</button>
             </div>
-            <label class="slider" id="epsilon-control" hidden
+            <label class="slider" id="epsilon-control"
               ><span>Tolerance <span data-tex="\varepsilon"></span></span>
               <output id="epsilon-value">0.15</output
               ><input
@@ -591,7 +601,7 @@
                 aria-label="Number of sigmoids"
                 type="range"
                 min="1"
-                max="128"
+                max="20"
                 step="1"
                 value="8"
               />
@@ -610,25 +620,31 @@
               ></div>
               <p>
                 Its derivative satisfies
-                <span data-tex="|f'|\le L=1.16\pi"></span>. The Sum tab controls
-                the number of units; their steepness scales with that count:
+                <span data-tex="|f'|\le L=1.16\pi"></span>. The sigmoid controls
+                set the number of steps and their sharpness:
               </p>
               <div
                 class="math small"
-                data-tex="n\in\{1,\ldots,128\},\qquad k=4n\log 2."
+                data-tex="n\in\{1,\ldots,20\},\qquad k=n\cdot s."
               ></div>
               <div
                 class="math small"
                 data-tex="\begin{gathered}t_j=(j-\tfrac12)/n\\c_j=f(j/n)-f((j-1)/n)\end{gathered}"
               ></div>
+              <p>Adding the steps gives</p>
+              <div
+                class="math small"
+                data-tex="N(x)=f(0)+\sum_{j=1}^{n}c_j\sigma(k(x-t_j))"
+              ></div>
               <p>The uniform error is bounded by</p>
               <div
                 class="math small"
-                data-tex="\lVert f-N\rVert_\infty\le\frac{L}{2n}+\frac{2L\log 2}{k}=\frac{L}{n}."
+                data-tex="\lVert f-N\rVert_\infty\le\frac{L}{2n}+\frac{2L\log 2}{k}."
               ></div>
               <p>
-                This includes the sigmoid tails and endpoints; the sampled error
-                is only a numerical check.
+                Here s is the step sharpness. This conservative bound includes
+                the sigmoid tails and endpoints; the sampled error is only a
+                numerical check.
               </p>
             </details>
           </figure>
@@ -684,16 +700,18 @@
         <div class="section-head">
           <h2>A Turing machine as<br />a neural network.</h2>
           <p>
-            Represent the controller and tape numerically. A neural network
-            computes one transition; feeding its output back in repeats the
-            computation.
+            Approximating a function is one kind of power. What about running an
+            algorithm? Encode a machine’s state and tape as numbers, let a
+            network compute the next step, and feed the result back in.
           </p>
         </div>
         <div class="controller-demo experiment">
           <h3>One transition: affine map, ReLU, linear readout</h3>
           <p>
-            This two-state example shows how to encode a transition table. It is
-            not itself a universal machine.
+            Start with a small example: two states and two possible input bits.
+            Can we turn its four rules into a neural network? This controller
+            shows the construction; universality requires a suitable machine and
+            an unbounded tape.
           </p>
           <div class="controls">
             <label
@@ -871,8 +889,10 @@
         <div class="section-head">
           <h2>Why does this work<br />so well for code?</h2>
           <p>
-            We have seen what networks can represent. How do we get from that
-            capacity to a model that writes a useful program?
+            We now have two reasons to take neural networks seriously: they can
+            approximate functions and, with recurrence and idealized precision,
+            simulate computation. But how do we get from what they can represent
+            to a model that writes a useful program?
           </p>
         </div>
         <div class="programming-story">
