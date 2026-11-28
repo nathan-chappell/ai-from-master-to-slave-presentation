@@ -499,8 +499,8 @@
                 data-tex="N(x)=f(0)+\sum_{j=1}^{n}c_j\sigma(k(x-t_j))"
               ></div>
               <p>
-                Leave room for both the local variation of f and the sigmoid
-                tails. Then the entire sum fits inside the ε-band.
+                Increase the number of sigmoids to resolve finer changes in the
+                target. The transitions become narrower as more units are added.
               </p>
             </div>
             <div class="theorem">
@@ -573,6 +573,19 @@
                 step="0.01"
                 value="0.15"
             /></label>
+            <label class="slider" id="sigmoid-count-control" hidden>
+              <span>Number of sigmoids <span data-tex="n"></span></span>
+              <output id="sigmoid-count-value" for="sigmoid-count">8</output>
+              <input
+                id="sigmoid-count"
+                aria-label="Number of sigmoids"
+                type="range"
+                min="1"
+                max="128"
+                step="1"
+                value="8"
+              />
+            </label>
             <p class="caption" id="approx-error" aria-live="polite"></p>
             <details
               class="construction-details"
@@ -587,11 +600,12 @@
               ></div>
               <p>
                 Its derivative satisfies
-                <span data-tex="|f'|\le L=1.16\pi"></span>. Choose
+                <span data-tex="|f'|\le L=1.16\pi"></span>. The Sum tab controls
+                the number of units; their steepness scales with that count:
               </p>
               <div
                 class="math small"
-                data-tex="n=\left\lceil\frac{2L}{\varepsilon}\right\rceil,\qquad k=\frac{8L\log 2}{\varepsilon}."
+                data-tex="n\in\{1,\ldots,128\},\qquad k=4n\log 2."
               ></div>
               <div
                 class="math small"
@@ -600,7 +614,7 @@
               <p>The uniform error is bounded by</p>
               <div
                 class="math small"
-                data-tex="\lVert f-N\rVert_\infty\le\frac{L}{2n}+\frac{2L\log 2}{k}\le\frac{\varepsilon}{2}."
+                data-tex="\lVert f-N\rVert_\infty\le\frac{L}{2n}+\frac{2L\log 2}{k}=\frac{L}{n}."
               ></div>
               <p>
                 This includes the sigmoid tails and endpoints; the sampled error
@@ -687,7 +701,17 @@
           </div>
           <figure class="experiment">
             <figcaption>Tape state · nearest cell first</figcaption>
-            <div id="tape"></div>
+            <div class="tape-state">
+              <div id="tape"></div>
+              <div class="tape-phase">
+                <div id="tape-plot"></div>
+                <p id="tape-coordinates" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="caption tape-trail-legend">
+              <span>Orange: current position. Older positions fade.</span
+              ><span id="tape-trail-count"></span>
+            </p>
             <div class="controls">
               <button data-tape="left">← Move head</button
               ><button data-tape="right">Move head →</button

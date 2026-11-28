@@ -98,7 +98,8 @@ test("sigmoid sliders cover positive, negative, zero, and reset states", async (
   expect(await curve()).toBe(initial);
   await page.locator('[data-approx="fit"]').click();
   await expect(page.locator("#sigmoid-controls")).toBeHidden();
-  await expect(page.locator("#epsilon-control")).toBeVisible();
+  await expect(page.locator("#epsilon-control")).toBeHidden();
+  await expect(page.locator("#sigmoid-count-control")).toBeVisible();
   await expect(page.locator("#approx-error")).toContainText(
     "Guaranteed uniform error",
   );
@@ -150,3 +151,75 @@ for (const size of [
     }
   });
 }
+
+test("sum count controls the curve independently of band tolerance", async ({
+  page,
+}, info) => {
+  await page.locator('[data-approx="fit"]').click();
+  const setCount = async (value: string) =>
+    page.locator("#sigmoid-count").evaluate((el, v) => {
+      (el as HTMLInputElement).value = v;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
+  await setCount("1");
+  const coarse = await page.locator("#sigmoid-sum").getAttribute("d");
+  await expect(page.locator("#approx-error")).toContainText(
+    "1 weighted sigmoid plus",
+  );
+  await setCount("128");
+  const fine = await page.locator("#sigmoid-sum").getAttribute("d");
+  expect(fine).not.toBe(coarse);
+  await expect(page.locator("#sigmoid-count-value")).toHaveText("128");
+  await page.locator('[data-approx="band"]').click();
+  await expect(page.locator("#epsilon-control")).toBeVisible();
+  await expect(page.locator("#sigmoid-count-control")).toBeHidden();
+  await page.locator("#epsilon").evaluate((el) => {
+    (el as HTMLInputElement).value = "0.04";
+    el.dispatchEvent(new Event("input"));
+  });
+  await page.locator('[data-approx="fit"]').click();
+  expect(await page.locator("#sigmoid-sum").getAttribute("d")).toBe(fine);
+  await setCount("8");
+  await page
+    .locator("#approximation")
+    .screenshot({ path: info.outputPath("sigmoid-sum.png") });
+});
+
+test("tape plot uses encoded coordinates and keeps 30 fading positions", async ({
+  page,
+}, info) => {
+  const current = () =>
+    page
+      .locator("#tape-current-point")
+      .evaluate((el) => ({
+        x: Number(el.getAttribute("data-x")),
+        y: Number(el.getAttribute("data-y")),
+      }));
+  expect(await current()).toEqual({ x: 0.8125, y: 0.953125 });
+  await page.locator('[data-tape="left"]').click();
+  expect(await current()).toEqual({ x: 0.25, y: 0.98828125 });
+  await page.locator('[data-tape="right"]').click();
+  expect(await current()).toEqual({ x: 0.8125, y: 0.953125 });
+  await page.locator('[data-tape="write"]').click();
+  expect(await current()).toEqual({ x: 0.8125, y: 0.453125 });
+  await page.evaluate(() => {
+    for (let i = 0; i < 40; i++)
+      (
+        document.querySelector(
+          `[data-tape="${i % 2 ? "right" : "left"}"]`,
+        ) as HTMLButtonElement
+      ).click();
+  });
+  await expect(page.locator(".tape-trail-point")).toHaveCount(30);
+  await expect(page.locator(".tape-trail-segment")).toHaveCount(29);
+  const opacities = await page
+    .locator(".tape-trail-point")
+    .evaluateAll((els) => els.map((el) => Number(el.getAttribute("opacity"))));
+  expect(opacities.every((n, i) => i === 0 || n > opacities[i - 1])).toBe(true);
+  await page
+    .locator("#computation")
+    .screenshot({ path: info.outputPath("tape-trail.png") });
+  await page.locator('[data-tape="reset"]').click();
+  await expect(page.locator(".tape-trail-point")).toHaveCount(1);
+  expect(await current()).toEqual({ x: 0.8125, y: 0.953125 });
+});

@@ -1776,3 +1776,50 @@ blockquote {
     column-gap: 16px;
   }
 }
+
+.tape-state {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: center;
+}
+.tape-state .tape-stacks {
+  grid-template-columns: 1fr;
+  margin: 12px 0;
+}
+#tape-plot svg {
+  width: 100%;
+  display: block;
+}
+#tape-plot text {
+  font: 10px var(--mono);
+  fill: var(--muted);
+}
+#tape-coordinates {
+  font: 11px/1.5 var(--mono);
+  text-align: center;
+  margin: 0;
+}
+.tape-trail-legend {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#tape-trail-count {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .tape-state {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tape-state .tape-stacks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tape-phase {
+    max-width: 340px;
+    width: 100%;
+    margin: auto;
+  }
+}

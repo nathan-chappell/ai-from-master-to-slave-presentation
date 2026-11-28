@@ -27,6 +27,7 @@ interface Controls {
   "#speaker-dialog": HTMLDialogElement;
   "#data-dialog": HTMLDialogElement;
   "#epsilon": HTMLInputElement;
+  "#sigmoid-count": HTMLInputElement;
   "#sigmoid-a": HTMLInputElement;
   "#sigmoid-b": HTMLInputElement;
   "#temperature": HTMLInputElement;
@@ -515,10 +516,9 @@ const approxTarget = (x: number) =>
   0.28 * Math.sin(2 * Math.PI * x - 0.3) +
   0.12 * Math.cos(5 * Math.PI * x + 0.5);
 const logistic = (z: number) => 1 / (1 + Math.exp(-z));
-function approximation(epsilon: number) {
+function approximation(n: number) {
   const L = 1.16 * Math.PI,
-    n = Math.ceil((2 * L) / epsilon),
-    k = (8 * L * Math.log(2)) / epsilon;
+    k = 4 * n * Math.log(2);
   const units = Array.from({ length: n }, (_, i) => ({
     t: (i + 0.5) / n,
     c: approxTarget((i + 1) / n) - approxTarget(i / n),
@@ -532,13 +532,12 @@ function approximation(epsilon: number) {
     units,
     fit,
     bound: L / (2 * n) + (2 * L * Math.log(2)) / k,
-    delta: epsilon / (2 * L),
   };
 }
 let approxStep = "sigmoid";
 function drawApprox() {
   const epsilon = Number($("#epsilon").value),
-    a = approximation(epsilon),
+    a = approximation(Number($("#sigmoid-count").value)),
     sigmoid = approxStep === "sigmoid",
     domain = (v: number) => (sigmoid ? 8 * v - 4 : v),
     X = (v: number) => 48 + 484 * v,
@@ -587,21 +586,22 @@ function drawApprox() {
       (_, i) =>
         `${X(1 - i / 600).toFixed(2)},${Y(approxTarget(1 - i / 600) - epsilon).toFixed(2)}`,
     ).join(" ");
-    b += `<polygon points="${top} ${bottom}" fill="#08776b" fill-opacity=".12"/><path d="${path((x) => approxTarget(x) + epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path((x) => approxTarget(x) - epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path(approxTarget)}" fill="none" stroke="#6e7d8a" stroke-width="2" stroke-dasharray="5 3"/><text x="55" y="20">Band: f(x) ± ε</text>`;
+    if (approxStep === "band")
+      b += `<polygon points="${top} ${bottom}" fill="#08776b" fill-opacity=".12"/><path d="${path((x) => approxTarget(x) + epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path((x) => approxTarget(x) - epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path(approxTarget)}" fill="none" stroke="#6e7d8a" stroke-width="2" stroke-dasharray="5 3"/><text x="55" y="20">Band: f(x) ± ε</text>`;
     if (approxStep === "band") {
       const t = 0.48,
         f = approxTarget(t),
-        d = a.delta;
+        d = epsilon / (2 * 1.16 * Math.PI);
       b += `<rect x="${X(t - d)}" y="${Y(f + epsilon / 2)}" width="${X(t + d) - X(t - d)}" height="${212 * epsilon}" fill="#ae6333" fill-opacity=".25" stroke="#ae6333"/><line x1="${X(t)}" x2="${X(t)}" y1="${Y(f - epsilon / 2)}" y2="279" stroke="#ae6333" stroke-dasharray="3 3"/><text x="${X(t) + 14}" y="${Y(f) + 4}" fill="#ae6333">local variation &lt; ε/2</text>`;
-      description = `The shaded tube has half-width ε = ${epsilon.toFixed(2)}. The small rectangle marks a neighborhood of radius δ = ${a.delta.toFixed(4)}. Uniform continuity controls the variation everywhere, not just at this point.`;
+      description = `The shaded tube has half-width ε = ${epsilon.toFixed(2)}. The small rectangle marks a neighborhood of radius δ = ${d.toFixed(4)}. Uniform continuity controls the variation everywhere, not just at this point.`;
     } else {
-      b += `<path d="${path(a.fit, 1200)}" fill="none" stroke="#08776b" stroke-width="2.5"/><text x="330" y="20" fill="#08776b">${a.n} sigmoid units</text>`;
+      b += `<path d="${path(approxTarget)}" fill="none" stroke="#6e7d8a" stroke-width="2" stroke-dasharray="5 3"/><path id="sigmoid-sum" d="${path(a.fit, 1200)}" fill="none" stroke="#08776b" stroke-width="2.5"/><text x="330" y="20" fill="#08776b">${a.n} sigmoid units</text>`;
       const err = Math.max(
         ...Array.from({ length: 2001 }, (_, i) =>
           Math.abs(approxTarget(i / 2000) - a.fit(i / 2000)),
         ),
       );
-      description = `Green: the sigmoid sum. Dashed: f. Guaranteed uniform error ≤ ${a.bound.toFixed(4)} < ε = ${epsilon.toFixed(2)}. Measured on 2,001 points: ${err.toFixed(4)}. Weights are constructed, not trained.`;
+      description = `${a.n} weighted sigmoid${a.n === 1 ? "" : "s"} plus a constant offset. Green: their sum. Dashed: the target. Measured error on 2,001 points: ${err.toFixed(4)}. Guaranteed uniform error ≤ ${a.bound.toFixed(4)}. Weights are constructed, not trained.`;
     }
   }
   b += '<text x="547" y="302">x</text>';
@@ -610,11 +610,14 @@ function drawApprox() {
     "0 0 570 320",
     approxStep === "sigmoid"
       ? "Sigmoid of a x plus b, compared with the standard sigmoid, from x minus four to four"
-      : "A continuous target with an epsilon error band" +
-          (approxStep === "fit" ? " and its sigmoid approximation" : ""),
+      : approxStep === "fit"
+        ? "A continuous target and a sum of adjustable sigmoid units"
+        : "A continuous target with an epsilon error band",
   );
   $("#sigmoid-controls").hidden = !sigmoid;
-  $("#epsilon-control").hidden = sigmoid;
+  $("#epsilon-control").hidden = approxStep !== "band";
+  $("#sigmoid-count-control").hidden = approxStep !== "fit";
+  $("#sigmoid-count-value").textContent = String(a.n);
   $("#construction-details").hidden = sigmoid;
   $("#sigmoid-equation").hidden = !sigmoid;
   $("#epsilon-value").textContent = epsilon.toFixed(2);
@@ -635,6 +638,7 @@ $$("[data-approx]").forEach(
     }),
 );
 $("#epsilon").oninput = drawApprox;
+$("#sigmoid-count").oninput = drawApprox;
 $("#sigmoid-a").oninput = drawApprox;
 $("#sigmoid-b").oninput = drawApprox;
 $("#sigmoid-reset").onclick = () => {
@@ -648,11 +652,50 @@ let left = [1, 0],
   right = [1, 1, 0];
 const stackVal = (bits: number[]) =>
   bits.reduce((v, b, i) => v + (2 * b + 1) / 4 ** (i + 1), 0);
+const tapeHistory: { x: number; y: number }[] = [];
+const tapeHistoryLimit = 30;
+function recordTapePosition() {
+  tapeHistory.push({ x: stackVal(left), y: stackVal(right) });
+  if (tapeHistory.length > tapeHistoryLimit) tapeHistory.shift();
+}
+function drawTapePlot() {
+  const X = (x: number) => 42 + 240 * x;
+  const Y = (y: number) => 264 - 240 * y;
+  let body = "";
+  for (let i = 0; i <= 4; i++) {
+    const value = i / 4;
+    body += `<path d="M${X(value)} 24V264 M42 ${Y(value)}H282" stroke="#d5dfe5" fill="none"/><text x="${X(value)}" y="282" text-anchor="middle">${value}</text><text x="34" y="${Y(value) + 3}" text-anchor="end">${value}</text>`;
+  }
+  body +=
+    '<text x="162" y="305" text-anchor="middle">x · left stack</text><text x="42" y="13">y · at / right of head</text>';
+  tapeHistory.forEach((point, index) => {
+    const opacity = (
+      0.12 +
+      (0.73 * index) / Math.max(1, tapeHistory.length - 1)
+    ).toFixed(3);
+    const previous = tapeHistory[index - 1];
+    if (previous)
+      body += `<path class="tape-trail-segment" d="M${X(previous.x)} ${Y(previous.y)}L${X(point.x)} ${Y(point.y)}" stroke="#08776b" stroke-width="1.5" opacity="${opacity}" fill="none"/>`;
+    body += `<circle class="tape-trail-point" data-x="${point.x}" data-y="${point.y}" cx="${X(point.x)}" cy="${Y(point.y)}" r="3" fill="#08776b" opacity="${opacity}"><title>Position ${index + 1}: (${point.x}, ${point.y})</title></circle>`;
+  });
+  const current = tapeHistory[tapeHistory.length - 1];
+  body += `<circle id="tape-current-point" data-x="${current.x}" data-y="${current.y}" cx="${X(current.x)}" cy="${Y(current.y)}" r="5" fill="#ae6333" stroke="#fff" stroke-width="1.5"/>`;
+  $("#tape-plot").innerHTML = svg(
+    body,
+    "0 0 310 318",
+    `Encoded tape position: x ${current.x}, y ${current.y}. Last ${tapeHistory.length} positions; older positions fade.`,
+  );
+  $("#tape-coordinates").textContent =
+    `x = ${current.x.toFixed(6)}, y = ${current.y.toFixed(6)}`;
+  $("#tape-trail-count").textContent =
+    `${tapeHistory.length} / ${tapeHistoryLimit} positions`;
+}
 function drawTape() {
   const box = (bits: number[], label: string) =>
     `<div><span class="micro">${label}</span><div class="bits">${bits.length ? bits.map((b) => `<b>${b}</b>`).join("") : "<small>empty</small>"}</div><div class="stack-coordinate">0.${bits.map((b) => 2 * b + 1).join("") || "0"}₄<br>q = ${stackVal(bits).toFixed(6)}</div></div>`;
   $("#tape").innerHTML =
     `<div class="tape-stacks">${box(left, "Left of head")}${box(right, "At / right of head")}</div>`;
+  drawTapePlot();
   $$<HTMLButtonElement>("[data-tape]").forEach(
     (b) =>
       (b.disabled =
@@ -670,10 +713,13 @@ $$<HTMLButtonElement>("[data-tape]").forEach(
       if (a === "reset") {
         left = [1, 0];
         right = [1, 1, 0];
+        tapeHistory.length = 0;
       }
+      recordTapePosition();
       drawTape();
     }),
 );
+recordTapePosition();
 drawTape();
 const tokenNames = ["return", "if", "raise", "pass"];
 let probs: number[] = [];
