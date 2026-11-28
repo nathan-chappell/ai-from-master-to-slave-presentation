@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test("opens offline with rendered math and working data downloads", async ({
   page,
 }) => {
-  await expect(page.locator("main > section")).toHaveCount(15);
+  await expect(page.locator("main > section")).toHaveCount(16);
   expect(await page.locator(".katex").count()).toBeGreaterThan(20);
   await expect(page.locator(".katex-error")).toHaveCount(0);
   const resources = await page.evaluate(() =>
@@ -257,6 +257,7 @@ test("practical history exposes the API progression and ends with the title", as
     "agents",
     "useful-work",
     "protostar",
+    "protostar-projects",
     "ending",
   ]);
   await expect(page.locator("#interfaces")).toContainText("Chat Completions");
@@ -273,7 +274,7 @@ test("practical history exposes the API progression and ends with the title", as
   await expect(page).toHaveURL(/#ending$/);
   await page.locator("#notes").click();
   await expect(page.locator("#speaker-content")).toContainText(
-    "positive and pragmatic",
+    "AI is finally working for me",
   );
 });
 

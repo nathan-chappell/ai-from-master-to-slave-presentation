@@ -758,8 +758,3 @@ $("#agent-diagram").innerHTML = svg(
   "0 0 500 300",
   "Agent loop: instructions and task enter model, model requests tools, results return to model, or model returns a final answer",
 );
-$(".pixel-grid").innerHTML = Array.from(
-  { length: 96 },
-  (_, i) =>
-    `<i class="${Math.sin((i % 16) * 0.55) + Math.cos(Math.floor(i / 16) * 0.9) > 0.2 ? "cloud" : ""}"></i>`,
-).join("");

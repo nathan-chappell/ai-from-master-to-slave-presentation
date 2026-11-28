@@ -2161,3 +2161,204 @@ blockquote {
     flex-basis: 100%;
   }
 }
+
+.stage-date {
+  display: block;
+  font-size: 0.9em;
+  margin-bottom: 4px;
+}
+.api-chronology {
+  margin: 24px 0 42px;
+}
+.api-dates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.api-dates li {
+  position: relative;
+  border-top: 2px solid var(--teal);
+  padding: 20px 14px 0 0;
+}
+.api-dates li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.api-dates time {
+  display: block;
+  font: 12px var(--mono);
+  color: var(--teal);
+}
+.api-dates strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 12px 0 8px;
+}
+.api-dates span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.timeline-personal {
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+  font-size: 14px;
+}
+.company-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.company-team {
+  margin: 0;
+}
+.company-team img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+.company-team figcaption {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.company-facts {
+  display: flex;
+  gap: 36px;
+}
+.company-facts p {
+  margin: 0 0 18px;
+}
+.company-facts strong {
+  display: block;
+  font: 34px var(--mono);
+  color: var(--teal);
+}
+.company-facts span {
+  font-size: 12px;
+}
+.company-capabilities {
+  padding: 0;
+  list-style: none;
+}
+.company-capabilities li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.company-capabilities strong,
+.company-capabilities span {
+  display: block;
+}
+.company-capabilities span {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.company-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 30px 0 16px;
+  gap: 20px;
+}
+.company-milestones span {
+  border-top: 2px solid var(--teal);
+  padding-top: 10px;
+  font-size: 13px;
+}
+.company-milestones b {
+  display: block;
+  font: 14px var(--mono);
+  margin-bottom: 6px;
+}
+.company-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.company-projects figure {
+  margin: 0 0 20px;
+  height: 210px;
+  background: #172129;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.company-projects img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.company-projects h3 {
+  margin: 10px 0;
+}
+.company-projects p {
+  font-size: 15px;
+}
+.company-research {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  gap: 30px;
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.company-research h3 {
+  margin-top: 0;
+}
+.company-research p {
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .api-dates {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 25px;
+  }
+  .company-overview {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .api-dates {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .api-dates li {
+    border-top: 0;
+    border-left: 2px solid var(--teal);
+    padding: 0 0 24px 20px;
+  }
+  .api-dates li::before {
+    top: 2px;
+    left: -5px;
+  }
+  .api-dates strong {
+    margin: 6px 0;
+  }
+  .company-facts {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .company-milestones {
+    grid-template-columns: 1fr 1fr;
+  }
+  .company-projects,
+  .company-research {
+    grid-template-columns: 1fr;
+  }
+  .company-projects figure {
+    height: 220px;
+  }
+}

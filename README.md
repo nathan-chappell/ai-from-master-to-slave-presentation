@@ -49,3 +49,5 @@ Repository: https://github.com/nathan-chappell/ai-from-master-to-slave-presentat
 ## Editorial structure
 
 The closing sequence follows the supplied original talk notes: specialist NLP and its integration burden; completion, chat, and multimodal interfaces; the property-manager example and structured actions; Responses and the agent loop; the personal threshold of useful coding agents; Protostar; and a separate closing reflection on the title. API references appear on the relevant slides. The March 2026 turning point is explicitly a personal recollection, not a universal milestone.
+
+The practical stages include approximate dates and a release timeline, with links to the original API announcements and changelog. The March 2026 observation is kept separate as personal experience. Protostar content and four embedded images are adapted from the supplied company deck, “20 - Protostar Labs - 2027 - Sidus Space.pptx” (cover dated November 2026), slides 2–9, 13, and 17–21. The source deck is not included in this repository. Company figures are dated to that presentation. Completed OPS-SAT work is distinguished from missions in development.
