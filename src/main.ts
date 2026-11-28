@@ -30,6 +30,8 @@ interface Controls {
   "#epsilon": HTMLInputElement;
   "#sigmoid-count": HTMLInputElement;
   "#sigmoid-sharpness": HTMLInputElement;
+  "#sigmoid-a": HTMLInputElement;
+  "#sigmoid-b": HTMLInputElement;
   "#temperature": HTMLInputElement;
   "#language-only": HTMLInputElement;
   "#data-search": HTMLInputElement;
@@ -537,6 +539,36 @@ function approximation(n: number, sharpness: number) {
   };
 }
 let approxStep = "band";
+function drawLogistic() {
+  const a = Number($("#sigmoid-a").value),
+    b = Number($("#sigmoid-b").value);
+  const X = (x: number) => 48 + (484 * (x + 4)) / 8;
+  const Y = (y: number) => 190 - 150 * y;
+  const curve = (f: (x: number) => number) =>
+    Array.from({ length: 601 }, (_, i) => {
+      const x = -4 + (8 * i) / 600;
+      return `${i ? "L" : "M"}${X(x)} ${Y(f(x))}`;
+    }).join(" ");
+  let body = "";
+  for (const x of [-4, -2, 0, 2, 4])
+    body += `<path d="M${X(x)} 25V190" stroke="#dce2e8"/><text x="${X(x)}" y="215" text-anchor="middle">${x}</text>`;
+  for (const y of [0, 0.5, 1])
+    body += `<path d="M48 ${Y(y)}H532" stroke="#dce2e8"/><text x="37" y="${Y(y) + 4}" text-anchor="end">${y}</text>`;
+  body += `<path d="${curve(logistic)}" fill="none" stroke="#8795a2" stroke-width="2" stroke-dasharray="5 4"/><path id="logistic-curve" d="${curve((x) => logistic(a * x + b))}" fill="none" stroke="#08776b" stroke-width="3"/>`;
+  if (a !== 0 && Math.abs(-b / a) <= 4)
+    body += `<circle cx="${X(-b / a)}" cy="${Y(0.5)}" r="4" fill="#ae6333"/>`;
+  $("#logistic-chart").innerHTML = svg(
+    body,
+    "0 0 570 230",
+    "Logistic sigmoid with adjustable scale and bias on x from minus four to four",
+  );
+  $("#sigmoid-a-value").textContent = a.toFixed(1);
+  $("#sigmoid-b-value").textContent = b.toFixed(1);
+  $("#logistic-caption").textContent =
+    a === 0
+      ? `With a = 0, the curve is constant: σ(b) = ${logistic(b).toFixed(3)}.`
+      : `Dashed: σ(x). Green: σ(ax + b). Midpoint x = −b/a = ${(-b / a).toFixed(2)}${Math.abs(-b / a) > 4 ? " (outside the plot)" : ""}.`;
+}
 function drawApprox() {
   const epsilon = Number($("#epsilon").value),
     sharpness = Number($("#sigmoid-sharpness").value),
@@ -588,6 +620,7 @@ function drawApprox() {
         : "Continuous target with a uniform epsilon band",
   );
   $("#sigmoid-controls").hidden = !showFit;
+  $("#logistic-demo").hidden = !showSteps;
   $("#sigmoid-count-control").hidden = !showFit;
   $("#sigmoid-count-value").textContent = String(a.n);
   $("#sigmoid-sharpness-value").textContent = String(sharpness);
@@ -619,11 +652,19 @@ $$("[data-approx]").forEach(
 $("#epsilon").oninput = drawApprox;
 $("#sigmoid-count").oninput = drawApprox;
 $("#sigmoid-sharpness").oninput = drawApprox;
+$("#sigmoid-a").oninput = drawLogistic;
+$("#sigmoid-b").oninput = drawLogistic;
+$("#logistic-reset").onclick = () => {
+  $("#sigmoid-a").value = "1";
+  $("#sigmoid-b").value = "0";
+  drawLogistic();
+};
 $("#sigmoid-reset").onclick = () => {
   $("#sigmoid-sharpness").value = "12";
   $("#sigmoid-count").value = "8";
   drawApprox();
 };
+drawLogistic();
 drawApprox();
 
 let left = [1, 0],

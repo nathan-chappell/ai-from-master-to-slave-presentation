@@ -489,8 +489,14 @@
               </p>
               <div
                 class="math small"
-                data-tex="\sigma(k(x-t))=\frac{1}{1+e^{-k(x-t)}}"
+                data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"
               ></div>
+              <p>
+                Try the scale a and bias b on the logistic curve first. Larger
+                |a| makes the transition sharper; negative a reverses it. For
+                nonzero a, its midpoint is x = −b/a. The steps below use the
+                same shape, with a = k and b = −kt for each step location t.
+              </p>
               <p>
                 The orange pieces show these shifted, scaled sigmoids at their
                 staircase heights. The green curve adds their changes in height
@@ -561,6 +567,45 @@
                 2. Sigmoids
               </button>
               <button data-approx="fit" aria-pressed="false">3. Cybenko</button>
+            </div>
+            <div id="logistic-demo" hidden>
+              <div id="logistic-chart"></div>
+              <div class="logistic-controls">
+                <label class="slider"
+                  ><span>Scale a</span>
+                  <output id="sigmoid-a-value" for="sigmoid-a">1.0</output>
+                  <input
+                    id="sigmoid-a"
+                    aria-label="Sigmoid scale a"
+                    type="range"
+                    min="-10"
+                    max="10"
+                    step="0.1"
+                    value="1"
+                  />
+                </label>
+                <label class="slider"
+                  ><span>Bias b</span>
+                  <output id="sigmoid-b-value" for="sigmoid-b">0.0</output>
+                  <input
+                    id="sigmoid-b"
+                    aria-label="Sigmoid bias b"
+                    type="range"
+                    min="-10"
+                    max="10"
+                    step="0.1"
+                    value="0"
+                  />
+                </label>
+              </div>
+              <div class="logistic-reset-row">
+                <button id="logistic-reset" type="button">
+                  Reset a = 1, b = 0
+                </button>
+                <span data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"></span>
+              </div>
+              <p id="logistic-caption" class="caption" aria-live="polite"></p>
+              <h3>Now combine near steps</h3>
             </div>
             <div id="approx-chart"></div>
             <div id="sigmoid-controls" hidden>

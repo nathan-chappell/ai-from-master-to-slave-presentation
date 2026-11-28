@@ -79,6 +79,26 @@ test("approximation starts with the band and builds adjustable sigmoid steps", a
   await expect(page.locator(".theorem")).toBeHidden();
   await expect(page.locator("#sigmoid-sum")).toHaveCount(0);
   await page.locator('[data-approx="sigmoid"]').click();
+  await expect(page.locator("#logistic-demo")).toBeVisible();
+  const logistic = () => page.locator("#logistic-curve").getAttribute("d");
+  const initialLogistic = await logistic();
+  const setLogistic = async (id: string, value: string) =>
+    page.locator(id).evaluate((el, value) => {
+      (el as HTMLInputElement).value = value;
+      el.dispatchEvent(new Event("input"));
+    }, value);
+  await setLogistic("#sigmoid-a", "4");
+  expect(await logistic()).not.toBe(initialLogistic);
+  await setLogistic("#sigmoid-b", "2");
+  await expect(page.locator("#logistic-caption")).toContainText("−b/a = -0.50");
+  await setLogistic("#sigmoid-a", "-2");
+  await expect(page.locator("#logistic-caption")).toContainText("−b/a = 1.00");
+  await setLogistic("#sigmoid-a", "0");
+  await expect(page.locator("#logistic-caption")).toContainText(
+    "curve is constant",
+  );
+  await page.locator("#logistic-reset").click();
+  expect(await logistic()).toBe(initialLogistic);
   await expect(page.locator("#approx-band")).toBeVisible();
   await expect(page.locator(".sigmoid-piece")).toHaveCount(8);
   await expect(page.locator("#approx-staircase")).toBeVisible();
@@ -92,6 +112,7 @@ test("approximation starts with the band and builds adjustable sigmoid steps", a
   await page.locator("#sigmoid-reset").click();
   expect(await curve()).toBe(initial);
   await page.locator('[data-approx="fit"]').click();
+  await expect(page.locator("#logistic-demo")).toBeHidden();
   await expect(page.locator(".theorem")).toBeVisible();
   await expect(page.locator("#epsilon-control")).toBeVisible();
   await expect(page.locator("#sigmoid-count-control")).toBeVisible();

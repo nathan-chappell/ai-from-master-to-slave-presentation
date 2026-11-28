@@ -1759,6 +1759,21 @@ blockquote {
   align-items: center;
   gap: 10px 24px;
 }
+.logistic-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.logistic-reset-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+}
+#logistic-chart svg {
+  max-height: 230px;
+}
 #sigmoid-controls .slider {
   min-width: 0;
   gap: 8px;
