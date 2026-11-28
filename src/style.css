@@ -2078,3 +2078,86 @@ blockquote {
   margin-top: 20px;
   padding-top: 16px;
 }
+
+/* Small, local demonstrations of explicit rules and state transitions. */
+#gamble .gamble-grid {
+  grid-template-columns: minmax(0, 850px);
+  justify-content: center;
+}
+#eliza-demo {
+  margin-top: 1.5rem;
+}
+#eliza-demo[hidden] {
+  display: none;
+}
+#eliza-input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.7rem;
+  font: inherit;
+  border: 1px solid #9aa89b;
+  background: #fffdf7;
+}
+#eliza-log {
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+#eliza-log p {
+  margin: 0.5rem 0;
+}
+#eliza-rules {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.controller-demo {
+  margin-bottom: 2.5rem;
+}
+.controller-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.controller-grid > div {
+  min-width: 0;
+}
+.controller-demo .math {
+  overflow-x: auto;
+  font-size: 0.95rem;
+}
+.machine-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.machine-table th,
+.machine-table td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #ccd5cb;
+}
+.machine-table .active-rule {
+  background: #d9e9dd;
+  font-weight: 650;
+}
+#machine-result {
+  font-weight: 650;
+  color: #08776b;
+}
+@media (max-width: 760px) {
+  .controller-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .controller-demo .math {
+    font-size: 0.75rem;
+  }
+  #eliza-form {
+    flex-wrap: wrap;
+  }
+  #eliza-input {
+    flex-basis: 100%;
+  }
+}

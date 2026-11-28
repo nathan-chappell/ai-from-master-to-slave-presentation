@@ -1,3 +1,4 @@
+import { initExplainers } from "./explainers";
 import { renderMath, renderFormula } from "./math";
 import "./style.css";
 import models from "./data/models.json";
@@ -218,6 +219,7 @@ addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() === "n") $("#notes").click();
 });
 renderMath(document);
+initExplainers();
 updatePosition();
 
 const events = [
@@ -355,6 +357,7 @@ function drawTimeline(selected = 1) {
     .replace("<svg ", '<svg class="timeline-svg" ')
     .replace('role="img"', 'role="group"');
   const e = events[selected];
+  $("#eliza-demo").hidden = e.name !== "ELIZA";
   $("#event-detail").innerHTML =
     `<div><span class="date">${e.year} / ${e.lane}</span><h3>${e.name}</h3></div><p>${e.text}</p><a href="${e.url}" target="_blank" rel="noopener">Read source ↗</a>`;
   $$("[data-event]").forEach((el) => {

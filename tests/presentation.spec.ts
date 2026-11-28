@@ -276,3 +276,45 @@ test("practical history exposes the API progression and ends with the title", as
     "positive and pragmatic",
   );
 });
+
+test("ELIZA uses visible rules and treats input as text", async ({ page }) => {
+  await page.locator('[data-event="2"]').click();
+  await expect(page.locator("#eliza-demo")).toBeVisible();
+  await page.locator("#eliza-input").fill("I need my friends");
+  await page.locator("#eliza-form button[type=submit]").click();
+  await expect(page.locator("#eliza-log")).toContainText(
+    "Why do you need your friends?",
+  );
+  await expect(page.locator("#eliza-rule")).toContainText("I need");
+  await page.locator("#eliza-input").fill('<img src=x onerror="alert(1)">');
+  await page.locator("#eliza-form button[type=submit]").click();
+  await expect(page.locator("#eliza-log img")).toHaveCount(0);
+  await expect(page.locator("#eliza-rule")).toContainText("Fallback");
+  await page.locator("#eliza-reset").click();
+  await expect(page.locator("#eliza-log")).toBeEmpty();
+});
+
+test("ReLU controller implements all four transitions and feeds state back", async ({
+  page,
+}) => {
+  const cases = [
+    ["A", "0", "B, write 1, move right."],
+    ["A", "1", "A, write 0, move left."],
+    ["B", "0", "A, write 0, move right."],
+    ["B", "1", "B, write 1, move left."],
+  ];
+  for (const [i, [state, bit, expected]] of cases.entries()) {
+    await page.locator("#machine-state").selectOption(state);
+    await page.locator("#machine-bit").selectOption(bit);
+    await expect(page.locator("#machine-result")).toHaveText(
+      `${state} / ${bit} → ${expected}`,
+    );
+    await expect(page.locator(`[data-rule="${i}"]`)).toHaveClass("active-rule");
+    await expect(page.locator(".active-rule")).toHaveCount(1);
+  }
+  await page.locator("#machine-state").selectOption("A");
+  await page.locator("#machine-bit").selectOption("0");
+  await page.locator("#machine-step").click();
+  await expect(page.locator("#machine-state")).toHaveValue("B");
+  await expect(page.locator("#machine-bit")).toHaveValue("0");
+});

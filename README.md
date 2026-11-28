@@ -29,6 +29,8 @@ Scroll a mouse wheel or trackpad to move smoothly between sections. Longer secti
 
 The sigmoid tab plots `sigma(a*x + b)` over [-4, 4], with independent a/b sliders and a reset button. The band tab controls epsilon. The sum tab independently controls 1–128 weighted sigmoids, with steepness proportional to their count. The tape illustration plots x = encoded left stack and y = encoded right stack, retaining the last 30 positions with older points fading; Reset clears the trail.
 
+Select ELIZA in the history timeline to try ten local regex/substitution rules and inspect the matched rule. The computation section demonstrates a two-state controller using an affine map, ReLU, and a linear readout; its state feedback control is independent of the tape illustration. These explainers live in `src/explainers.ts`.
+
 Author equations with `data-tex` on a `div` (display) or `span` (inline). `src/math.ts` renders these with KaTeX and accessible MathML; speaker-note equations are rendered when the dialog opens.
 
 ```sh

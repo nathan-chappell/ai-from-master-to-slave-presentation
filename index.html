@@ -181,6 +181,33 @@
           <div id="timeline" aria-label="AI chronology from 1950 to 2020"></div>
         </div>
         <div id="event-detail" class="event-detail" aria-live="polite"></div>
+        <div id="eliza-demo" class="experiment" hidden>
+          <h3>A small ELIZA-style program</h3>
+          <p>
+            Ten ordered regex rules, substitutions, and a fallback. An
+            illustration of the method, not the original ELIZA script.
+          </p>
+          <div id="eliza-log" role="log" aria-label="ELIZA conversation"></div>
+          <form id="eliza-form" class="controls">
+            <label for="eliza-input">Say something</label>
+            <input
+              id="eliza-input"
+              maxlength="240"
+              placeholder="I feel tired"
+              required
+              autocomplete="off"
+            />
+            <button type="submit">Reply</button
+            ><button type="button" id="eliza-reset">Clear</button>
+          </form>
+          <p id="eliza-rule" class="caption" aria-live="polite">
+            Try “I feel tired” or “I need my friends”.
+          </p>
+          <details>
+            <summary>Show the rules</summary>
+            <pre id="eliza-rules"></pre>
+          </details>
+        </div>
         <div class="bottom-note">
           The theory, the demonstrations, and the practical systems developed
           alongside one another. Success at a particular task did not settle the
@@ -348,20 +375,9 @@
         >
       </section>
 
-      <section id="gamble" class="dark" data-name="The 117× gamble">
-        <div class="eyebrow">04 / The discontinuity</div>
+      <section id="gamble" class="dark" data-name="GPT-2 and GPT-3">
+        <div class="eyebrow">04 / Parameter counts</div>
         <div class="gamble-grid">
-          <div>
-            <h2>That was a<br /><em>hundredfold</em><br />bet.</h2>
-            <p class="lead">
-              I wasn’t sure if the sudden increase in model size was a bill we
-              would have to pay in diminishing returns.
-            </p>
-            <p>
-              Someone had to commit the resources before knowing how well it
-              would work. The outcome was not obvious at the time.
-            </p>
-          </div>
           <div class="jump-panel">
             <div class="jump-number">117<span>×</span></div>
             <p class="jump-sub">GPT-2 → GPT-3 · approximately 15 months</p>
@@ -426,13 +442,7 @@
             comparison uses the paper’s rounded 175B. Neither value changes the
             scale of the jump.
           </p>
-          <p>
-            I was skeptical about how far the gains would continue. Even after
-            the first success, it was not obvious that scaling would remain as
-            productive as it has been. The optimism in this talk comes from
-            watching the systems become useful.
-          </p></template
-        >
+        </template>
       </section>
 
       <section
@@ -672,11 +682,103 @@
       <section id="computation" data-name="Recurrent computation">
         <div class="eyebrow">06 / Computational power</div>
         <div class="section-head">
-          <h2>There is always<br />an infinity somewhere.</h2>
+          <h2>A Turing machine as<br />a neural network.</h2>
           <p>
-            Recurrent neural networks can simulate a Turing machine. A finite
-            controller is the easy part. The unbounded tape has to go somewhere.
+            Represent the controller and tape numerically. A neural network
+            computes one transition; feeding its output back in repeats the
+            computation.
           </p>
+        </div>
+        <div class="controller-demo experiment">
+          <h3>One transition: affine map, ReLU, linear readout</h3>
+          <p>
+            This two-state example shows how to encode a transition table. It is
+            not itself a universal machine.
+          </p>
+          <div class="controls">
+            <label
+              >State
+              <select id="machine-state">
+                <option>A</option>
+                <option>B</option>
+              </select></label
+            >
+            <label
+              >Read bit
+              <select id="machine-bit">
+                <option>0</option>
+                <option>1</option>
+              </select></label
+            >
+            <button id="machine-step">Use next state</button>
+          </div>
+          <div class="controller-grid">
+            <div>
+              <p>
+                Encode state and input as
+                <span data-tex="z=(s_A,s_B,u_0,u_1)^T"></span>.
+              </p>
+              <div
+                class="math"
+                data-tex="h=\operatorname{ReLU}\left(\begin{bmatrix}1&amp;0&amp;1&amp;0\\1&amp;0&amp;0&amp;1\\0&amp;1&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{bmatrix}z-\mathbf{1}\right)"
+              ></div>
+              <p>
+                Each hidden unit tests one state–symbol pair. Only the matching
+                pair gives <span data-tex="1+1-1=1"></span>; ReLU sets the other
+                entries to zero.
+              </p>
+              <div id="machine-calculation" class="math"></div>
+            </div>
+            <div>
+              <table class="machine-table">
+                <thead>
+                  <tr>
+                    <th>State / bit</th>
+                    <th>Next state</th>
+                    <th>Write</th>
+                    <th>Move</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-rule="0">
+                    <td>A / 0</td>
+                    <td>B</td>
+                    <td>1</td>
+                    <td>Right</td>
+                  </tr>
+                  <tr data-rule="1">
+                    <td>A / 1</td>
+                    <td>A</td>
+                    <td>0</td>
+                    <td>Left</td>
+                  </tr>
+                  <tr data-rule="2">
+                    <td>B / 0</td>
+                    <td>A</td>
+                    <td>0</td>
+                    <td>Right</td>
+                  </tr>
+                  <tr data-rule="3">
+                    <td>B / 1</td>
+                    <td>B</td>
+                    <td>1</td>
+                    <td>Left</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div
+                class="math"
+                data-tex="\begin{bmatrix}s'_A\\s'_B\\w\\r\end{bmatrix}=\begin{bmatrix}0&amp;1&amp;1&amp;0\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;1&amp;0\end{bmatrix}h"
+              ></div>
+              <p id="machine-result" aria-live="polite"></p>
+              <p class="caption">
+                w is the bit to write; r = 1 means right, r = 0 means left. “Use
+                next state” feeds back the controller state, keeping the
+                selected input bit fixed. The tape illustration below is
+                independent.
+              </p>
+            </div>
+          </div>
         </div>
         <div class="two-col">
           <div>
@@ -695,8 +797,17 @@
               ><span>Pop bit b</span><span data-tex="q'=4q-(2b+1)"></span>
             </div>
             <p>
-              Digits 1 and 3 leave gaps, producing a Cantor-like encoding. As
-              the tape grows, the required numerical precision grows with it.
+              The gap between digits 1 and 3 also lets ReLU read the leading
+              bit:
+            </p>
+            <div
+              class="math"
+              data-tex="b=\operatorname{ReLU}(4q-2)-\operatorname{ReLU}(4q-3)"
+            ></div>
+            <p class="caption">
+              On valid encoded stacks, this is exactly 0 or 1 (and 0 for an
+              empty stack). An unbounded tape requires increasing numerical
+              precision.
             </p>
           </div>
           <figure class="experiment">
@@ -747,8 +858,8 @@
           </p>
           <p>
             A physical machine with fixed memory and fixed precision remains
-            finite. This is the “infinity somewhere” in the idealized
-            construction. The result does not imply a deployed LLM automatically
+            finite. Unbounded tape storage requires unbounded precision in this
+            encoding. The result does not imply a deployed LLM automatically
             learns arbitrary algorithms.
           </p></template
         >
@@ -924,7 +1035,7 @@
       >
         <div class="eyebrow">08 / A history of LLMs in practice</div>
         <div class="section-head">
-          <h2>The model worked.<br />Then came the application.</h2>
+          <h2>Building applications<br />with specialist models</h2>
           <p>
             When I started with NLP, I could extract information from a
             sentence. The harder question was what the application should do
@@ -970,7 +1081,7 @@
             </p>
           </div>
           <div>
-            <h3>Every box became our responsibility.</h3>
+            <h3>Maintaining the application</h3>
             <p>
               Three or four specialist models, a chatbot state machine,
               deployment, monitoring, maintenance. Even a good model could leave
@@ -1015,7 +1126,7 @@
       <section id="interfaces" data-name="Completions, chat, and multimodality">
         <div class="eyebrow">09 / The interface changes</div>
         <div class="section-head">
-          <h2>First a continuation.<br />Then a conversation.</h2>
+          <h2>Completion and<br />conversation APIs</h2>
           <p>
             The early API asked for a piece of text to continue. Conversations
             became a central use case, and the models and interfaces adapted
@@ -1124,7 +1235,7 @@
       >
         <div class="eyebrow">10 / One model, several jobs</div>
         <div class="section-head">
-          <h2>One prompt became<br />a Swiss army knife.</h2>
+          <h2>Structured outputs<br />in a chatbot</h2>
           <p>
             Our property-manager chatbot needed to answer questions, handle
             maintenance, and route lease renewals. One model could choose an
@@ -1140,7 +1251,7 @@
         </ol>
         <div class="two-col property-story">
           <div>
-            <h3>Tell us what to do next.</h3>
+            <h3>Selecting an application action</h3>
             <p>
               The prompt supplied apartment information, examples, and output
               formats for search, maintenance, renewal, or a plain-text reply.
@@ -1180,7 +1291,7 @@
             </article>
             <article>
               <span class="micro">Structured Outputs</span>
-              <h3>A stronger contract for the format.</h3>
+              <h3>Enforcing an output schema</h3>
               <p>
                 A supported schema gives us predictable fields and types. The
                 application still checks the decision and handles failures.
@@ -1208,16 +1319,15 @@
         <template class="speaker"
           ><p>
             The original chatbot prompt mixed apartment facts, conversation
-            examples, and several output schemas. It could act as a Swiss army
-            knife of NLP: classification, extraction, search requests, and
-            user-facing replies were all within reach of one model.
+            examples, and several output schemas. It could handle several tasks
+            of NLP: classification, extraction, search requests, and user-facing
+            replies were all within reach of one model.
           </p>
           <p>
             This worked surprisingly well, but early outputs still needed
-            tedious parsing and sanitation. The original notes contain an
-            electrical category for a clogged sink; the illustrative slide uses
-            plumbing. That is also a useful reminder that valid JSON does not
-            guarantee the right decision.
+            tedious parsing and sanitation. Even when the output was valid JSON,
+            the model could choose the wrong category. Enforcing the format does
+            not establish that the decision is correct.
           </p>
           <p>
             Function calling makes the request for an action explicit. A tool
@@ -1226,7 +1336,7 @@
           </p>
           <p>
             Constrained decoding narrows token choices to satisfy a supported
-            grammar or schema. That improves the output contract, while
+            grammar or schema. That makes the format more reliable, while
             refusals, incomplete responses, API errors, and application-specific
             rules still need handling.
           </p>
@@ -1241,7 +1351,7 @@
       <section id="agents" data-name="Responses and the agent loop">
         <div class="eyebrow">11 / Orchestration becomes explicit</div>
         <div class="section-head">
-          <h2>From choosing every branch<br />to running a loop.</h2>
+          <h2>Fixed workflows<br />and agent loops</h2>
           <p>
             Our first chatbot followed a fixed workflow. With tools and their
             results in context, the model can choose the next action and keep
@@ -1290,7 +1400,7 @@
         <div class="response-callout">
           <div>
             <span class="micro">Responses & agent tooling</span>
-            <h3>Carry the work between turns.</h3>
+            <h3>Managing tool calls and context</h3>
           </div>
           <p>
             Tool calls, tool results, conversation state, and built-in tools
@@ -1355,10 +1465,10 @@
       >
         <div class="eyebrow">12 / Capabilities catch up</div>
         <div class="section-head">
-          <h2>Then I tried it again.<br />It was actually helpful.</h2>
+          <h2>Using coding agents<br />in practice</h2>
           <p>
-            The loop was not the whole breakthrough. Models had to become
-            capable and practical enough to get through real work with it.
+            The loop alone was not enough. Improvements in the models, speed,
+            and cost made it practical for the development work I was doing.
           </p>
         </div>
         <ol class="evolution-rail" aria-label="The practical progression">
@@ -1383,8 +1493,9 @@
               <span class="micro">A capable model</span>
               <h3>Follow the task and use feedback.</h3>
               <p>
-                Instructions and access to a working development environment can
-                now be enough to delegate substantial work.
+                With instructions and a working development environment, I could
+                ask for a change, let the model run checks, and review the
+                result.
               </p>
             </article>
             <article>
@@ -1406,7 +1517,7 @@
           </div>
         </div>
         <div class="ecosystem-note">
-          <strong>The product landscape is still messy.</strong> Chat
+          <strong>The interfaces serve different purposes.</strong> Chat
           Completions, Responses, realtime interfaces, MCP, SDKs, plugins, and
           skills address different parts of the system. Names and conventions
           overlap. The useful pattern is a capable model, a loop, and an
@@ -1414,10 +1525,9 @@
         </div>
         <template class="speaker"
           ><p>
-            The original notes describe a practical threshold around March 2026.
-            I present that here as my experience rather than as a universally
-            agreed date or a claim that one release invented useful coding
-            agents.
+            Around March 2026, I noticed these tools were useful for my own
+            development work. This is a personal recollection, not a precise
+            date at which coding agents became useful for everyone.
           </p>
           <p>
             There was no single leap that I remember. Earlier systems often felt
@@ -1529,10 +1639,9 @@
         <h2>Finally working for me.</h2>
         <div class="final-reflection">
           <p>
-            We have spent an enormous amount of intellectual and practical
-            effort trying to make these systems useful. For a long time, getting
-            useful work out of them meant building and maintaining a lot of
-            machinery.
+            A great deal of research and engineering went into these systems.
+            For a long time, getting useful work out of them meant building and
+            maintaining a lot of machinery.
           </p>
           <p>
             Now I can give these systems a substantial piece of work and let
@@ -1541,8 +1650,7 @@
           </p>
         </div>
         <p class="final-invitation">
-          That is the opportunity I want to leave with you: put these systems to
-          work on your behalf.
+          Use them where they help, and check the results.
         </p>
         <a class="begin" href="#start">Back to the beginning ↑</a>
         <template class="speaker"
@@ -1550,7 +1658,7 @@
             The title reflects the change in my relationship with the work.
             There is an intellectual tradition behind these capabilities
             stretching back hundreds of years, and a great deal of practical
-            labor spent trying to turn that promise into useful systems.
+            labor spent trying to make those ideas work in practice.
           </p>
           <p>
             People worry about AI enslaving humanity. My observation is that we
