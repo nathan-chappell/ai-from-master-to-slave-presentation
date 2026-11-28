@@ -573,8 +573,8 @@ function drawApprox() {
   const epsilon = Number($("#epsilon").value),
     sharpness = Number($("#sigmoid-sharpness").value),
     a = approximation(Number($("#sigmoid-count").value), sharpness),
-    showSteps = approxStep === "sigmoid",
-    showFit = approxStep !== "band",
+    showSteps = approxStep === "fit",
+    showFit = approxStep === "fit",
     X = (v: number) => 48 + 484 * v,
     Y = (v: number) => 279 - 212 * v;
   const path = (f: (x: number) => number, start = 0, end = 1, n = 1200) =>
@@ -620,7 +620,10 @@ function drawApprox() {
         : "Continuous target with a uniform epsilon band",
   );
   $("#sigmoid-controls").hidden = !showFit;
-  $("#logistic-demo").hidden = !showSteps;
+  $("#logistic-demo").hidden = approxStep !== "sigmoid";
+  $("#approx-chart").hidden = approxStep === "sigmoid";
+  $("#epsilon-control").hidden = approxStep === "sigmoid";
+  $("#approx-error").hidden = approxStep === "sigmoid";
   $("#sigmoid-count-control").hidden = !showFit;
   $("#sigmoid-count-value").textContent = String(a.n);
   $("#sigmoid-sharpness-value").textContent = String(sharpness);

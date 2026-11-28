@@ -99,6 +99,13 @@ test("approximation starts with the band and builds adjustable sigmoid steps", a
   );
   await page.locator("#logistic-reset").click();
   expect(await logistic()).toBe(initialLogistic);
+  await expect(page.locator("#approx-chart")).toBeHidden();
+  await expect(page.locator("#sigmoid-sum")).toHaveCount(0);
+  await expect(page.locator("#sigmoid-controls")).toBeHidden();
+  await expect(page.locator("#sigmoid-count-control")).toBeHidden();
+  await expect(page.locator("#epsilon-control")).toBeHidden();
+  await expect(page.locator("#approx-error")).toBeHidden();
+  await page.locator('[data-approx="fit"]').click();
   await expect(page.locator("#approx-band")).toBeVisible();
   await expect(page.locator(".sigmoid-piece")).toHaveCount(8);
   await expect(page.locator("#approx-staircase")).toBeVisible();
@@ -116,7 +123,7 @@ test("approximation starts with the band and builds adjustable sigmoid steps", a
   await expect(page.locator(".theorem")).toBeVisible();
   await expect(page.locator("#epsilon-control")).toBeVisible();
   await expect(page.locator("#sigmoid-count-control")).toBeVisible();
-  await expect(page.locator(".sigmoid-piece")).toHaveCount(0);
+  await expect(page.locator(".sigmoid-piece")).toHaveCount(8);
   await expect(page.locator("#approx-error")).toContainText(
     "Guaranteed uniform error",
   );

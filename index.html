@@ -479,8 +479,8 @@
               </p>
             </div>
             <div class="approx-copy" data-step="sigmoid" hidden>
-              <span class="micro">2 / Walk through the band</span>
-              <h3>Make a smooth curve out of steps.</h3>
+              <span class="micro">2 / Shape a sigmoid</span>
+              <h3>From a smooth curve to a near step.</h3>
               <p>
                 A sigmoid rises smoothly from 0 to 1. Squeeze it horizontally
                 and it becomes a near step. Shift it to the right place and
@@ -494,9 +494,13 @@
               <p>
                 Try the scale a and bias b on the logistic curve first. Larger
                 |a| makes the transition sharper; negative a reverses it. For
-                nonzero a, its midpoint is x = −b/a. The steps below use the
-                same shape, with a = k and b = −kt for each step location t.
+                nonzero a, its midpoint is x = −b/a. The next illustration uses
+                the same shape, with a = k and b = −kt for each step location t.
               </p>
+            </div>
+            <div class="approx-copy" data-step="fit" hidden>
+              <span class="micro">3 / Cybenko, 1989</span>
+              <h3>One hidden layer is enough.</h3>
               <p>
                 The orange pieces show these shifted, scaled sigmoids at their
                 staircase heights. The green curve adds their changes in height
@@ -509,10 +513,6 @@
                 everywhere. That gives us room to walk through the band with
                 small steps, then round their corners.
               </p>
-            </div>
-            <div class="approx-copy" data-step="fit" hidden>
-              <span class="micro">3 / Cybenko, 1989</span>
-              <h3>One hidden layer is enough.</h3>
               <p>
                 The picture gives us intuition in one dimension. Cybenko's
                 theorem covers any finite input dimension:
@@ -605,7 +605,6 @@
                 <span data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"></span>
               </div>
               <p id="logistic-caption" class="caption" aria-live="polite"></p>
-              <h3>Now combine near steps</h3>
             </div>
             <div id="approx-chart"></div>
             <div id="sigmoid-controls" hidden>
