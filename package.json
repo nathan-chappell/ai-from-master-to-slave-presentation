@@ -1,0 +1,25 @@
+{
+  "name": "ai-from-master-to-slave",
+  "version": "1.0.0",
+  "description": "Self-contained interactive presentation built with vanilla TypeScript and Vite",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "format": "prettier --write index.html src/*.ts src/style.css *.config.ts tests/*.ts",
+    "test": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "katex": "^0.19.1"
+  }
+}

@@ -1,0 +1,45 @@
+# AI: from Master to Slave
+
+A vanilla TypeScript + Vite version of the supplied Sites presentation. No React. KaTeX renders equations, with its fonts embedded in the export.
+
+## Development
+
+```sh
+npm ci
+npm run dev
+```
+
+Edit `index.html` for slide content and speaker notes, `src/style.css` for styling, and `src/main.ts` for interactions. Datasets and their original provenance are in `src/data/`. The unused portrait from the original archive is preserved in `src/assets/`.
+
+## Single-file export
+
+```sh
+npm run build
+```
+
+This runs strict TypeScript checking and writes **only `dist/index.html`**. Open that file directly in a browser or send it as an attachment. Styles, scripts, chart datasets, CSV downloads, and provenance text are included. External source links still require an internet connection when followed.
+
+Use `npm run check` to type-check, `npm run format` to format source, or `npm run preview` to serve the export locally. The existing Sites hosting configuration still points at `dist`.
+
+The presentation content and dataset claims are preserved from the supplied archive; this migration does not independently verify them.
+
+## Interaction and checks
+
+Scroll a mouse wheel or trackpad to move smoothly between sections. Longer sections scroll normally until their edge. Touch uses native scroll snapping. Page Up/Down and Left/Right navigate, and N opens notes. Reduced-motion preferences are respected.
+
+The sigmoid tab plots `sigma(a*x + b)` over [-4, 4], with independent a/b sliders and a reset button. The other two tabs retain the epsilon-band construction.
+
+Author equations with `data-tex` on a `div` (display) or `span` (inline). `src/math.ts` renders these with KaTeX and accessible MathML; speaker-note equations are rendered when the dialog opens.
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+Tests run against the exported `file://` HTML, covering offline resources/downloads, keyboard and wheel navigation, long slides, reduced motion, sigmoid edge cases, and desktop/mobile overflow. Screenshots of every section are saved under `test-results/` for visual review.
+
+## Repository and built presentation
+
+Repository: https://github.com/nathan-chappell/ai-from-master-to-slave-presentation
+
+`dist/index.html` is checked into Git so the repository includes the ready-to-open presentation. After editing the source, run `npm run build` (or `npm test`) and commit the updated HTML alongside the source. Download the raw HTML file from GitHub and open it locally; GitHub’s normal file viewer displays its source.

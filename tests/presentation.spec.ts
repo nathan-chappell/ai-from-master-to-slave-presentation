@@ -1,0 +1,152 @@
+import { test, expect } from "@playwright/test";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+
+const presentation = pathToFileURL(resolve("dist/index.html")).href;
+test.beforeEach(async ({ page }) => {
+  await page.goto(presentation);
+  await page.evaluate(() => document.fonts.ready);
+});
+
+test("opens offline with rendered math and working data downloads", async ({
+  page,
+}) => {
+  await expect(page.locator("main > section")).toHaveCount(12);
+  expect(await page.locator(".katex").count()).toBeGreaterThan(20);
+  await expect(page.locator(".katex-error")).toHaveCount(0);
+  const resources = await page.evaluate(() =>
+    performance.getEntriesByType("resource").map((r) => r.name),
+  );
+  expect(resources.filter((url) => !url.startsWith("data:"))).toEqual([]);
+  expect(await page.locator("#scale-chart .point").count()).toBeGreaterThan(
+    700,
+  );
+  for (const name of ["models.csv", "chips.csv", "README.txt"]) {
+    const downloadEvent = page.waitForEvent("download");
+    await page.locator(`[data-download="${name}"]`).click();
+    expect((await downloadEvent).suggestedFilename()).toBe(name);
+  }
+});
+
+test("keyboard navigation and notes work without throwing", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.keyboard.press("PageDown");
+  await expect(page).toHaveURL(/#perfection$/);
+  await expect
+    .poll(() =>
+      page
+        .locator("#perfection")
+        .evaluate((e) => Math.round(e.getBoundingClientRect().top)),
+    )
+    .toBe(58);
+  await page.keyboard.press("n");
+  await expect(page.locator("#speaker-dialog")).toBeVisible();
+  await page.keyboard.press("PageDown");
+  await expect(page).toHaveURL(/#perfection$/);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("PageUp");
+  await expect(page).toHaveURL(/#start$/);
+  expect(errors).toEqual([]);
+});
+
+test("wheel gesture moves exactly one section and permits the next gesture", async ({
+  page,
+}) => {
+  await page.mouse.move(1000, 400);
+  await page.mouse.wheel(0, 120);
+  await page.mouse.wheel(0, 90);
+  await page.mouse.wheel(0, 50);
+  await expect(page).toHaveURL(/#perfection$/);
+  await expect
+    .poll(() =>
+      page
+        .locator("#perfection")
+        .evaluate((e) => Math.round(e.getBoundingClientRect().top)),
+    )
+    .toBe(58);
+  await page.waitForTimeout(250); // A new wheel gesture starts after the inertia idle threshold.
+  await page.mouse.wheel(0, 120);
+  await expect(page).toHaveURL(/#history$/);
+});
+
+test("sigmoid sliders cover positive, negative, zero, and reset states", async ({
+  page,
+}) => {
+  const input = async (id: string, value: string) =>
+    page.locator(id).evaluate((el, v) => {
+      (el as HTMLInputElement).value = v;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
+  const curve = () =>
+    page.locator("#approx-chart path").last().getAttribute("d");
+  const initial = await curve();
+  await input("#sigmoid-a", "4");
+  expect(await curve()).not.toBe(initial);
+  await input("#sigmoid-b", "2");
+  await expect(page.locator("#approx-error")).toContainText("−b/a = -0.50");
+  await input("#sigmoid-a", "-2");
+  await expect(page.locator("#approx-error")).toContainText("−b/a = 1.00");
+  await input("#sigmoid-a", "0");
+  await expect(page.locator("#approx-error")).toContainText(
+    "curve is constant",
+  );
+  await expect(page.locator("#sigmoid-equation .katex")).toHaveCount(1);
+  await page.locator("#sigmoid-reset").click();
+  expect(await curve()).toBe(initial);
+  await page.locator('[data-approx="fit"]').click();
+  await expect(page.locator("#sigmoid-controls")).toBeHidden();
+  await expect(page.locator("#epsilon-control")).toBeVisible();
+  await expect(page.locator("#approx-error")).toContainText(
+    "Guaranteed uniform error",
+  );
+});
+
+test("long sections retain native scrolling until their bottom", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1100, height: 650 });
+  await page
+    .locator("#approximation")
+    .evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.move(900, 400);
+  await page.mouse.wheel(0, 140);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before);
+  expect(
+    await page
+      .locator("#approximation")
+      .evaluate((e) => e.getBoundingClientRect().bottom),
+  ).toBeGreaterThan(58);
+  await expect(page).not.toHaveURL(/#computation$/);
+});
+
+test("reduced motion lands immediately", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.press("PageDown");
+  expect(
+    await page
+      .locator("#perfection")
+      .evaluate((e) => Math.round(e.getBoundingClientRect().top)),
+  ).toBe(58);
+});
+
+for (const size of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`layout and screenshots at ${size.width}px`, async ({ page }, info) => {
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const section of await page.locator("main > section").all()) {
+      const id = await section.getAttribute("id");
+      await section.evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(size.width);
+      await section.screenshot({ path: info.outputPath(`${id}.png`) });
+    }
+  });
+}
