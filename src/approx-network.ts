@@ -6,29 +6,29 @@ const fittedOutputs = [
 ];
 type Unit = { a: number; b: number; c: number };
 type Network = { bias: number; units: Unit[] };
-const initial = (): Network => ({
-  bias: 0.35,
-  units: Array.from({ length: 10 }, (_, j) => ({
-    a: 5 + j * 0.4,
-    b: (-(5 + j * 0.4) * (j + 1)) / 12,
-    c: 0.12 * Math.sin(j * 2 + 1),
-  })),
-});
+// const initial = (): Network => ({
+//   bias: 0.35,
+//   units: Array.from({ length: 10 }, (_, j) => ({
+//     a: 5 + j * 0.4,
+//     b: (-(5 + j * 0.4) * (j + 1)) / 12,
+//     c: 0.12 * Math.sin(j * 2 + 1),
+//   })),
+// });
 function randomNetwork(): Network {
   const units = Array.from({ length: 10 }, () => ({
-    a: 4 + Math.random() * 18,
-    b: -18 + Math.random() * 36,
-    c: Math.random() * 2 - 1,
+    a: 4 + Math.random() * 10,
+    b: -18 + Math.random() * 30,
+    c: 5 + Math.random() * 10,
   }));
   const total = units.reduce((sum, unit) => sum + Math.abs(unit.c), 0) || 1;
-  units.forEach((unit) => (unit.c *= 0.5 / total));
+  units.forEach((unit) => (unit.c *= .5 / total));
   return { bias: 0.4 + Math.random() * 0.2, units };
 }
 const fitted: Network = {
   bias: 0.5527463642,
   units: fittedOutputs.map((c, j) => ({ a: 18, b: (-18 * (j + 0.5)) / 10, c })),
 };
-let network = initial();
+let network = randomNetwork();
 let frame = 0;
 let state = "Ready";
 let selected = 3;
@@ -98,7 +98,7 @@ export function initNetwork(onChange: () => void) {
   };
   el("network-reset").onclick = () => {
     stopNetworkFit();
-    network = initial();
+    network = randomNetwork();
     state = "Ready";
     onChange();
   };

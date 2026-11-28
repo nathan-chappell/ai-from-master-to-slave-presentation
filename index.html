@@ -503,18 +503,12 @@
         <div class="section-head">
           <h2>Neural Networks as General Computers</h2>
           <p>
-            Approximating a function is one kind of power. What about running an
-            algorithm? Encode a machine’s state and tape as numbers, let a
-            network compute the next step, and feed the result back in.
+            Recurrent neural networks have similar universal properties, but they carry out computations and carry state through time, so instead of approximating a function, we ask about computational expressiveness.
           </p>
         </div>
         <div class="controller-demo experiment">
-          <h3>One transition: affine map, ReLU, linear readout</h3>
           <p>
-            Start with a small example: two states and two possible input bits.
-            Can we turn its four rules into a neural network? This controller
-            shows the construction; universality requires a suitable machine and
-            an unbounded tape.
+            For our RNNs to simulate Turing machines, we need to simulate the state transition, as well as the tape.
           </p>
           <div class="controls">
             <label
