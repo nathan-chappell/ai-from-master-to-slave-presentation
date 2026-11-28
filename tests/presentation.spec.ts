@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test("opens offline with rendered math and working data downloads", async ({
   page,
 }) => {
-  await expect(page.locator("main > section")).toHaveCount(12);
+  await expect(page.locator("main > section")).toHaveCount(11);
   expect(await page.locator(".katex").count()).toBeGreaterThan(20);
   await expect(page.locator(".katex-error")).toHaveCount(0);
   const resources = await page.evaluate(() =>
@@ -189,12 +189,10 @@ test("tape plot uses encoded coordinates and keeps 30 fading positions", async (
   page,
 }, info) => {
   const current = () =>
-    page
-      .locator("#tape-current-point")
-      .evaluate((el) => ({
-        x: Number(el.getAttribute("data-x")),
-        y: Number(el.getAttribute("data-y")),
-      }));
+    page.locator("#tape-current-point").evaluate((el) => ({
+      x: Number(el.getAttribute("data-x")),
+      y: Number(el.getAttribute("data-y")),
+    }));
   expect(await current()).toEqual({ x: 0.8125, y: 0.953125 });
   await page.locator('[data-tape="left"]').click();
   expect(await current()).toEqual({ x: 0.25, y: 0.98828125 });
@@ -222,4 +220,21 @@ test("tape plot uses encoded coordinates and keeps 30 fading positions", async (
   await page.locator('[data-tape="reset"]').click();
   await expect(page.locator(".tape-trail-point")).toHaveCount(1);
   expect(await current()).toEqual({ x: 0.8125, y: 0.953125 });
+});
+
+test("combined programming section keeps the sampling demonstration available", async ({
+  page,
+}) => {
+  await expect(
+    page.locator('main > section[data-name="Why programming?"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator("#language .programming-story article"),
+  ).toHaveCount(3);
+  await expect(page.locator("#temperature")).toBeHidden();
+  await page.locator(".language-details summary").click();
+  await expect(page.locator("#temperature")).toBeVisible();
+  await page.locator("#sample").click();
+  await expect(page.locator("#sampled")).toHaveText(/^(return|if|raise|pass)$/);
+  await expect(page.locator("#language .katex-error")).toHaveCount(0);
 });

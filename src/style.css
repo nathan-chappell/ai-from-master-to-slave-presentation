@@ -1823,3 +1823,62 @@ blockquote {
     margin: auto;
   }
 }
+
+/* A single narrative connects model training to programming feedback. */
+.section-alias {
+  height: 0;
+  scroll-margin-top: var(--header);
+}
+.programming-story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+}
+.programming-story article {
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+}
+.programming-story h3 {
+  margin: 12px 0;
+}
+.programming-story p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.programming-payoff {
+  margin-top: 24px;
+  border-left: 3px solid var(--teal);
+  padding: 4px 0 4px 20px;
+}
+.programming-payoff h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.programming-payoff p {
+  margin: 0;
+  font-size: 15px;
+}
+.language-details {
+  border-block: 1px solid var(--line);
+  margin-top: 24px;
+  padding: 14px 0;
+}
+.language-details summary {
+  cursor: pointer;
+  font: 12px/1.5 var(--mono);
+}
+.language-details .two-col {
+  margin-top: 28px;
+}
+.programming-caveat {
+  margin-top: 14px;
+}
+@media (max-width: 700px) {
+  .programming-story {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .programming-payoff {
+    margin-top: 20px;
+  }
+}

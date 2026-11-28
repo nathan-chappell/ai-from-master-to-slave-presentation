@@ -754,58 +754,119 @@
         >
       </section>
 
-      <section id="language" data-name="Language & instruction following">
-        <div class="eyebrow">07 / Language models</div>
+      <section id="language" data-name="Why programming?">
+        <span id="programming" class="section-alias" aria-hidden="true"></span>
+        <div class="eyebrow">07 / Back to the question</div>
         <div class="section-head">
-          <h2>Drop “large” for a moment.</h2>
+          <h2>Why does this work<br />so well for code?</h2>
           <p>
-            A language model gives a probability distribution over token
-            sequences. A neural network supplies the next-token scores; softmax
-            converts them to probabilities.
+            We have seen what networks can represent. How do we get from that
+            capacity to a model that writes a useful program?
           </p>
         </div>
-        <div class="two-col">
-          <div>
-            <div
-              class="math"
-              data-tex="p(x_1,\ldots,x_n)=\prod_{t=1}^{n}p(x_t\mid x_{&lt;t})"
-            ></div>
-            <div
-              class="math"
-              data-tex="p_i=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}"
-            ></div>
-            <p>Sample a token, append it to the context, and evaluate again.</p>
-            <div class="rule">
-              <h3>Instruction following is additional training.</h3>
+        <div class="programming-story">
+          <article>
+            <span class="micro">01 / Learn the patterns</span>
+            <h3>Plenty of examples, recurring ideas.</h3>
+            <p>
+              Source code, documentation, tests, and worked examples provide
+              training material. Parsing, search, iteration, and state recur
+              across very different applications.
+            </p>
+            <p>
+              A language model learns to predict continuations of this text,
+              including code.
+            </p>
+          </article>
+          <article>
+            <span class="micro">02 / Make it useful</span>
+            <h3>A continuation becomes an answer.</h3>
+            <p>
+              Predicting the next token does not, by itself, mean following a
+              request. Demonstrations and feedback train the model toward the
+              responses we want.
+            </p>
+            <p>
+              Now we can give it a programming task and get a candidate
+              solution.
+            </p>
+          </article>
+          <article>
+            <span class="micro">03 / Check the result</span>
+            <h3>We can run the candidate.</h3>
+            <p>
+              A compiler, type checker, or test can tell us something about
+              whether the program works. We can use that feedback to improve the
+              next attempt.
+            </p>
+            <p>
+              Programming supplies many tasks where checking an answer can be
+              automated.
+            </p>
+          </article>
+        </div>
+        <div class="programming-payoff">
+          <h3>Useful feedback needs a useful starting point.</h3>
+          <p>
+            The model must already find some successful answers. That gives
+            training something to reinforce, and gives a coding agent something
+            to test and revise. Abundant examples, reusable ideas, and strong
+            demand help explain why programming has been so productive.
+          </p>
+        </div>
+        <details class="language-details">
+          <summary>
+            A closer look: next-token prediction and temperature
+          </summary>
+          <div class="two-col">
+            <div>
               <p>
-                Continuing text and responding helpfully to a request are
-                different objectives. Demonstrations, preference feedback, and
-                reinforcement learning change the model’s behavior.
+                A language model assigns probabilities to token sequences. A
+                neural network supplies next-token scores, and softmax converts
+                those scores to probabilities.
+              </p>
+              <div
+                class="math"
+                data-tex="p(x_1,\ldots,x_n)=\prod_{t=1}^{n}p(x_t\mid x_{&lt;t})"
+              ></div>
+              <div
+                class="math"
+                data-tex="p_i=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}"
+              ></div>
+              <p>
+                Sample a token, append it to the context, and evaluate again.
+                Instruction tuning changes the model's behavior; sampling alone
+                does not teach it to follow a request.
               </p>
             </div>
-          </div>
-          <figure class="experiment">
-            <figcaption>Softmax · a four-token illustration</figcaption>
-            <pre>def square(x):
+            <figure class="experiment">
+              <figcaption>Softmax · a four-token illustration</figcaption>
+              <pre>def square(x):
     <span id="sampled">▌</span></pre>
-            <div id="probabilities"></div>
-            <label class="slider"
-              >Temperature <output id="temperature-value">1.0</output
-              ><input
-                id="temperature"
-                aria-label="Temperature"
-                type="range"
-                min="0.2"
-                max="3"
-                value="1"
-                step="0.1" /></label
-            ><button id="sample">Sample next token</button>
-            <p class="caption">
-              Fixed illustrative logits [3, 1.9, 1.1, 0]. This is the softmax
-              computation, not a live model response.
-            </p>
-          </figure>
-        </div>
+              <div id="probabilities"></div>
+              <label class="slider"
+                >Temperature <output id="temperature-value">1.0</output
+                ><input
+                  id="temperature"
+                  aria-label="Temperature"
+                  type="range"
+                  min="0.2"
+                  max="3"
+                  value="1"
+                  step="0.1" /></label
+              ><button id="sample">Sample next token</button>
+              <p class="caption">
+                Fixed illustrative logits [3, 1.9, 1.1, 0]. This is the softmax
+                computation, not a live model response.
+              </p>
+            </figure>
+          </div>
+        </details>
+        <p class="caption programming-caveat">
+          Training can update the model's weights from feedback. A coding agent
+          can use test results within a session without changing its weights.
+          Passing a test establishes what that test checks.
+        </p>
         <div class="sources">
           <a
             href="https://arxiv.org/abs/2203.02155"
@@ -814,8 +875,15 @@
             >InstructGPT · demonstrations, rankings, RLHF</a
           >
         </div>
-        <template class="speaker"
-          ><p>
+        <template class="speaker">
+          <p>
+            The preceding results concern what a network can represent. This
+            brings us back to the question in the title: why has programming
+            been a particularly productive application? The connection here is
+            from learning patterns, through following a task, to getting useful
+            feedback on the result.
+          </p>
+          <p>
             Conceptually, tokens can be represented by one-hot vectors;
             practical models use embedding lookups. The network produces one
             logit per vocabulary item. Temperature adjusts the sampling
@@ -833,77 +901,8 @@
             reinforcement learning. A thumbs-up/down interface is an intuitive
             example of feedback, not a complete description of that training
             pipeline.
-          </p></template
-        >
-      </section>
-
-      <section id="programming" data-name="Why programming?">
-        <div class="eyebrow">08 / The question</div>
-        <div class="section-head">
-          <h2>Programming gives us<br />something we can check.</h2>
-          <p>
-            There is plenty of source data, the same problems appear across
-            domains, and there are eager customers. Programming also gives us
-            unusually useful reward signals.
           </p>
-        </div>
-        <div class="coding-grid">
-          <div class="reasons">
-            <article>
-              <span>01</span>
-              <div>
-                <h3>Reusable abstractions</h3>
-                <p>
-                  Iteration, parsing, search, state, resource management. The
-                  same ideas appear under different names.
-                </p>
-              </div>
-            </article>
-            <article>
-              <span>02</span>
-              <div>
-                <h3>Available examples</h3>
-                <p>
-                  Source code, documentation, tests, questions, and worked
-                  solutions.
-                </p>
-              </div>
-            </article>
-            <article>
-              <span>03</span>
-              <div>
-                <h3>Executable feedback</h3>
-                <p>
-                  Compilers, type checkers, and tests can evaluate candidates
-                  without a person reading every response.
-                </p>
-              </div>
-            </article>
-          </div>
-          <div class="feedback">
-            <div class="micro">A development loop</div>
-            <div class="feedback-row">
-              <span>Generate a candidate</span><b>01</b>
-            </div>
-            <div class="feedback-row"><span>Run the checks</span><b>02</b></div>
-            <div class="feedback-row"><span>Use the result</span><b>03</b></div>
-            <p>
-              The model has to be good enough to find useful solutions in the
-              first place. A reward signal is of little use if every attempt
-              fails.
-            </p>
-            <p class="caption">
-              Training can update the model from this feedback. A coding agent
-              can use feedback within a session without updating its weights.
-            </p>
-          </div>
-        </div>
-        <div class="bottom-note">
-          The specification still matters. Passing a test establishes what that
-          test checks.
-        </div>
-        <template class="speaker"
-          ><p>
+          <p>
             These are the reasons I think programming has been particularly
             productive: abstraction opportunities across domains, abundant data,
             strong commercial demand, and tasks with useful automatic reward
@@ -915,12 +914,12 @@
             learning. At deployment, a coding agent can also run tests and
             revise its work; that is a tool-using inference loop, not
             necessarily a training update.
-          </p></template
-        >
+          </p>
+        </template>
       </section>
 
       <section id="engineering" data-name="From NLP pipelines to one model">
-        <div class="eyebrow">09 / In practice</div>
+        <div class="eyebrow">08 / In practice</div>
         <div class="section-head">
           <h2>From NLP pipelines<br />to one model</h2>
           <p>
@@ -1034,7 +1033,7 @@
       </section>
 
       <section id="agents" data-name="Workflows & agents">
-        <div class="eyebrow">10 / In practice</div>
+        <div class="eyebrow">09 / In practice</div>
         <div class="section-head">
           <h2>From a fixed workflow<br />to an agent loop</h2>
           <p>
@@ -1205,7 +1204,7 @@
       </section>
 
       <section id="protostar" data-name="Beyond LLMs">
-        <div class="eyebrow">11 / Applications</div>
+        <div class="eyebrow">10 / Applications</div>
         <div class="section-head">
           <h2>AI other than LLMs</h2>
           <p>
