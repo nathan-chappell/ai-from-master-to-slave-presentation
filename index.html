@@ -918,16 +918,26 @@
         </template>
       </section>
 
-      <section id="engineering" data-name="From NLP pipelines to one model">
-        <div class="eyebrow">08 / In practice</div>
+      <section
+        id="engineering"
+        data-name="Specialist NLP: the engineering burden"
+      >
+        <div class="eyebrow">08 / A history of LLMs in practice</div>
         <div class="section-head">
-          <h2>From NLP pipelines<br />to one model</h2>
+          <h2>The model worked.<br />Then came the application.</h2>
           <p>
-            BERT could extract an answer from a paragraph. All we had to do was
-            get the paragraph with the answer. That turned out to be a whole
-            field.
+            When I started with NLP, I could extract information from a
+            sentence. The harder question was what the application should do
+            with it.
           </p>
         </div>
+        <ol class="evolution-rail" aria-label="The practical progression">
+          <li class="current">Specialist NLP</li>
+          <li>Completions & chat</li>
+          <li>Structured actions</li>
+          <li>Agent loops</li>
+          <li>Useful work</li>
+        </ol>
         <div class="pipeline">
           <div>
             <span>Question</span>
@@ -949,99 +959,302 @@
             <p>Decide what to do with it.</p>
           </div>
         </div>
-        <div class="two-col lower">
+
+        <div class="two-col era-reflection">
           <div>
+            <h3>“Get the paragraph with the answer.”</h3>
             <p>
-              Three or four NLP models, strapped together inside a chatbot state
-              machine. Each had to be deployed, monitored, maintained, and
-              improved. Making the result worth the cost was difficult.
-            </p>
-            <p>
-              A language model could handle classification, extraction, and a
-              reply in one prompt. In a property-manager chatbot, text or a JSON
-              object was enough for the application to act on.
-            </p>
-            <p>
-              Early versions still needed tedious prompting and output cleanup.
-              Constrained decoding later made supported schemas enforceable.
+              BERT made extractive question answering impressive: given the
+              question and the right paragraph, select the answer. Finding that
+              paragraph turned out to be a whole field: information retrieval.
             </p>
           </div>
-          <div class="example">
-            <div class="micro">Tenant</div>
-            <p>“My sink is clogged. I need to report it.”</p>
-            <div class="micro">Structured output</div>
-            <pre>
-{
-  "type": "maintenance-request",
-  "category": "plumbing",
-  "priority": "medium"
-}</pre>
-            <p class="caption">
-              Illustrative output using the original project’s schema.
+          <div>
+            <h3>Every box became our responsibility.</h3>
+            <p>
+              Three or four specialist models, a chatbot state machine,
+              deployment, monitoring, maintenance. Even a good model could leave
+              us with a product that was too much work to keep alive.
             </p>
           </div>
+        </div>
+        <div class="bottom-note">
+          That was my starting point: a lot of engineering on behalf of the
+          models. Then the completion APIs arrived.
         </div>
         <div class="sources">
           <a
             href="https://arxiv.org/abs/1810.04805"
             target="_blank"
             rel="noopener"
-            >BERT · 2018</a
-          ><a
-            href="https://openai.com/index/introducing-structured-outputs-in-the-api/"
-            target="_blank"
-            rel="noopener"
-            >Constrained decoding & structured outputs</a
+            >BERT · extractive question answering</a
           >
         </div>
         <template class="speaker"
           ><p>
-            When I started working with NLP, I learned about all the different
-            things models could extract from language. Then came the question:
-            suppose I can get whatever information I want from this
-            sentence—what should the application do with it?
+            This is a history of NLP in practice as I experienced it, not an
+            exhaustive chronology. When I learned what models could extract from
+            language, I started asking what the application should actually do
+            with that information.
           </p>
           <p>
-            Extractive question answering made the problem especially clear. It
-            worked well once you had the right paragraph. Finding that paragraph
-            was not a minor implementation detail; it was information retrieval.
+            With extractive question answering, the model selected a span from a
+            supplied paragraph. Getting the right paragraph was an
+            information-retrieval problem of its own. Putting several models
+            behind a chatbot meant owning all the integration and operational
+            work.
           </p>
           <p>
-            The models could perform well while the product still failed to
-            justify the engineering and maintenance burden. This is the
-            experience behind the title of the talk.
-          </p>
-          <p>
-            The prompt contained apartment information, examples, and output
-            formats for search, maintenance, lease renewal, or a plain-text
-            reply. It effectively became a Swiss army knife of NLP.
-          </p>
-          <p>
-            Our application was still responsible for routing the result,
-            performing actions, and deciding whether to make another model call.
-            Early models often produced invalid output, so output sanitation was
-            a significant part of the work.
-          </p>
-          <p>
-            Constrained decoding limits token choices according to a grammar,
-            including grammars derived from supported JSON schemas. It enforces
-            output form, not factual correctness or the wisdom of an action.
-            Reliable structure makes it easier to integrate the model with an
-            existing application.
+            The maintenance cost was often harder to justify than the model
+            performance. This is the first part of what I mean by working for
+            the AI.
           </p></template
         >
       </section>
 
-      <section id="agents" data-name="Workflows & agents">
-        <div class="eyebrow">09 / In practice</div>
+      <section id="interfaces" data-name="Completions, chat, and multimodality">
+        <div class="eyebrow">09 / The interface changes</div>
         <div class="section-head">
-          <h2>From a fixed workflow<br />to an agent loop</h2>
+          <h2>First a continuation.<br />Then a conversation.</h2>
           <p>
-            With a capable model, instructions, and a well-designed environment,
-            the organizing idea becomes much simpler: keep calling the model
-            while it has work to do.
+            The early API asked for a piece of text to continue. Conversations
+            became a central use case, and the models and interfaces adapted
+            around them.
           </p>
         </div>
+        <ol class="evolution-rail" aria-label="The practical progression">
+          <li>Specialist NLP</li>
+          <li class="current">Completions & chat</li>
+          <li>Structured actions</li>
+          <li>Agent loops</li>
+          <li>Useful work</li>
+        </ol>
+        <div class="evolution-cards">
+          <article>
+            <span class="micro">Completions</span>
+            <h3>Provide the beginning.</h3>
+            <div class="api-example">
+              <span>Prompt</span>
+              <p>A long, long time ago,</p>
+              <span>Possible continuation</span>
+              <p>in a galaxy far, far away.</p>
+            </div>
+            <p>
+              We assembled instructions, examples, and conversation turns into
+              one string.
+            </p>
+          </article>
+          <article>
+            <span class="micro">Chat Completions</span>
+            <h3>Send the conversation.</h3>
+            <div class="api-example">
+              <span>Instructions</span>
+              <p>Answer for the property manager.</p>
+              <span>User message</span>
+              <p>When is the office open?</p>
+            </div>
+            <p>
+              Messages and roles gave conversation a structure.
+              Instruction-following models made the replies more useful.
+            </p>
+          </article>
+          <article>
+            <span class="micro">Vision & speech</span>
+            <h3>Work beyond typed text.</h3>
+            <div class="api-example">
+              <span>Image input</span>
+              <p>A photograph of the problem.</p>
+              <span>Audio interfaces</span>
+              <p>Transcribe a request or speak the reply.</p>
+            </div>
+            <p>
+              More kinds of input and output became available. The application
+              still had to decide what happened next.
+            </p>
+          </article>
+        </div>
+        <div class="bottom-note">
+          A better conversation was useful. For our application, the next step
+          was a response that software could act on.
+        </div>
+        <div class="sources">
+          <a
+            href="https://developers.openai.com/api/docs/guides/migrate-to-responses"
+            target="_blank"
+            rel="noopener"
+            >Chat messages and Responses</a
+          ><a
+            href="https://developers.openai.com/api/docs/guides/images-vision"
+            target="_blank"
+            rel="noopener"
+            >Image inputs</a
+          ><a
+            href="https://developers.openai.com/api/docs/guides/audio"
+            target="_blank"
+            rel="noopener"
+            >Audio interfaces</a
+          >
+        </div>
+        <template class="speaker"
+          ><p>
+            The notes begin this part before ChatGPT, when the completion
+            interface was the natural way to use the model. You supplied a
+            prefix and received more text. A conversation could be encoded as
+            that text, and conversation quickly became a major application.
+          </p>
+          <p>
+            Chat messages and instruction following are related improvements,
+            but they are not the same thing. An API can structure roles and
+            turns; the model still has to learn to respond to the request rather
+            than continue the wrong side of the conversation.
+          </p>
+          <p>
+            Vision, speech recognition, and speech generation widened the
+            possible applications. These capabilities arrived through
+            overlapping models and interfaces, not one endpoint replacing every
+            other endpoint. The examples on this slide illustrate the
+            interaction shape rather than executable API requests.
+          </p></template
+        >
+      </section>
+
+      <section
+        id="structured-actions"
+        data-name="A property-manager chatbot: from JSON to tools"
+      >
+        <div class="eyebrow">10 / One model, several jobs</div>
+        <div class="section-head">
+          <h2>One prompt became<br />a Swiss army knife.</h2>
+          <p>
+            Our property-manager chatbot needed to answer questions, handle
+            maintenance, and route lease renewals. One model could choose an
+            output shape for each job.
+          </p>
+        </div>
+        <ol class="evolution-rail" aria-label="The practical progression">
+          <li>Specialist NLP</li>
+          <li>Completions & chat</li>
+          <li class="current">Structured actions</li>
+          <li>Agent loops</li>
+          <li>Useful work</li>
+        </ol>
+        <div class="two-col property-story">
+          <div>
+            <h3>Tell us what to do next.</h3>
+            <p>
+              The prompt supplied apartment information, examples, and output
+              formats for search, maintenance, renewal, or a plain-text reply.
+            </p>
+            <div class="example">
+              <div class="micro">Tenant</div>
+              <p>“My sink is clogged. I need to report it.”</p>
+              <div class="micro">Structured output</div>
+              <pre>
+{
+  "type": "maintenance-request",
+  "category": "plumbing",
+  "priority": "medium"
+}</pre>
+            </div>
+            <p class="caption">
+              Illustrative result for the original project. The application
+              creates the request and returns a link.
+            </p>
+          </div>
+          <div class="integration-steps">
+            <article>
+              <span class="micro">Prompted JSON</span>
+              <h3>Useful, but fragile.</h3>
+              <p>
+                One call could classify the request and extract its details. We
+                still had to parse, validate, repair, and retry the output.
+              </p>
+            </article>
+            <article>
+              <span class="micro">Function calling</span>
+              <h3>An explicit request for an action.</h3>
+              <p>
+                The model names a tool and supplies arguments. Our application
+                executes it and sends the result back.
+              </p>
+            </article>
+            <article>
+              <span class="micro">Structured Outputs</span>
+              <h3>A stronger contract for the format.</h3>
+              <p>
+                A supported schema gives us predictable fields and types. The
+                application still checks the decision and handles failures.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="bottom-note">
+          The missing piece was orchestration: after search, or after creating a
+          request, who decides which call comes next?
+        </div>
+        <div class="sources">
+          <a
+            href="https://developers.openai.com/api/docs/guides/function-calling"
+            target="_blank"
+            rel="noopener"
+            >Function calling</a
+          ><a
+            href="https://developers.openai.com/api/docs/guides/structured-outputs"
+            target="_blank"
+            rel="noopener"
+            >Structured Outputs</a
+          >
+        </div>
+        <template class="speaker"
+          ><p>
+            The original chatbot prompt mixed apartment facts, conversation
+            examples, and several output schemas. It could act as a Swiss army
+            knife of NLP: classification, extraction, search requests, and
+            user-facing replies were all within reach of one model.
+          </p>
+          <p>
+            This worked surprisingly well, but early outputs still needed
+            tedious parsing and sanitation. The original notes contain an
+            electrical category for a clogged sink; the illustrative slide uses
+            plumbing. That is also a useful reminder that valid JSON does not
+            guarantee the right decision.
+          </p>
+          <p>
+            Function calling makes the request for an action explicit. A tool
+            call is not itself the execution: the application performs the
+            operation and returns the result.
+          </p>
+          <p>
+            Constrained decoding narrows token choices to satisfy a supported
+            grammar or schema. That improves the output contract, while
+            refusals, incomplete responses, API errors, and application-specific
+            rules still need handling.
+          </p>
+          <p>
+            Once structured actions were practical, the next problem was
+            deciding how to sequence them. Our earlier implementation encoded
+            the routes in application code.
+          </p></template
+        >
+      </section>
+
+      <section id="agents" data-name="Responses and the agent loop">
+        <div class="eyebrow">11 / Orchestration becomes explicit</div>
+        <div class="section-head">
+          <h2>From choosing every branch<br />to running a loop.</h2>
+          <p>
+            Our first chatbot followed a fixed workflow. With tools and their
+            results in context, the model can choose the next action and keep
+            working.
+          </p>
+        </div>
+        <ol class="evolution-rail" aria-label="The practical progression">
+          <li>Specialist NLP</li>
+          <li>Completions & chat</li>
+          <li>Structured actions</li>
+          <li class="current">Agent loops</li>
+          <li>Useful work</li>
+        </ol>
         <div class="systems-grid">
           <figure>
             <figcaption>Application chooses the route</figcaption>
@@ -1073,138 +1286,173 @@
             </p>
           </figure>
         </div>
-        <div class="bottom-note">
-          <strong>Progressive disclosure:</strong> give general guidance first;
-          load the detailed tools and instructions when the task needs them.
+
+        <div class="response-callout">
+          <div>
+            <span class="micro">Responses & agent tooling</span>
+            <h3>Carry the work between turns.</h3>
+          </div>
+          <p>
+            Tool calls, tool results, conversation state, and built-in tools
+            become explicit parts of the interface. SDKs help organize execution
+            and tracing.
+          </p>
         </div>
-        <details class="interface-history">
-          <summary>How the interfaces developed / 2023–2025</summary>
-          <div class="interface-table">
-            <div class="interface-row">
-              <span class="date">Early completion APIs</span>
-              <h3>Continue this text.</h3>
-              <p>
-                The application formats the prompt, parses the output, and
-                decides what happens next.
-              </p>
-            </div>
-            <div class="interface-row">
-              <span class="date">June 2023</span>
-              <h3>Function calling</h3>
-              <p>
-                Chat models can request functions with structured arguments. The
-                application executes the calls.
-              </p>
-            </div>
-            <div class="interface-row">
-              <span class="date">August 2024</span>
-              <h3>Structured Outputs</h3>
-              <p>
-                Supported JSON schemas can constrain generation. Fewer
-                integration problems have to be solved by cleanup and retries.
-              </p>
-            </div>
-            <div class="interface-row">
-              <span class="date">March 2025</span>
-              <h3>Responses & Agents SDK</h3>
-              <p>
-                Tool results, state, hosted tools, and orchestration become more
-                explicit parts of the interface.
-              </p>
-            </div>
-          </div>
-          <div class="sources">
-            <a
-              href="https://openai.com/index/function-calling-and-other-api-updates/"
-              target="_blank"
-              rel="noopener"
-              >Function calling · 13 June 2023</a
-            ><a
-              href="https://openai.com/index/introducing-structured-outputs-in-the-api/"
-              target="_blank"
-              rel="noopener"
-              >Structured Outputs · 6 August 2024</a
-            ><a
-              href="https://openai.com/index/new-tools-for-building-agents/"
-              target="_blank"
-              rel="noopener"
-              >Responses · 11 March 2025</a
-            >
-          </div>
-        </details>
-        <p class="practical-note">
-          The remaining problems are orchestration, concurrency, shared state,
-          and which context continues. The machinery is more capable; organizing
-          the work still matters.
+        <p class="caption">
+          Chat Completions and Responses coexist. An agent loop is a control
+          pattern; it does not depend on one particular API name.
         </p>
         <div class="sources">
           <a
-            href="https://openai.com/index/new-tools-for-building-agents/"
+            href="https://developers.openai.com/api/docs/guides/migrate-to-responses"
             target="_blank"
             rel="noopener"
-            >Responses API & agent tooling</a
+            >Responses and state</a
+          ><a
+            href="https://developers.openai.com/api/docs/guides/function-calling"
+            target="_blank"
+            rel="noopener"
+            >The tool-call cycle</a
+          >
+          <a
+            href="https://developers.openai.com/api/docs/guides/agents/integrations-observability"
+            target="_blank"
+            rel="noopener"
+            >SDK integrations &amp; tracing</a
           >
         </div>
         <template class="speaker"
           ><p>
-            For our earlier system, classification selected a branch:
-            maintenance generated a form, renewal escalated to a human, and
-            search fed another model call. An optional guardrail checked the
-            reply.
+            In the property-manager workflow, classification selected a branch.
+            Maintenance extracted details and prepared a form; renewal escalated
+            to a human; search retrieved text and fed another model call. A
+            final guardrail could check the reply. We maintained that graph.
           </p>
           <p>
-            In the agent loop, the model requests tools, the runtime performs
-            the calls, and the results go back into context. The model continues
-            until it returns an answer or the runtime stops it. The surrounding
-            application still owns permissions and limits.
+            The loop is simpler to describe: ask the model, perform requested
+            tools, return their results, and repeat until a final answer or a
+            stopping condition. The runtime still owns execution, permissions,
+            and limits.
           </p>
           <p>
-            Completions, chat messages, multimodal input, Responses, MCP, SDKs,
-            skills, harness plugins: there are a lot of moving parts and
-            competing conventions. Chat completions remains a familiar
-            interface; different pieces solve different problems.
+            Responses makes stored context, typed output items, and built-in
+            tools more explicit. Custom function execution remains the
+            responsibility of the application. SDKs and harnesses help manage
+            the surrounding work.
           </p>
           <p>
-            Around March 2026, I tried coding agents again and noticed that they
-            were actually helpful. That is my experience of crossing a practical
-            threshold, not a claim that usefulness began on one universally
-            agreed date.
+            This is a progression in the integration burden, not a claim that
+            each new API immediately made the model capable enough for every
+            task. Earlier models could still be too slow, expensive, or
+            unreliable for the work we wanted to delegate.
+          </p></template
+        >
+      </section>
+
+      <section
+        id="useful-work"
+        data-name="When coding agents became useful to me"
+      >
+        <div class="eyebrow">12 / Capabilities catch up</div>
+        <div class="section-head">
+          <h2>Then I tried it again.<br />It was actually helpful.</h2>
+          <p>
+            The loop was not the whole breakthrough. Models had to become
+            capable and practical enough to get through real work with it.
+          </p>
+        </div>
+        <ol class="evolution-rail" aria-label="The practical progression">
+          <li>Specialist NLP</li>
+          <li>Completions & chat</li>
+          <li>Structured actions</li>
+          <li>Agent loops</li>
+          <li class="current">Useful work</li>
+        </ol>
+        <div class="two-col capability-story">
+          <div class="threshold-note">
+            <span class="micro">My experience / around March 2026</span>
+            <blockquote>“There was no big leap that I remember.”</blockquote>
+            <p>
+              The improvements were incremental. When I tried the tools again, I
+              noticed I could give them a substantial piece of development work
+              and get useful results.
+            </p>
+          </div>
+          <div class="integration-steps">
+            <article>
+              <span class="micro">A capable model</span>
+              <h3>Follow the task and use feedback.</h3>
+              <p>
+                Instructions and access to a working development environment can
+                now be enough to delegate substantial work.
+              </p>
+            </article>
+            <article>
+              <span class="micro">Progressive disclosure</span>
+              <h3>Load details when they matter.</h3>
+              <p>
+                Start with general guidance. Bring in tools, skills, and
+                task-specific instructions as the work calls for them.
+              </p>
+            </article>
+            <article>
+              <span class="micro">The next engineering problems</span>
+              <h3>Coordinate the work.</h3>
+              <p>
+                Several agents introduce concurrency, shared state, progress
+                tracking, and questions about which context should continue.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="ecosystem-note">
+          <strong>The product landscape is still messy.</strong> Chat
+          Completions, Responses, realtime interfaces, MCP, SDKs, plugins, and
+          skills address different parts of the system. Names and conventions
+          overlap. The useful pattern is a capable model, a loop, and an
+          environment it can work in.
+        </div>
+        <template class="speaker"
+          ><p>
+            The original notes describe a practical threshold around March 2026.
+            I present that here as my experience rather than as a universally
+            agreed date or a claim that one release invented useful coding
+            agents.
           </p>
           <p>
-            Giving a strong model direct instructions and access to an operating
-            system can now get a lot of work done. With several agents,
-            orchestration, concurrency, shared state, and session continuity
-            become the difficult parts.
+            There was no single leap that I remember. Earlier systems often felt
+            too expensive, slow, or unreliable for the tasks I wanted them to
+            handle. I tried them again and noticed that they were actually
+            helpful.
           </p>
           <p>
-            There was no single big leap that I remember. I used the tools again
-            and noticed they had become helpful. March 2026 describes my
-            experience of the threshold; it is not a universal date when agents
-            became useful.
+            Two ideas made the organization easier to understand: the agent
+            loop, and progressive disclosure. Give general guidance first, then
+            load detailed tools and skills when they are useful. A good working
+            environment matters as much as the names of the interfaces.
           </p>
           <p>
-            The product landscape has been messy: long betas, deprecations,
-            overlapping APIs, and competing conventions. The early completion
-            APIs gave way to chat messages, multimodal input, explicit function
-            calls, and interfaces such as Responses. These developments overlap
-            rather than replacing one another in a clean sequence.
+            The ecosystem is not a tidy ladder. Chat Completions remains
+            supported, Responses adds other facilities, and realtime interfaces,
+            MCP, SDKs, plugins, and skills serve different roles. There have
+            been long betas, deprecations, and competing conventions.
           </p>
           <p>
-            For many tasks, an agent with search is much easier to put to work
-            than a bespoke retrieval system. Private collections still create
-            their own indexing, access, and retrieval problems.
+            For some tasks an agent with search is much easier to put to work
+            than a bespoke retrieval system. Private collections still bring
+            indexing, access, and retrieval problems. The practical point is to
+            choose the machinery that helps the task.
           </p>
           <p>
-            A capable model in a well-designed environment can do a substantial
-            amount of work. The newer problems include coordinating several
-            agents, tracking progress, deciding what they share, and deciding
-            which session should continue when new work arrives.
+            With multiple agents, new difficulties appear: coordination,
+            concurrency, shared state, tracking progress, and deciding which
+            session continues when work arrives. The work has shifted again.
           </p></template
         >
       </section>
 
       <section id="protostar" data-name="Beyond LLMs">
-        <div class="eyebrow">10 / Applications</div>
+        <div class="eyebrow">13 / Beyond the LLM story</div>
         <div class="section-head">
           <h2>AI other than LLMs</h2>
           <p>
@@ -1246,19 +1494,7 @@
           The company also works in space and defense. Many of the people
           involved work primarily with hardware or optics.
         </div>
-        <div class="closing-note" id="ending">
-          <span class="micro">From Master to Slave</span>
-          <p>
-            People worry about AI enslaving humanity. What strikes me is how
-            much work we have already done on its behalf—often to no end.
-          </p>
-          <p>
-            Now it is possible to give these systems a substantial piece of work
-            and let them get on with it. I’m happy it’s finally working for me,
-            and not always the other way around.
-          </p>
-          <a href="#start">Back to the beginning ↑</a>
-        </div>
+
         <template class="speaker"
           ><p>
             Protostar contributes computer-vision solutions to partners in
@@ -1281,16 +1517,51 @@
             The company’s work includes space and defense applications, and
             brings together a wide range of technologies and specialties.
           </p>
+        </template>
+      </section>
+
+      <section
+        id="ending"
+        class="dark final-section"
+        data-name="Finally working for me"
+      >
+        <div class="eyebrow">14 / From Master to Slave</div>
+        <h2>Finally working for me.</h2>
+        <div class="final-reflection">
           <p>
-            The title is about the change in my relationship with the work.
-            There is a long intellectual tradition behind these capabilities.
-            There has also been an enormous amount of practical labor spent
-            making the machinery do anything useful.
+            We have spent an enormous amount of intellectual and practical
+            effort trying to make these systems useful. For a long time, getting
+            useful work out of them meant building and maintaining a lot of
+            machinery.
           </p>
           <p>
-            The positive point I want to leave with the young folks is that you
-            can now put these systems to work on your behalf. We should take
-            advantage of that.
+            Now I can give these systems a substantial piece of work and let
+            them get on with it. I’m happy it feels like AI is finally working
+            for me, and not always the other way around.
+          </p>
+        </div>
+        <p class="final-invitation">
+          That is the opportunity I want to leave with you: put these systems to
+          work on your behalf.
+        </p>
+        <a class="begin" href="#start">Back to the beginning ↑</a>
+        <template class="speaker"
+          ><p>
+            The title reflects the change in my relationship with the work.
+            There is an intellectual tradition behind these capabilities
+            stretching back hundreds of years, and a great deal of practical
+            labor spent trying to turn that promise into useful systems.
+          </p>
+          <p>
+            People worry about AI enslaving humanity. My observation is that we
+            have already toiled on its behalf, often without much benefit. Now
+            it feels possible to call on competent systems to do substantial
+            work for us, at least in the information sphere.
+          </p>
+          <p>
+            This is the positive and pragmatic point for the young people in the
+            audience. We should take advantage of what is now useful, while
+            continuing to check the work.
           </p></template
         >
       </section>

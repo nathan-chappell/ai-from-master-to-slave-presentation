@@ -43,3 +43,7 @@ Tests run against the exported `file://` HTML, covering offline resources/downlo
 Repository: https://github.com/nathan-chappell/ai-from-master-to-slave-presentation
 
 `dist/index.html` is checked into Git so the repository includes the ready-to-open presentation. After editing the source, run `npm run build` (or `npm test`) and commit the updated HTML alongside the source. Download the raw HTML file from GitHub and open it locally; GitHub’s normal file viewer displays its source.
+
+## Editorial structure
+
+The closing sequence follows the supplied original talk notes: specialist NLP and its integration burden; completion, chat, and multimodal interfaces; the property-manager example and structured actions; Responses and the agent loop; the personal threshold of useful coding agents; Protostar; and a separate closing reflection on the title. API references appear on the relevant slides. The March 2026 turning point is explicitly a personal recollection, not a universal milestone.

@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test("opens offline with rendered math and working data downloads", async ({
   page,
 }) => {
-  await expect(page.locator("main > section")).toHaveCount(11);
+  await expect(page.locator("main > section")).toHaveCount(15);
   expect(await page.locator(".katex").count()).toBeGreaterThan(20);
   await expect(page.locator(".katex-error")).toHaveCount(0);
   const resources = await page.evaluate(() =>
@@ -147,7 +147,12 @@ for (const size of [
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(size.width);
-      await section.screenshot({ path: info.outputPath(`${id}.png`) });
+      await section.screenshot({
+        path: info.outputPath(`${id}.png`),
+        // Avoid scroll snapping when screenshot capture resizes a tall slide.
+        style:
+          "html { scroll-snap-type: none !important; scroll-behavior: auto !important; } header { visibility: hidden !important; }",
+      });
     }
   });
 }
@@ -237,4 +242,37 @@ test("combined programming section keeps the sampling demonstration available", 
   await page.locator("#sample").click();
   await expect(page.locator("#sampled")).toHaveText(/^(return|if|raise|pass)$/);
   await expect(page.locator("#language .katex-error")).toHaveCount(0);
+});
+
+test("practical history exposes the API progression and ends with the title", async ({
+  page,
+}) => {
+  const ids = await page
+    .locator("main > section")
+    .evaluateAll((els) => els.map((el) => el.id));
+  expect(ids.slice(8)).toEqual([
+    "engineering",
+    "interfaces",
+    "structured-actions",
+    "agents",
+    "useful-work",
+    "protostar",
+    "ending",
+  ]);
+  await expect(page.locator("#interfaces")).toContainText("Chat Completions");
+  await expect(page.locator("#structured-actions")).toContainText(
+    "Structured Outputs",
+  );
+  await expect(page.locator("#agents")).toContainText("Responses");
+  await expect(page.locator("#useful-work")).toContainText(
+    "Progressive disclosure",
+  );
+  await expect(page.locator("#agents details")).toHaveCount(0);
+  await page.locator("#contents").click();
+  await page.locator('#menu-list a[href="#ending"]').click();
+  await expect(page).toHaveURL(/#ending$/);
+  await page.locator("#notes").click();
+  await expect(page.locator("#speaker-content")).toContainText(
+    "positive and pragmatic",
+  );
 });
