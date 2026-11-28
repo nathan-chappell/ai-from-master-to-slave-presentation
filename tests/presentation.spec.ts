@@ -205,6 +205,57 @@ test("network fit animates weights and computed output, resets, and pauses off-t
   expect(await curve()).toBe(initial);
 });
 
+test("randomized weights move neurons and retain consistent edge encodings", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.locator('[data-approx="fit"]').click();
+  const positions = () =>
+    page
+      .locator(".network-unit circle")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => Number(node.getAttribute("cx"))),
+      );
+  const curve = () => page.locator("#sigmoid-sum").getAttribute("d");
+  const initial = await positions();
+  await page.locator("#network-randomize").click();
+  await expect(page.locator("#network-status")).toHaveText("Randomized");
+  const randomized = await positions();
+  expect(randomized).not.toEqual(initial);
+  expect(randomized.every((x) => x >= 210 && x <= 360)).toBe(true);
+  await expect(page.locator(".network-edge-label")).toHaveCount(20);
+  const widths = () =>
+    page.locator(".network-edge").evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        weight: Number(node.getAttribute("data-weight")),
+        kind: node.getAttribute("data-kind"),
+        width: Number(node.getAttribute("stroke-width")),
+        arrow: node.getAttribute("marker-end"),
+      })),
+    );
+  const edges = await widths();
+  for (const edge of edges) {
+    expect(edge.width).toBeCloseTo(
+      0.6 + Math.abs(edge.weight) * (edge.kind === "input" ? 0.15 : 4),
+    );
+    expect(edge.arrow).toContain("network-arrow-");
+  }
+  await page.locator("#network-unit").selectOption({ value: "8" });
+  expect(await widths()).toEqual(edges);
+  await page.locator("#network-fit").click();
+  await page.clock.runFor(1000);
+  expect(await positions()).not.toEqual(randomized);
+  await page.locator("#network-randomize").click();
+  const interrupted = await curve();
+  await page.clock.runFor(3000);
+  expect(await curve()).toBe(interrupted);
+  await expect(page.locator("#network-status")).toHaveText("Randomized");
+  await page.locator("#network-fit").click();
+  await page.clock.runFor(2500);
+  await expect(page.locator("#network-status")).toHaveText("Fitted");
+  await expect(page.locator("#approx-error")).toContainText("0.0219");
+});
+
 test("network fit respects reduced motion and fits on mobile", async ({
   page,
 }) => {

@@ -1763,6 +1763,14 @@ blockquote {
 #network-diagram .network-unit {
   cursor: pointer;
 }
+.network-edge-label {
+  paint-order: stroke;
+  stroke: #f4f7f9;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 .network-inspector {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

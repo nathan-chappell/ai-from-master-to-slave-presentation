@@ -296,15 +296,14 @@
         <div class="eyebrow">05 / Computational power</div>
         <div class="section-head">
           <h2>Universal approximation</h2>
-            <p>
-              Why invest so much time, money, and effort in neural networks?
-              Before asking how to train one, we can ask a mathematical
-              question:
-              <b
-                >what functions can this family of networks (architecture)
-                represent?</b
-              >
-            </p>
+          <p>
+            Why invest so much time, money, and effort in neural networks?
+            Before asking how to train one, we can ask a mathematical question:
+            <b
+              >what functions can this family of networks (architecture)
+              represent?</b
+            >
+          </p>
         </div>
         <div class="approx-layout">
           <div class="approx-explanation">
@@ -456,12 +455,15 @@
                 <span>Weight c <output id="network-c"></output></span>
               </div>
               <p class="caption">
-                Teal: positive weight. Orange: negative weight. Thicker output
-                connections carry larger weights. Output bias:
+                Teal: positive weight. Orange: negative weight. Thicker
+                connections carry larger weights (scaled separately for input
+                and output). More negative neuron bias moves it right; more
+                positive bias moves it left. Output bias:
                 <output id="network-bias"></output>.
               </p>
               <div class="controls">
                 <button id="network-fit">Fit</button
+                ><button id="network-randomize">Randomize</button
                 ><button id="network-reset">Reset</button
                 ><span id="network-status" role="status">Ready</span>
               </div>

@@ -14,6 +14,16 @@ const initial = (): Network => ({
     c: 0.12 * Math.sin(j * 2 + 1),
   })),
 });
+function randomNetwork(): Network {
+  const units = Array.from({ length: 10 }, () => ({
+    a: 4 + Math.random() * 18,
+    b: -18 + Math.random() * 36,
+    c: Math.random() * 2 - 1,
+  }));
+  const total = units.reduce((sum, unit) => sum + Math.abs(unit.c), 0) || 1;
+  units.forEach((unit) => (unit.c *= 0.5 / total));
+  return { bias: 0.4 + Math.random() * 0.2, units };
+}
 const fitted: Network = {
   bias: 0.5527463642,
   units: fittedOutputs.map((c, j) => ({ a: 18, b: (-18 * (j + 0.5)) / 10, c })),
@@ -43,15 +53,24 @@ export function stopNetworkFit() {
 export function drawNetwork() {
   const color = (v: number) => (v < 0 ? "#ae6333" : "#08776b");
   let edges = "",
-    nodes = "";
+    nodes = "",
+    labels = "";
   network.units.forEach((u, j) => {
     const y = 27 + j * 29;
+    // A bounded, fixed bias scale keeps nodes in their lanes during interpolation.
+    // Negative bias moves a rising sigmoid to the right (for fixed positive a).
+    const x = 285 - 75 * Math.tanh(u.b / 8);
     const active = j === selected;
-    edges += `<path d="M54 158L275 ${y}" stroke="${color(u.a)}" stroke-width="${active ? 2.5 : 1}" opacity="${active ? 1 : 0.18}"/><path d="M295 ${y}L516 158" stroke="${color(u.c)}" stroke-width="${1 + Math.abs(u.c) * 4}" opacity="${active ? 1 : 0.22}"/>`;
-    nodes += `<g class="network-unit" data-unit="${j}"><title>Neuron ${j + 1}: a=${u.a.toFixed(3)}, b=${u.b.toFixed(3)}, c=${u.c.toFixed(3)}</title><circle cx="285" cy="${y}" r="12" fill="${active ? "#08776b" : "#f4f7f9"}" stroke="#08776b"/><text x="285" y="${y + 4}" text-anchor="middle" fill="${active ? "white" : "#202c38"}">${j + 1}</text></g>`;
+    const edge = (weight: number, d: string, kind: string, scale: number) =>
+      `<path class="network-edge" data-weight="${weight}" data-kind="${kind}" d="${d}" fill="none" stroke="${color(weight)}" stroke-width="${0.6 + Math.abs(weight) * scale}" opacity="${active ? 1 : 0.55}" marker-end="url(#network-arrow-${weight < 0 ? "negative" : "positive"})"/>`;
+    // Horizontal runs leave room for readable labels in each neuron's own lane.
+    edges += edge(u.a, `M57 158L${x - 96} ${y}H${x - 15}`, "input", 0.15);
+    edges += edge(u.c, `M${x + 13} ${y}H${x + 90}L514 158`, "output", 4);
+    labels += `<text class="network-edge-label" x="${x - 55}" y="${y - 4}" text-anchor="middle" fill="${color(u.a)}">${u.a.toFixed(2)}</text><text class="network-edge-label" x="${x + 55}" y="${y - 4}" text-anchor="middle" fill="${color(u.c)}">${u.c.toFixed(2)}</text>`;
+    nodes += `<g class="network-unit" data-unit="${j}" data-bias="${u.b}"><title>Neuron ${j + 1}: a=${u.a.toFixed(3)}, b=${u.b.toFixed(3)}, c=${u.c.toFixed(3)}</title><circle cx="${x}" cy="${y}" r="12" fill="${active ? "#08776b" : "#f4f7f9"}" stroke="#08776b"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="${active ? "white" : "#202c38"}">${j + 1}</text></g>`;
   });
   el("network-diagram").innerHTML =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 320" role="img" aria-label="One input connected to ten sigmoid neurons, each connected to one linear output. Selected neuron ${selected + 1}.">${edges}${nodes}<circle cx="40" cy="158" r="17" fill="#f4f7f9" stroke="#202c38"/><text x="40" y="163" text-anchor="middle">x</text><circle cx="534" cy="158" r="18" fill="#f4f7f9" stroke="#202c38"/><text x="534" y="163" text-anchor="middle">Σ</text><text x="100" y="16">input weights a</text><text x="356" y="16">output weights c</text><text x="285" y="316" text-anchor="middle">10 sigmoid neurons · σ(ax + b)</text></svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 340" role="img" aria-label="Ten sigmoid neurons with labeled directed weights. Horizontal positions encode bias. Selected neuron ${selected + 1}."><defs><marker id="network-arrow-positive" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#08776b"/></marker><marker id="network-arrow-negative" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ae6333"/></marker></defs>${edges}${labels}${nodes}<circle cx="40" cy="158" r="17" fill="#f4f7f9" stroke="#202c38"/><text x="40" y="163" text-anchor="middle">x</text><circle cx="534" cy="158" r="18" fill="#f4f7f9" stroke="#202c38"/><text x="534" y="163" text-anchor="middle">Σ</text><text x="140" y="330" text-anchor="middle">input weights a</text><text x="430" y="330" text-anchor="middle">output weights c</text></svg>`;
   const u = network.units[selected];
   for (const key of ["a", "b", "c"] as const)
     el(`network-${key}`).textContent = u[key].toFixed(3);
@@ -81,6 +100,12 @@ export function initNetwork(onChange: () => void) {
     stopNetworkFit();
     network = initial();
     state = "Ready";
+    onChange();
+  };
+  el("network-randomize").onclick = () => {
+    stopNetworkFit();
+    network = randomNetwork();
+    state = "Randomized";
     onChange();
   };
   el("network-fit").onclick = () => {
