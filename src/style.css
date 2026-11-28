@@ -1859,6 +1859,16 @@ blockquote {
   border-top: 2px solid var(--ink);
   padding-top: 18px;
 }
+.programming-reasons article {
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+}
+#language-models .two-col > div > p {
+  font-size: 16px;
+}
+#language-models .language-details p {
+  font-size: 14px;
+}
 .programming-story h3 {
   margin: 12px 0;
 }

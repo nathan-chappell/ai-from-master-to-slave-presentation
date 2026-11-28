@@ -703,6 +703,8 @@ function drawSoftmax() {
     sum = weights.reduce((a, b) => a + b, 0);
   probs = weights.map((w) => w / sum);
   $("#temperature-value").textContent = t.toFixed(1);
+  $("#softmax-mode").textContent =
+    t === 1 ? "Softmax(z) · T = 1" : `Softmax(z / T) · T = ${t.toFixed(1)}`;
   $("#probabilities").innerHTML = probs
     .map(
       (p, i) =>
@@ -711,6 +713,11 @@ function drawSoftmax() {
     .join("");
 }
 $("#temperature").oninput = () => {
+  drawSoftmax();
+  $("#sampled").textContent = "▌";
+};
+$("#temperature-reset").onclick = () => {
+  $("#temperature").value = "1";
   drawSoftmax();
   $("#sampled").textContent = "▌";
 };

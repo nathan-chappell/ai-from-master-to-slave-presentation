@@ -503,12 +503,16 @@
         <div class="section-head">
           <h2>Neural Networks as General Computers</h2>
           <p>
-            Recurrent neural networks have similar universal properties, but they carry out computations and carry state through time, so instead of approximating a function, we ask about computational expressiveness.
+            Recurrent neural networks have similar universal properties, but
+            they carry out computations and carry state through time, so instead
+            of approximating a function, we ask about computational
+            expressiveness.
           </p>
         </div>
         <div class="controller-demo experiment">
           <p>
-            For our RNNs to simulate Turing machines, we need to simulate the state transition, as well as the tape.
+            For our RNNs to simulate Turing machines, we need to simulate the
+            state transition, as well as the tape.
           </p>
           <div class="controls">
             <label
@@ -661,127 +665,254 @@
         </div>
       </section>
 
-      <section id="language" data-name="Why programming?">
-        <span id="programming" class="section-alias" aria-hidden="true"></span>
-        <div class="eyebrow">07 / Back to the question</div>
+      <section
+        id="language-models"
+        data-name="Language models: context to probabilities"
+      >
+        <div class="eyebrow">07 / From networks to language</div>
         <div class="section-head">
-          <h2>Why does this work<br />so well for code?</h2>
+          <h2>What does a language<br />model actually model?</h2>
           <p>
-            We now have two reasons to take neural networks seriously: they can
-            approximate functions and, with recurrence and idealized precision,
-            simulate computation. But how do we get from what they can represent
-            to a model that writes a useful program?
+            We have asked what neural networks can compute. Now choose a task:
+            given some text, predict what could come next.
           </p>
         </div>
-        <div class="programming-story">
-          <article>
-            <span class="micro">01 / Learn the patterns</span>
-            <h3>Plenty of examples, recurring ideas.</h3>
+        <div class="two-col">
+          <div>
+            <h3>A probability distribution over continuations</h3>
             <p>
-              Source code, documentation, tests, and worked examples provide
-              training material. Parsing, search, iteration, and state recur
-              across very different applications.
+              Split text into <b>tokens</b>: words, pieces of words,
+              punctuation, or other symbols. An autoregressive language model
+              (LM) assigns a probability to each possible next token,
+              conditioned on the tokens already in its context.
             </p>
+            <div
+              class="math small"
+              data-tex="p(x_1,\ldots,x_n)=\prod_{t=1}^{n}p(x_t\mid x_{&lt;t})"
+            ></div>
             <p>
-              A language model learns to predict continuations of this text,
-              including code.
+              The network produces a score, or <b>logit</b>, for each token in
+              its vocabulary. The softmax we discussed turns these scores into a
+              probability distribution:
             </p>
-          </article>
-          <article>
-            <span class="micro">02 / Make it useful</span>
-            <h3>A continuation becomes an answer.</h3>
+            <div
+              class="math small"
+              data-tex="p_i=\operatorname{softmax}(z)_i=\frac{e^{z_i}}{\sum_j e^{z_j}}"
+            ></div>
             <p>
-              Predicting the next token does not, by itself, mean following a
-              request. Demonstrations and feedback train the model toward the
-              responses we want.
+              Choose a token, append it to the context, and evaluate again.
+              Repeating this gives us a continuation.
             </p>
-            <p>
-              Now we can give it a programming task and get a candidate
-              solution.
-            </p>
-          </article>
-          <article>
-            <span class="micro">03 / Check the result</span>
-            <h3>We can run the candidate.</h3>
-            <p>
-              A compiler, type checker, or test can tell us something about
-              whether the program works. We can use that feedback to improve the
-              next attempt.
-            </p>
-            <p>
-              Programming supplies many tasks where checking an answer can be
-              automated.
-            </p>
-          </article>
-        </div>
-        <div class="programming-payoff">
-          <h3>Useful feedback needs a useful starting point.</h3>
-          <p>
-            The model must already find some successful answers. That gives
-            training something to reinforce, and gives a coding agent something
-            to test and revise. Abundant examples, reusable ideas, and strong
-            demand help explain why programming has been so productive.
-          </p>
-        </div>
-        <details class="language-details">
-          <summary>
-            A closer look: next-token prediction and temperature
-          </summary>
-          <div class="two-col">
-            <div>
-              <p>
-                A language model assigns probabilities to token sequences. A
-                neural network supplies next-token scores, and softmax converts
-                those scores to probabilities.
-              </p>
-              <div
-                class="math"
-                data-tex="p(x_1,\ldots,x_n)=\prod_{t=1}^{n}p(x_t\mid x_{&lt;t})"
-              ></div>
-              <div
-                class="math"
-                data-tex="p_i=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}"
-              ></div>
-              <p>
-                Sample a token, append it to the context, and evaluate again.
-                Instruction tuning changes the model's behavior; sampling alone
-                does not teach it to follow a request.
-              </p>
-            </div>
-            <figure class="experiment">
-              <figcaption>Softmax · a four-token illustration</figcaption>
-              <pre>def square(x):
+          </div>
+          <figure class="experiment">
+            <figcaption>From scores to a next-token choice</figcaption>
+            <pre>def square(x):
     <span id="sampled">▌</span></pre>
-              <div id="probabilities"></div>
+            <p class="micro" id="softmax-mode">Softmax(z) · T = 1</p>
+            <div id="probabilities"></div>
+            <button id="sample">Sample next token</button>
+            <p class="caption">
+              Four illustrative candidates with fixed logits [3, 1.9, 1.1, 0].
+              Sampling repeats the same choice point here; a real model
+              recomputes its scores after each new token.
+            </p>
+            <details class="language-details">
+              <summary>Sampling: what does temperature change?</summary>
+              <p>
+                Once we have scores, we can adjust how concentrated the sampling
+                distribution is. Divide the logits by a positive temperature T
+                before applying the same softmax:
+              </p>
+              <div
+                class="math small"
+                data-tex="p_i(T)=\operatorname{softmax}(z/T)_i"
+              ></div>
               <label class="slider"
-                >Temperature <output id="temperature-value">1.0</output
-                ><input
+                >Temperature
+                <output id="temperature-value">1.0</output>
+                <input
                   id="temperature"
                   aria-label="Temperature"
                   type="range"
                   min="0.2"
                   max="3"
                   value="1"
-                  step="0.1" /></label
-              ><button id="sample">Sample next token</button>
+                  step="0.1"
+                />
+              </label>
+              <button id="temperature-reset">Reset T = 1</button>
               <p class="caption">
-                Fixed illustrative logits [3, 1.9, 1.1, 0]. This is the softmax
-                computation, not a live model response.
+                T = 1 gives the original distribution. Lower T concentrates it
+                on higher scores; higher T spreads it out. The weights and
+                logits stay fixed. This changes sampling, without teaching the
+                model anything new.
               </p>
-            </figure>
+            </details>
+          </figure>
+        </div>
+        <div class="programming-payoff">
+          <h3>Where does the model get those scores?</h3>
+          <p>
+            Pretraining adjusts its weights to give the observed next tokens
+            higher probability across a large text corpus. A large language
+            model (LLM) does this at scale. GPT-style LLMs use transformers,
+            whose attention layers relate tokens within the context; the
+            generation loop feeds each new token back as input.
+          </p>
+        </div>
+        <div class="sources">
+          <a
+            href="https://arxiv.org/abs/2005.14165"
+            target="_blank"
+            rel="noopener"
+            >GPT-3 · language modeling at scale</a
+          >
+          <a
+            href="https://arxiv.org/abs/1706.03762"
+            target="_blank"
+            rel="noopener"
+            >Attention Is All You Need</a
+          >
+        </div>
+      </section>
+
+      <section id="language" data-name="Why programming?">
+        <span id="programming" class="section-alias" aria-hidden="true"></span>
+        <div class="eyebrow">08 / Why programming?</div>
+        <div class="section-head">
+          <h2>Why does this work<br />so well for code?</h2>
+          <p>
+            Code is text, but it has two especially useful properties for
+            learning: lots of examples, and many tasks with a checkable result.
+          </p>
+        </div>
+        <div class="two-col programming-reasons">
+          <article>
+            <span class="micro">01 / Data</span>
+            <h3>A lot of people have written a lot of code.</h3>
+            <p>
+              Repositories, documentation, examples, and tests provide material
+              to learn from. Common operations appear in many forms: search,
+              parsing, iteration, state updates. Training on code gives the
+              model a useful starting point for new programming tasks.
+            </p>
+          </article>
+          <article>
+            <span class="micro">02 / Feedback</span>
+            <h3>We can run it and check.</h3>
+            <p>
+              Does it compile? Does the test pass? Did it produce the expected
+              output? Many programming tasks give us a clear success or failure
+              signal. That makes it possible to evaluate candidates and use
+              results as feedback.
+            </p>
+            <p class="caption">
+              Passing tests establishes what those tests check; it does not
+              settle every question about the program.
+            </p>
+          </article>
+        </div>
+        <div class="programming-payoff">
+          <h3>But a plausible continuation is only a starting point.</h3>
+          <p>
+            We want the model to follow our request, notice when an attempt
+            fails, and choose a useful next step. Why should predicting text
+            teach it to behave that way?
+          </p>
+        </div>
+        <div class="sources">
+          <a
+            href="https://arxiv.org/abs/2107.03374"
+            target="_blank"
+            rel="noopener"
+            >Codex · code training and executable evaluation</a
+          >
+        </div>
+      </section>
+
+      <section
+        id="post-training"
+        data-name="From continuation to useful behavior"
+      >
+        <div class="eyebrow">09 / Learning how to respond</div>
+        <div class="section-head">
+          <h2>From predicting text<br />to following a task</h2>
+          <p>
+            Knowing how code usually looks is useful. We also need behavior:
+            answer the question, use the available context, and respond
+            appropriately when new information arrives.
+          </p>
+        </div>
+        <div class="programming-story">
+          <article>
+            <span class="micro">01 / Demonstrations</span>
+            <h3>Show it the responses we want.</h3>
+            <p>
+              Supervised fine-tuning trains on examples of instructions and
+              useful responses. It gives the pretrained model practice at acting
+              as an assistant.
+            </p>
+          </article>
+          <article>
+            <span class="micro">02 / Human feedback</span>
+            <h3>Prefer the more useful response.</h3>
+            <p>
+              In a common RLHF recipe, people rank candidate responses. A reward
+              model learns these preferences; reinforcement learning then
+              adjusts the language model toward higher-reward behavior. RLHF
+              means reinforcement learning from human feedback.
+            </p>
+          </article>
+          <article>
+            <span class="micro">03 / Context and action</span>
+            <h3>Choose what to do next.</h3>
+            <p>
+              With the task, tool descriptions, and previous results in its
+              context, a model can propose the next action. The application
+              executes it and returns the result. This makes the model a
+              controller inside a feedback loop.
+            </p>
+          </article>
+        </div>
+        <div class="response-callout">
+          <div>
+            <span class="micro">A coding example</span>
+            <h3>The next action depends on the result.</h3>
           </div>
-        </details>
+          <p>
+            Ask it to fix a parser. A failing test gives it a concrete case to
+            investigate; after a repair, it can run the test again and decide
+            whether to keep working or report the result.
+          </p>
+        </div>
         <p class="caption programming-caveat">
-          Training can update the model's weights from feedback. A coding agent
-          can use test results within a session without changing its weights.
-          Passing a test establishes what that test checks.
+          Post-training changes weights. During a normal tool loop, new
+          observations change the context. RLHF is one important training route;
+          supervised and other preference methods also shape behavior. Tool
+          execution and feedback come from the surrounding application.
         </p>
+        <div class="bottom-note">
+          That is the behavior we want. How did building an application around
+          these models change in practice?
+        </div>
         <div class="sources">
           <a
             href="https://arxiv.org/abs/2203.02155"
             target="_blank"
             rel="noopener"
-            >InstructGPT · demonstrations, rankings, RLHF</a
+            >InstructGPT · demonstrations and RLHF</a
+          >
+          <a
+            href="https://arxiv.org/abs/2305.18290"
+            target="_blank"
+            rel="noopener"
+            >DPO · learning from preferences</a
+          >
+          <a
+            href="https://arxiv.org/abs/2210.03629"
+            target="_blank"
+            rel="noopener"
+            >ReAct · actions and observations</a
           >
         </div>
       </section>
@@ -790,13 +921,13 @@
         id="engineering"
         data-name="Specialist NLP: the engineering burden"
       >
-        <div class="eyebrow">08 / A history of LLMs in practice</div>
+        <div class="eyebrow">10 / A history of LLMs in practice</div>
         <div class="section-head">
           <h2>Building applications<br />with specialist models</h2>
           <p>
-            When I started with NLP, I could extract information from a
-            sentence. The harder question was what the application should do
-            with it.
+            For me, this started with specialist NLP models. Extracting
+            information from a sentence was already useful. Deciding what the
+            application should do with it was still our job.
           </p>
         </div>
         <ol class="evolution-rail" aria-label="The practical progression">
@@ -836,9 +967,9 @@
           <div>
             <h3>“Get the paragraph with the answer.”</h3>
             <p>
-              BERT made extractive question answering impressive: given the
-              question and the right paragraph, select the answer. Finding that
-              paragraph turned out to be a whole field: information retrieval.
+              Given a question and a relevant paragraph, a model such as BERT
+              could select the answer. We still had to find that paragraph.
+              Retrieval was a separate part of the application.
             </p>
           </div>
           <div>
@@ -865,7 +996,7 @@
       </section>
 
       <section id="interfaces" data-name="Completions, chat, and multimodality">
-        <div class="eyebrow">09 / The interface changes</div>
+        <div class="eyebrow">11 / The interface changes</div>
         <div class="section-head">
           <h2>Completion and<br />conversation APIs</h2>
           <p>
@@ -1029,7 +1160,7 @@
         id="structured-actions"
         data-name="A property-manager chatbot: from JSON to tools"
       >
-        <div class="eyebrow">10 / One model, several jobs</div>
+        <div class="eyebrow">12 / One model, several jobs</div>
         <div class="section-head">
           <h2>Structured outputs<br />in a chatbot</h2>
           <p>
@@ -1119,13 +1250,13 @@
       </section>
 
       <section id="agents" data-name="Responses and the agent loop">
-        <div class="eyebrow">11 / Orchestration becomes explicit</div>
+        <div class="eyebrow">13 / Orchestration becomes explicit</div>
         <div class="section-head">
           <h2>Fixed workflows<br />and agent loops</h2>
           <p>
-            Our first chatbot followed a fixed workflow. With tools and their
-            results in context, the model can choose the next action and keep
-            working.
+            Our first chatbot followed routes we wrote in code. Now put the
+            task, available tools, and their results in the context: the model
+            can choose what to do next. This is the controller idea in practice.
           </p>
         </div>
         <ol class="evolution-rail" aria-label="The practical progression">
@@ -1211,7 +1342,7 @@
         id="useful-work"
         data-name="When coding agents became useful to me"
       >
-        <div class="eyebrow">12 / Capabilities catch up</div>
+        <div class="eyebrow">14 / Capabilities catch up</div>
         <div class="section-head">
           <h2>Using coding agents<br />in practice</h2>
           <p>
@@ -1276,13 +1407,14 @@
       </section>
 
       <section id="protostar" data-name="Protostar Labs">
-        <div class="eyebrow">13 / Protostar Labs</div>
+        <div class="eyebrow">15 / Protostar Labs</div>
         <div class="section-head">
           <h2>Cameras, electronics,<br />and onboard AI</h2>
           <p>
-            I’m here on behalf of Protostar Labs. The company’s work brings
-            together optics, hardware, and software for space, defense, and
-            industrial applications.
+            That is my experience with language models. At Protostar Labs, we
+            also work with AI in physical systems. The company brings together
+            optics, hardware, and software for space, defense, and industrial
+            applications.
           </p>
         </div>
         <div class="company-overview">
@@ -1345,7 +1477,7 @@
         id="protostar-projects"
         data-name="Protostar: projects and research"
       >
-        <div class="eyebrow">14 / Projects and research</div>
+        <div class="eyebrow">16 / Projects and research</div>
         <div class="section-head">
           <h2>AI outside<br />the language-model setting</h2>
           <p>
@@ -1420,7 +1552,7 @@
         class="dark final-section"
         data-name="Finally working for me"
       >
-        <div class="eyebrow">15 / From Master to Slave</div>
+        <div class="eyebrow">17 / From Master to Slave</div>
         <h2>Finally working for me.</h2>
         <div class="final-reflection">
           <p>

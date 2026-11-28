@@ -1,5 +1,45 @@
 # Code and presentation review
 
+## Flow and voice review — 28 November 2026
+
+Scope: the sequence after the author's edits through section 06. The checkpoint
+before this revision is `74a8a65`.
+
+- **07 — Language models:** define tokens, conditional next-token probabilities,
+  logits, softmax, and the generation loop before asking why code is a useful
+  application. Introduce pretraining and the transformer connection without
+  treating the earlier RNN construction as the architecture of a GPT model.
+- **08 — Programming:** focus on abundant examples and executable checks. Keep
+  the difference between passing tests and complete correctness explicit.
+- **09 — Post-training:** distinguish demonstrations, preference feedback/RLHF,
+  and acting on context. RLHF is an important route to useful behavior, not a
+  necessary condition for every context-sensitive controller. The runtime
+  executes actions and returns observations; ordinary inference does not update
+  weights. Primary references: InstructGPT, DPO, and ReAct.
+- **Temperature:** introduce the ordinary softmax first. Put temperature in an
+  optional sampling explanation, with T = 1 as the baseline and a reset button.
+  The always-visible distribution label reflects the current T. Fixed toy
+  logits are explicitly distinguished from a live model's changing context.
+- **Later sequence:** connect the desired controller behavior to the author's
+  experience with specialist models, then interfaces, structured actions, and
+  agent loops. Remove the suggestion that information retrieval began with BERT.
+  Add a transition from coding agents to Protostar's physical applications.
+- **Voice:** begin with a question or concrete problem, introduce the mechanism,
+  and then state what it enables. Keep the author's personal experience distinct
+  from general claims, and retain the closing return to the title. Existing
+  company figures and API chronology were retained, not independently audited
+  as part of this editorial pass.
+
+Validation: 18 sections; all 16 Playwright tests pass against the offline export,
+including desktop/mobile overflow, navigation, network animation, and sampling.
+TypeScript checking and the single-file build pass. Network reset coverage now
+matches the author's change to fresh random parameters on reset.
+
+## Earlier migration review (historical)
+
+The findings and counts below describe the earlier migration, not the current
+presentation.
+
 ## Findings fixed
 
 - Keyboard navigation threw when no dialog was open: the required-element helper was used for an optional `dialog[open]` lookup. The guard now uses a nullable query, with regression coverage for Page Up/Down and N.

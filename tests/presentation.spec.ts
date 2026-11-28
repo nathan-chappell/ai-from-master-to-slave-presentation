@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test("opens offline with rendered math and working data downloads", async ({
   page,
 }) => {
-  await expect(page.locator("main > section")).toHaveCount(16);
+  await expect(page.locator("main > section")).toHaveCount(18);
   expect(await page.locator(".katex").count()).toBeGreaterThan(20);
   await expect(page.locator(".katex-error")).toHaveCount(0);
   const resources = await page.evaluate(() =>
@@ -193,7 +193,8 @@ test("network fit animates weights and computed output, resets, and pauses off-t
   const y = Number(coords[600].trim().split(" ")[1]);
   expect((279 - y) / 212).toBeCloseTo(0.534692, 4);
   await page.locator("#network-reset").click();
-  expect(await curve()).toBe(initial);
+  expect(await curve()).not.toBe(initial);
+  await expect(page.locator("#network-status")).toHaveText("Ready");
   await page.locator("#network-fit").click();
   await page.clock.runFor(500);
   await page.locator('[data-approx="sigmoid"]').click();
@@ -201,8 +202,9 @@ test("network fit animates weights and computed output, resets, and pauses off-t
   await page.locator('[data-approx="fit"]').click();
   await expect(page.locator("#network-status")).toHaveText("Paused");
   await page.locator("#network-reset").click();
+  const resetCurve = await curve();
   await page.clock.runFor(3000);
-  expect(await curve()).toBe(initial);
+  expect(await curve()).toBe(resetCurve);
 });
 
 test("randomized weights move neurons and retain consistent edge encodings", async ({
@@ -306,21 +308,46 @@ test("tape plot uses encoded coordinates and keeps 30 fading positions", async (
   expect(await current()).toEqual({ x: 0.8125, y: 0.953125 });
 });
 
-test("combined programming section keeps the sampling demonstration available", async ({
+test("language models introduce softmax before code and explain temperature as sampling", async ({
   page,
 }) => {
   await expect(
     page.locator('main > section[data-name="Why programming?"]'),
   ).toHaveCount(1);
   await expect(
-    page.locator("#language .programming-story article"),
-  ).toHaveCount(3);
+    page.locator("#language .programming-reasons article"),
+  ).toHaveCount(2);
+  const ids = await page
+    .locator("main > section")
+    .evaluateAll((els) => els.map((el) => el.id));
+  expect(ids.slice(6, 10)).toEqual([
+    "computation",
+    "language-models",
+    "language",
+    "post-training",
+  ]);
+  await expect(page.locator("#softmax-mode")).toHaveText("Softmax(z) · T = 1");
+  const probability = () =>
+    page.locator(".prob-row").first().locator("span").last().textContent();
+  const baseline = await probability();
   await expect(page.locator("#temperature")).toBeHidden();
   await page.locator(".language-details summary").click();
   await expect(page.locator("#temperature")).toBeVisible();
+  await page.locator("#temperature").evaluate((el) => {
+    (el as HTMLInputElement).value = "0.2";
+    el.dispatchEvent(new Event("input"));
+  });
+  expect(parseFloat((await probability())!)).toBeGreaterThan(
+    parseFloat(baseline!),
+  );
+  await expect(page.locator("#softmax-mode")).toHaveText(
+    "Softmax(z / T) · T = 0.2",
+  );
+  await page.locator("#temperature-reset").click();
+  expect(await probability()).toBe(baseline);
   await page.locator("#sample").click();
   await expect(page.locator("#sampled")).toHaveText(/^(return|if|raise|pass)$/);
-  await expect(page.locator("#language .katex-error")).toHaveCount(0);
+  await expect(page.locator("#language-models .katex-error")).toHaveCount(0);
 });
 
 test("practical history exposes the API progression and ends with the title", async ({
@@ -329,7 +356,7 @@ test("practical history exposes the API progression and ends with the title", as
   const ids = await page
     .locator("main > section")
     .evaluateAll((els) => els.map((el) => el.id));
-  expect(ids.slice(8)).toEqual([
+  expect(ids.slice(10)).toEqual([
     "engineering",
     "interfaces",
     "structured-actions",
