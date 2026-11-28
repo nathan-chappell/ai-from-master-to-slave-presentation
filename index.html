@@ -53,52 +53,71 @@
             <span class="date">17th century</span>
             <h3>Leibniz</h3>
             <p>
-              A symbolic language of concepts, with a calculus for deciding
-              arguments. The appeal of an oracle, expressed as a mathematical
-              program.
+              Optimism was a philosophical tradition that believed in nature and
+              God's perfection. It influenced his study of optimization and
+              inventing calculus.
             </p>
-            <div
-              class="math small"
-              data-tex="\text{argument}\longrightarrow\text{calculation}"
-            ></div>
+            <p>
+              <b
+                >He conceived of a perfect language in which only truth could be
+                spoken...</b
+              >
+            </p>
           </article>
           <article>
             <span class="date">1879–1913</span>
             <h3>Frege, Russell & Whitehead</h3>
             <p>
-              Quantified logic and the attempt to give mathematics a logical
-              foundation. Russell’s paradox exposes the danger of unrestricted
-              set formation.
+              Symbolization of logic was a huge success in the program.
+              Russell's paradox was a concerning setback...
             </p>
             <div
               class="math small"
-              data-tex="\begin{gathered}R=\{x:x\notin x\}\\R\in R\iff R\notin R\end{gathered}"
+              data-tex="\exists X \forall x : x \in X \dots \\\\ R=\{x \in X:x\notin x\} \\\\ R\in R\iff R\notin R"
             ></div>
           </article>
           <article>
             <span class="date">1931</span>
             <h3>Gödel</h3>
             <p>
-              A consistent, effectively axiomatized theory strong enough for
-              arithmetic is incomplete. Under the usual conditions, it cannot
-              prove its own consistency.
+              Second thing first: he proved that no proof of mathematic's
+              consistency could exist.<br />
+              First thing second: he proves that no matter what there will be
+              statements which can be proven neither true nor false.
             </p>
             <div
               class="math small"
-              data-tex="T\nvdash G\quad\text{and}\quad T\nvdash\neg G"
+              data-tex="\sigma_\psi [\phi] \Leftrightarrow^{Rec} \psi[\phi[\phi]] \\\\ \sigma_\psi [\sigma_\psi] \Leftrightarrow \psi[\sigma_\psi [\sigma_\psi]]"
+            ></div>
+            <div
+              class="math small"
+              data-tex="\boldsymbol{\forall \psi \exists \phi : \phi \Leftrightarrow \psi[\phi]}"
+            ></div>
+            <hr />
+            <div
+              class="math small"
+              data-tex=" \exists T : T[\phi] \Leftrightarrow \phi \dots \\\\ \exists \psi_{\lnot T} : \psi_{\lnot T} \Leftrightarrow \lnot T[\psi_{\lnot T}]"
             ></div>
           </article>
           <article>
             <span class="date">1936</span>
             <h3>Turing</h3>
             <p>
-              No general algorithm decides whether an arbitrary program will
-              halt. Some limits on formal reasoning become limits on
-              computation.
+              He provides a formal abstraction of mechanical computation we
+              still use today.<br />
+              Computation and logic turn out to have much in common, and
+              theoretical issues in logic manifest in computation as
+              undecidability.
             </p>
             <div
               class="math small"
-              data-tex="\operatorname{HALT}(P,x)\text{ is undecidable}"
+              data-tex="UTM([T],x) = T(x) \\\\ U[T] := UTM([T], [T]) = T[T]"
+            ></div>
+            <div class="math small" data-tex="L_U = \{ n : U(n) = 0 \}"></div>
+            <hr />
+            <div
+              class="math small"
+              data-tex="\exists M : M(n) = 1 \Leftrightarrow n \in L_U \dots \\\\ M[M] = 1 \Leftrightarrow U[M] = 0 \Leftrightarrow M[M] = 0"
             ></div>
           </article>
         </div>
@@ -167,21 +186,12 @@
             <pre id="eliza-rules"></pre>
           </details>
         </div>
-        <div class="bottom-note">
-          The theory, the demonstrations, and the practical systems developed
-          alongside one another. Success at a particular task did not settle the
-          question of scalability.
-        </div>
       </section>
 
       <section id="scale" data-name="Model size & hardware">
         <div class="eyebrow">03 / Scale</div>
         <div class="section-head">
-          <h2>Seventy years of scale</h2>
-          <p>
-            Model parameters and chip transistors, on the same logarithmic
-            scale. The long trend matters. So does the departure from it.
-          </p>
+          <h2>Moore's Law vs Model Size</h2>
         </div>
         <div class="chart-toolbar">
           <div class="segmented" aria-label="Chart time range">
@@ -286,113 +296,87 @@
         <div class="eyebrow">05 / Computational power</div>
         <div class="section-head">
           <h2>Universal approximation</h2>
-        </div>
-        <div class="approx-layout">
-          <div class="approx-explanation">
             <p>
               Why invest so much time, money, and effort in neural networks?
               Before asking how to train one, we can ask a mathematical
               question:
-              <b>what functions can this family of networks represent?</b>
+              <b
+                >what functions can this family of networks (architecture)
+                represent?</b
+              >
             </p>
+        </div>
+        <div class="approx-layout">
+          <div class="approx-explanation">
             <div class="approx-copy" data-step="band">
-              <span class="micro">1 / What counts as close enough?</span>
-              <h3>A little error, everywhere.</h3>
+              <span class="micro">1 / Function distance</span>
               <p>
-                Choose a continuous target function and draw a band around it.
-                An approximation succeeds if it stays inside that band over the
-                whole input interval. The tolerance
-                <span data-tex="\varepsilon"></span> is the largest error we are
-                willing to accept.
+                To formalize the notion of approximation, one way consider the
+                distance between two functions is to simply consider the maximal
+                disagreement in values - we consider a compact domain
+                <span data-tex="D"></span>.
               </p>
               <div
                 class="math small"
                 data-tex="\lVert f-N\rVert_\infty=\sup_x|f(x)-N(x)|&lt;\varepsilon"
               ></div>
               <p>
-                A family is a <b>universal approximator</b> if, for every target
-                in the chosen function class and every positive tolerance, some
-                member of the family gets close enough.
-              </p>
-              <p>
-                That is a good property for an architecture: its expressive
-                power does not put a fixed floor under our error. We may need
-                more neurons and different weights as the band narrows. Finding
-                those weights from data is the next question.
-              </p>
-            </div>
-            <div class="approx-copy" data-step="sigmoid" hidden>
-              <span class="micro">2 / Shape a sigmoid</span>
-              <h3>From a smooth curve to a near step.</h3>
-              <p>
-                A sigmoid rises smoothly from 0 to 1. Squeeze it horizontally
-                and it becomes a near step. Shift it to the right place and
-                multiply it by the change in height: now we have a step up or
-                down.
+                We would like for our family of networks
+                <span data-tex="\mathcal{N}"></span> to be able to approximate
+                any continuous function over our domain
+                <span data-tex="D"></span>.
               </p>
               <div
                 class="math small"
-                data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"
+                data-tex="\forall f \in C(D)\, \forall \epsilon \gt 0\, \exists N \in \mathcal{N} : \lVert f - N \rVert_\infty \lt \epsilon "
               ></div>
               <p>
-                Try the scale a and bias b on the logistic curve first. Larger
-                |a| makes the transition sharper; negative a reverses it. For
-                nonzero a, its midpoint is x = −b/a. The next illustration uses
-                the same shape, with a = k and b = −kt for each step location t.
+                This justifies the architecture as a general problem solver, at
+                least for the problem of approximating a continuous function.
               </p>
+            </div>
+            <div class="approx-copy" data-step="sigmoid" hidden>
+              <span class="micro">2 / Activation Function</span>
+              <p>
+                A sigmoidal function is a monotonic function that satisfies:
+              </p>
+              <div
+                class="math small"
+                data-tex="\lim_{x \to -\infty}\sigma(x) = 0 \text{ and } \lim_{x \to \infty}\sigma(x) = 1"
+              ></div>
+              <p>The logistic sigmoid is a typical example, given by:</p>
+              <div
+                class="math small"
+                data-tex="\begin{array}{c|c}\text{logistic sigmoid} & \text{linear sigmoid} \\ \hline \sigma(x)=\dfrac{1}{1+e^{-x}} & \sigma(x)=\begin{cases} 0 & x \lt 0 \\ x & 0 \le x \le 1 \\ 1 & 1 \lt x \end{cases} \end{array}"
+              ></div>
             </div>
             <div class="approx-copy" data-step="fit" hidden>
               <span class="micro">3 / Cybenko, 1989</span>
-              <h3>One hidden layer is enough.</h3>
               <p>
-                The orange pieces show these shifted, scaled sigmoids at their
-                staircase heights. The green curve adds their changes in height
-                to a starting value. Increase the sharpness to see the smooth
-                transitions approach the dashed staircase.
-              </p>
-              <p>
-                A continuous function on a compact interval is uniformly
-                continuous: small enough intervals keep its variation small
-                everywhere. That gives us room to walk through the band with
-                small steps, then round their corners.
-              </p>
-              <p>
-                The picture gives us intuition in one dimension. Cybenko's
-                theorem covers any finite input dimension:
+                One of the earliest results was that any sigmoid would suffice
+                as an activation function to achieve universal approximation.
+                The proof only uses a single layer, highlighting the importance
+                of the activation function (i.e. adding more layers doesn't
+                theoretically increase your computational power...)
               </p>
               <div class="theorem">
                 <p>
-                  Fix any continuous sigmoidal activation
-                  <span data-tex="\sigma"></span>, with limits 0 and 1 at
-                  negative and positive infinity. For every
-                  <span data-tex="f\in C([0,1]^d)"></span> and every
-                  <span data-tex="\varepsilon&gt;0"></span>, there exist a
-                  finite number of units <span data-tex="m"></span> and real
-                  weights
+                  Consider
                   <span
-                    data-tex="\alpha_j,b_j\in\mathbb R,\ w_j\in\mathbb R^d"
-                  ></span>
+                    data-tex="\mathcal{N} = {\sum_i w_i^1 \sigma(w_i^0 \cdot x + b_i): w_i^0, w_i^1, b_i \in R}"
+                  ></span
+                  >.<br />
+                  For every
+                  <span data-tex="f\in C([0,1]^d)"></span> and every
+                  <span data-tex="\varepsilon&gt;0"></span>, there exist an
+                  <span data-tex="N \in \mathcal{N}"></span>
                   such that
                 </p>
                 <div
                   class="math small"
-                  data-tex="N(x)=\sum_{j=1}^{m}\alpha_j\sigma(w_j\cdot x+b_j)"
-                ></div>
-                <div
-                  class="math small"
-                  data-tex="\sup_{x\in[0,1]^d}|f(x)-N(x)|&lt;\varepsilon."
+                  data-tex="|f(x)-N(x)|_\infty &lt;\varepsilon"
                 ></div>
               </div>
-              <p>
-                So even this simple architecture has the capacity to approximate
-                every continuous function on the cube. The number of units and
-                the size of their weights are unrestricted.
-              </p>
-              <p>
-                Our 20-unit illustration is a small example of that family. The
-                theorem does not promise that 20 units suffice for every target,
-                or tell us how to train them efficiently.
-              </p>
             </div>
           </div>
           <figure class="experiment approx-figure">
@@ -449,25 +433,43 @@
               </div>
               <p id="logistic-caption" class="caption" aria-live="polite"></p>
             </div>
-            <div id="approx-chart"></div>
-            <div id="sigmoid-controls" hidden>
-              <label class="slider"
-                ><span>Step sharpness</span>
-                <output id="sigmoid-sharpness-value" for="sigmoid-sharpness"
-                  >12</output
+            <div id="network-demo" hidden>
+              <div id="network-diagram"></div>
+              <div class="network-inspector">
+                <label
+                  >Neuron
+                  <select id="network-unit" aria-label="Inspect neuron">
+                    <option value="0">1</option>
+                    <option value="1">2</option>
+                    <option value="2">3</option>
+                    <option value="3" selected>4</option>
+                    <option value="4">5</option>
+                    <option value="5">6</option>
+                    <option value="6">7</option>
+                    <option value="7">8</option>
+                    <option value="8">9</option>
+                    <option value="9">10</option>
+                  </select></label
                 >
-                <input
-                  id="sigmoid-sharpness"
-                  aria-label="Step sharpness"
-                  type="range"
-                  min="1"
-                  max="40"
-                  step="1"
-                  value="12"
-                />
-              </label>
-              <button id="sigmoid-reset" type="button">Reset steps</button>
+                <span>Scale a <output id="network-a"></output></span>
+                <span>Bias b <output id="network-b"></output></span>
+                <span>Weight c <output id="network-c"></output></span>
+              </div>
+              <p class="caption">
+                Teal: positive weight. Orange: negative weight. Thicker output
+                connections carry larger weights. Output bias:
+                <output id="network-bias"></output>.
+              </p>
+              <div class="controls">
+                <button id="network-fit">Fit</button
+                ><button id="network-reset">Reset</button
+                ><span id="network-status" role="status">Ready</span>
+              </div>
+              <p class="caption">
+                Fit eases the parameters toward a prepared fit over 2.4 seconds.
+              </p>
             </div>
+            <div id="approx-chart"></div>
             <label class="slider" id="epsilon-control"
               ><span>Tolerance <span data-tex="\varepsilon"></span></span>
               <output id="epsilon-value">0.15</output
@@ -480,60 +482,7 @@
                 step="0.01"
                 value="0.15"
             /></label>
-            <label class="slider" id="sigmoid-count-control" hidden>
-              <span>Number of sigmoids <span data-tex="n"></span></span>
-              <output id="sigmoid-count-value" for="sigmoid-count">8</output>
-              <input
-                id="sigmoid-count"
-                aria-label="Number of sigmoids"
-                type="range"
-                min="1"
-                max="20"
-                step="1"
-                value="8"
-              />
-            </label>
             <p class="caption" id="approx-error" aria-live="polite"></p>
-            <details
-              class="construction-details"
-              id="construction-details"
-              hidden
-            >
-              <summary>Construction & error bound</summary>
-              <p>The example target is</p>
-              <div
-                class="math small"
-                data-tex="\begin{aligned}f(x)={}&amp;0.51+0.28\sin(2\pi x-0.3)\\&amp;+0.12\cos(5\pi x+0.5).\end{aligned}"
-              ></div>
-              <p>
-                Its derivative satisfies
-                <span data-tex="|f'|\le L=1.16\pi"></span>. The sigmoid controls
-                set the number of steps and their sharpness:
-              </p>
-              <div
-                class="math small"
-                data-tex="n\in\{1,\ldots,20\},\qquad k=n\cdot s."
-              ></div>
-              <div
-                class="math small"
-                data-tex="\begin{gathered}t_j=(j-\tfrac12)/n\\c_j=f(j/n)-f((j-1)/n)\end{gathered}"
-              ></div>
-              <p>Adding the steps gives</p>
-              <div
-                class="math small"
-                data-tex="N(x)=f(0)+\sum_{j=1}^{n}c_j\sigma(k(x-t_j))"
-              ></div>
-              <p>The uniform error is bounded by</p>
-              <div
-                class="math small"
-                data-tex="\lVert f-N\rVert_\infty\le\frac{L}{2n}+\frac{2L\log 2}{k}."
-              ></div>
-              <p>
-                Here s is the step sharpness. This conservative bound includes
-                the sigmoid tails and endpoints; the sampled error is only a
-                numerical check.
-              </p>
-            </details>
           </figure>
         </div>
         <div class="sources">
@@ -550,7 +499,7 @@
       <section id="computation" data-name="Recurrent computation">
         <div class="eyebrow">06 / Computational power</div>
         <div class="section-head">
-          <h2>A Turing machine as<br />a neural network.</h2>
+          <h2>Neural Networks as General Computers</h2>
           <p>
             Approximating a function is one kind of power. What about running an
             algorithm? Encode a machine’s state and tape as numbers, let a

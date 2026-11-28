@@ -1730,13 +1730,6 @@ blockquote {
 #sigmoid-equation {
   margin: 0 0 8px;
 }
-#sigmoid-controls .slider {
-  margin: 8px 0;
-}
-#sigmoid-reset {
-  font-size: 12px;
-  padding: 5px 10px;
-}
 [hidden] {
   display: none !important;
 }
@@ -1746,12 +1739,6 @@ blockquote {
   }
 }
 
-#sigmoid-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px 24px;
-}
 .logistic-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1767,22 +1754,39 @@ blockquote {
 #logistic-chart svg {
   max-height: 230px;
 }
-#sigmoid-controls .slider {
-  min-width: 0;
-  gap: 8px;
+#network-diagram svg {
+  width: 100%;
+  max-height: 300px;
+  display: block;
+  font: 12px var(--mono);
 }
-#sigmoid-reset {
-  justify-self: start;
-  align-self: center;
+#network-diagram .network-unit {
+  cursor: pointer;
+}
+.network-inspector {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+.network-inspector output {
+  display: block;
+  color: var(--teal);
+  font: 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#network-status {
+  font: 12px var(--mono);
+}
+@media (max-width: 450px) {
+  .network-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 701px) {
   #approx-chart svg {
     max-height: 320px;
-  }
-}
-@media (max-width: 450px) {
-  #sigmoid-controls {
-    column-gap: 16px;
   }
 }
 

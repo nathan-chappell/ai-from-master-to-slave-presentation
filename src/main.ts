@@ -1,3 +1,9 @@
+import {
+  networkValue,
+  drawNetwork,
+  initNetwork,
+  stopNetworkFit,
+} from "./approx-network";
 import { initExplainers } from "./explainers";
 import { renderMath, renderFormula } from "./math";
 import "./style.css";
@@ -27,8 +33,6 @@ interface Controls {
   "#menu": HTMLDialogElement;
   "#data-dialog": HTMLDialogElement;
   "#epsilon": HTMLInputElement;
-  "#sigmoid-count": HTMLInputElement;
-  "#sigmoid-sharpness": HTMLInputElement;
   "#sigmoid-a": HTMLInputElement;
   "#sigmoid-b": HTMLInputElement;
   "#temperature": HTMLInputElement;
@@ -503,30 +507,12 @@ $("#open-data").onclick = () => {
 $("#data-search").oninput = dataTable;
 drawScale();
 
-// A constructive sigmoid approximation. The bound is uniform, not inferred from samples.
+// Shared target for the error band and the ten-neuron network.
 const approxTarget = (x: number) =>
   0.51 +
   0.28 * Math.sin(2 * Math.PI * x - 0.3) +
   0.12 * Math.cos(5 * Math.PI * x + 0.5);
 const logistic = (z: number) => 1 / (1 + Math.exp(-z));
-function approximation(n: number, sharpness: number) {
-  const L = 1.16 * Math.PI,
-    k = n * sharpness;
-  const units = Array.from({ length: n }, (_, i) => ({
-    t: (i + 0.5) / n,
-    c: approxTarget((i + 1) / n) - approxTarget(i / n),
-  }));
-  const fit = (x: number) =>
-    approxTarget(0) +
-    units.reduce((sum, u) => sum + u.c * logistic(k * (x - u.t)), 0);
-  return {
-    n,
-    k,
-    units,
-    fit,
-    bound: L / (2 * n) + (2 * L * Math.log(2)) / k,
-  };
-}
 let approxStep = "band";
 function drawLogistic() {
   const a = Number($("#sigmoid-a").value),
@@ -560,9 +546,6 @@ function drawLogistic() {
 }
 function drawApprox() {
   const epsilon = Number($("#epsilon").value),
-    sharpness = Number($("#sigmoid-sharpness").value),
-    a = approximation(Number($("#sigmoid-count").value), sharpness),
-    showSteps = approxStep === "fit",
     showFit = approxStep === "fit",
     X = (v: number) => 48 + 484 * v,
     Y = (v: number) => 279 - 212 * v;
@@ -586,45 +569,30 @@ function drawApprox() {
     (_, i) => `${X(1 - i / 600)},${Y(approxTarget(1 - i / 600) - epsilon)}`,
   ).join(" ");
   b += `<g clip-path="url(#approx-clip)"><polygon id="approx-band" points="${top} ${bottom}" fill="#08776b" fill-opacity=".12"/><path d="${path((x) => approxTarget(x) + epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path((x) => approxTarget(x) - epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path(approxTarget)}" fill="none" stroke="#556574" stroke-width="2"/>`;
-  if (showSteps) {
-    let stairs = `M${X(0)} ${Y(approxTarget(0))}`;
-    a.units.forEach((u, i) => {
-      stairs += `H${X(u.t)}V${Y(approxTarget((i + 1) / a.n))}`;
-      // Each local sigmoid is vertically offset to its corresponding stair height.
-      b += `<path class="sigmoid-piece" d="${path((x) => approxTarget(i / a.n) + u.c * logistic(a.k * (x - u.t)), i / a.n, (i + 1) / a.n, 100)}" fill="none" stroke="#ae6333" stroke-width="4" stroke-opacity=".7"/>`;
-    });
-    stairs += `H${X(1)}`;
-    b += `<path id="approx-staircase" d="${stairs}" fill="none" stroke="#ae6333" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-  }
   if (showFit)
-    b += `<path id="sigmoid-sum" d="${path(a.fit)}" fill="none" stroke="#08776b" stroke-width="2.5"/>`;
+    b += `<path id="sigmoid-sum" d="${path(networkValue)}" fill="none" stroke="#08776b" stroke-width="2.5"/>`;
   b += '</g><text x="547" y="325">x</text>';
   $("#approx-chart").innerHTML = svg(
     b,
     "0 0 570 345",
-    showSteps
-      ? "Target with a uniform epsilon band, a staircase, local sigmoid steps and their sum"
-      : showFit
-        ? "Target with a uniform epsilon band and a sum of sigmoid units"
-        : "Continuous target with a uniform epsilon band",
+    showFit
+      ? "Target and the function computed by a ten-neuron sigmoid network"
+      : "Continuous target with a uniform epsilon band",
   );
-  $("#sigmoid-controls").hidden = !showFit;
+  $("#network-demo").hidden = !showFit;
+  if (showFit) drawNetwork();
   $("#logistic-demo").hidden = approxStep !== "sigmoid";
   $("#approx-chart").hidden = approxStep === "sigmoid";
   $("#epsilon-control").hidden = approxStep === "sigmoid";
   $("#approx-error").hidden = approxStep === "sigmoid";
-  $("#sigmoid-count-control").hidden = !showFit;
-  $("#sigmoid-count-value").textContent = String(a.n);
-  $("#sigmoid-sharpness-value").textContent = String(sharpness);
-  $("#construction-details").hidden = approxStep !== "fit";
   $("#epsilon-value").textContent = epsilon.toFixed(2);
   const err = Math.max(
     ...Array.from({ length: 2001 }, (_, i) =>
-      Math.abs(approxTarget(i / 2000) - a.fit(i / 2000)),
+      Math.abs(approxTarget(i / 2000) - networkValue(i / 2000)),
     ),
   );
   $("#approx-error").textContent = showFit
-    ? `${a.n} weighted sigmoid${a.n === 1 ? "" : "s"} plus a constant offset. Green: sum. Gray: target. ${showSteps ? "Orange: local sigmoid steps and dashed staircase. " : ""}Sampled maximum error: ${err.toFixed(4)} ${err < epsilon ? "<" : "≥"} ε = ${epsilon.toFixed(2)}. ${err < epsilon ? "Inside the band at all 2,001 sampled points." : "The curve leaves the band; try more steps or a wider tolerance."} ${approxStep === "fit" ? `Guaranteed uniform error ≤ ${a.bound.toFixed(4)}. Weights are constructed from the target.` : ""}`
+    ? `Green: network output. Gray: target. Maximum error on 2,001 sampled points: ${err.toFixed(4)}. Ten sigmoid neurons plus an output bias; the curve is computed from the weights shown above.`
     : `Gray: target f(x). Shaded band: f(x) ± ε, with the same vertical tolerance ε = ${epsilon.toFixed(2)} everywhere. Narrow the band to ask for a more accurate approximation.`;
   $$("[data-step]").forEach(
     (el) => (el.hidden = el.dataset.step !== approxStep),
@@ -637,13 +605,12 @@ function drawApprox() {
 $$("[data-approx]").forEach(
   (b) =>
     (b.onclick = () => {
+      stopNetworkFit();
       approxStep = b.dataset.approx!;
       drawApprox();
     }),
 );
 $("#epsilon").oninput = drawApprox;
-$("#sigmoid-count").oninput = drawApprox;
-$("#sigmoid-sharpness").oninput = drawApprox;
 $("#sigmoid-a").oninput = drawLogistic;
 $("#sigmoid-b").oninput = drawLogistic;
 $("#logistic-reset").onclick = () => {
@@ -651,11 +618,7 @@ $("#logistic-reset").onclick = () => {
   $("#sigmoid-b").value = "0";
   drawLogistic();
 };
-$("#sigmoid-reset").onclick = () => {
-  $("#sigmoid-sharpness").value = "12";
-  $("#sigmoid-count").value = "8";
-  drawApprox();
-};
+initNetwork(drawApprox);
 drawLogistic();
 drawApprox();
 

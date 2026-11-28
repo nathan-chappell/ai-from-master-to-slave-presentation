@@ -68,12 +68,16 @@ test("wheel gesture moves exactly one section and permits the next gesture", asy
         .evaluate((e) => Math.round(e.getBoundingClientRect().top)),
     )
     .toBe(58);
+  // The authored section may be taller than the viewport; advance only at its bottom.
+  await page
+    .locator("#perfection")
+    .evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
   await page.waitForTimeout(250); // A new wheel gesture starts after the inertia idle threshold.
   await page.mouse.wheel(0, 120);
   await expect(page).toHaveURL(/#history$/);
 });
 
-test("approximation starts with the band and builds adjustable sigmoid steps", async ({
+test("approximation separates the band, logistic controls, and network", async ({
   page,
 }) => {
   await expect(page.locator('[data-step="band"]')).toBeVisible();
@@ -102,32 +106,14 @@ test("approximation starts with the band and builds adjustable sigmoid steps", a
   expect(await logistic()).toBe(initialLogistic);
   await expect(page.locator("#approx-chart")).toBeHidden();
   await expect(page.locator("#sigmoid-sum")).toHaveCount(0);
-  await expect(page.locator("#sigmoid-controls")).toBeHidden();
-  await expect(page.locator("#sigmoid-count-control")).toBeHidden();
+  await expect(page.locator("#network-demo")).toBeHidden();
   await expect(page.locator("#epsilon-control")).toBeHidden();
-  await expect(page.locator("#approx-error")).toBeHidden();
   await page.locator('[data-approx="fit"]').click();
-  await expect(page.locator("#approx-band")).toBeVisible();
-  await expect(page.locator(".sigmoid-piece")).toHaveCount(8);
-  await expect(page.locator("#approx-staircase")).toBeVisible();
-  const curve = () => page.locator("#sigmoid-sum").getAttribute("d");
-  const initial = await curve();
-  await page.locator("#sigmoid-sharpness").evaluate((el) => {
-    (el as HTMLInputElement).value = "1";
-    el.dispatchEvent(new Event("input"));
-  });
-  expect(await curve()).not.toBe(initial);
-  await page.locator("#sigmoid-reset").click();
-  expect(await curve()).toBe(initial);
-  await page.locator('[data-approx="fit"]').click();
+  await expect(page.locator("#network-demo")).toBeVisible();
+  await expect(page.locator(".network-unit")).toHaveCount(10);
   await expect(page.locator("#logistic-demo")).toBeHidden();
   await expect(page.locator(".theorem")).toBeVisible();
-  await expect(page.locator("#epsilon-control")).toBeVisible();
-  await expect(page.locator("#sigmoid-count-control")).toBeVisible();
-  await expect(page.locator(".sigmoid-piece")).toHaveCount(8);
-  await expect(page.locator("#approx-error")).toContainText(
-    "Guaranteed uniform error",
-  );
+  await expect(page.locator("#sigmoid-sum")).toBeVisible();
 });
 
 test("long sections retain native scrolling until their bottom", async ({
@@ -182,37 +168,54 @@ for (const size of [
   });
 }
 
-test("Cybenko count controls the curve independently of band tolerance", async ({
+test("network fit animates weights and computed output, resets, and pauses off-tab", async ({
   page,
-}, info) => {
+}) => {
+  await page.clock.install();
   await page.locator('[data-approx="fit"]').click();
-  const setCount = async (value: string) =>
-    page.locator("#sigmoid-count").evaluate((el, v) => {
-      (el as HTMLInputElement).value = v;
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-    }, value);
-  await setCount("1");
-  const coarse = await page.locator("#sigmoid-sum").getAttribute("d");
-  await expect(page.locator("#approx-error")).toContainText(
-    "1 weighted sigmoid plus",
-  );
-  await setCount("20");
-  const fine = await page.locator("#sigmoid-sum").getAttribute("d");
-  expect(fine).not.toBe(coarse);
-  await expect(page.locator("#sigmoid-count-value")).toHaveText("20");
-  await page.locator('[data-approx="band"]').click();
-  await expect(page.locator("#epsilon-control")).toBeVisible();
-  await expect(page.locator("#sigmoid-count-control")).toBeHidden();
-  await page.locator("#epsilon").evaluate((el) => {
-    (el as HTMLInputElement).value = "0.04";
-    el.dispatchEvent(new Event("input"));
-  });
+  const curve = () => page.locator("#sigmoid-sum").getAttribute("d");
+  const initial = await curve();
+  await page.locator("#network-fit").click();
+  await expect(page.locator("#network-status")).toHaveText("Fitting");
+  await page.clock.runFor(1200);
+  const halfway = await curve();
+  expect(halfway).not.toBe(initial);
+  await expect(page.locator("#network-fit")).toBeDisabled();
+  await page.clock.runFor(1500);
+  await expect(page.locator("#network-status")).toHaveText("Fitted");
+  expect(await curve()).not.toBe(halfway);
+  await expect(page.locator("#approx-error")).toContainText("0.0219");
+  await page.locator("#network-unit").selectOption({ value: "4" });
+  await expect(page.locator("#network-c")).toHaveText("-0.685");
+  // The plotted value at x=0.5 agrees with the network's displayed parameters.
+  const output = await page.locator("#sigmoid-sum").getAttribute("d");
+  const coords = output!.match(/[ML][^ML]+/g)!;
+  const y = Number(coords[600].trim().split(" ")[1]);
+  expect((279 - y) / 212).toBeCloseTo(0.534692, 4);
+  await page.locator("#network-reset").click();
+  expect(await curve()).toBe(initial);
+  await page.locator("#network-fit").click();
+  await page.clock.runFor(500);
+  await page.locator('[data-approx="sigmoid"]').click();
+  await page.clock.runFor(3000);
   await page.locator('[data-approx="fit"]').click();
-  expect(await page.locator("#sigmoid-sum").getAttribute("d")).toBe(fine);
-  await setCount("8");
-  await page
-    .locator("#approximation")
-    .screenshot({ path: info.outputPath("sigmoid-sum.png") });
+  await expect(page.locator("#network-status")).toHaveText("Paused");
+  await page.locator("#network-reset").click();
+  await page.clock.runFor(3000);
+  expect(await curve()).toBe(initial);
+});
+
+test("network fit respects reduced motion and fits on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator('[data-approx="fit"]').click();
+  await page.locator("#network-fit").click();
+  await expect(page.locator("#network-status")).toHaveText("Fitted");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
 });
 
 test("tape plot uses encoded coordinates and keeps 30 fading positions", async ({
