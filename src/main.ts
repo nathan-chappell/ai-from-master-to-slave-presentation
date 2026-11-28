@@ -25,7 +25,6 @@ interface Controls {
   "#previous": HTMLButtonElement;
   "#next": HTMLButtonElement;
   "#menu": HTMLDialogElement;
-  "#speaker-dialog": HTMLDialogElement;
   "#data-dialog": HTMLDialogElement;
   "#epsilon": HTMLInputElement;
   "#sigmoid-count": HTMLInputElement;
@@ -162,15 +161,6 @@ $("#menu-list").innerHTML = sections
   )
   .join("");
 $("#contents").onclick = () => $("#menu").showModal();
-$("#notes").onclick = () => {
-  const s = sections[pendingTarget ?? active];
-  $("#speaker-title").textContent = s.dataset.name!;
-  $("#speaker-content").innerHTML =
-    s.querySelector<HTMLTemplateElement>("template.speaker")!.innerHTML +
-    (s.querySelector(".sources")?.outerHTML || "");
-  renderMath($("#speaker-content"));
-  $("#speaker-dialog").showModal();
-};
 $$("[data-close]").forEach(
   (b) => (b.onclick = () => b.closest("dialog")!.close()),
 );
@@ -217,7 +207,6 @@ addEventListener("keydown", (e) => {
         (["ArrowRight", "PageDown"].includes(e.key) ? 1 : -1),
     );
   }
-  if (e.key.toLowerCase() === "n") $("#notes").click();
 });
 renderMath(document);
 initExplainers();

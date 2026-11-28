@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Edit `index.html` for slide content and speaker notes, `src/style.css` for styling, and `src/main.ts` for interactions. Datasets and their original provenance are in `src/data/`. The unused portrait from the original archive is preserved in `src/assets/`.
+Edit `index.html` for slide content, `src/style.css` for styling, and `src/main.ts` for interactions. Datasets and their original provenance are in `src/data/`. The unused portrait from the original archive is preserved in `src/assets/`.
 
 ## Single-file export
 
@@ -25,13 +25,13 @@ The presentation content and dataset claims are preserved from the supplied arch
 
 ## Interaction and checks
 
-Scroll a mouse wheel or trackpad to move smoothly between sections. Longer sections scroll normally until their edge. Touch uses native scroll snapping. Page Up/Down and Left/Right navigate, and N opens notes. Reduced-motion preferences are respected.
+Scroll a mouse wheel or trackpad to move smoothly between sections. Longer sections scroll normally until their edge. Touch uses native scroll snapping. Page Up/Down and Left/Right navigate. Reduced-motion preferences are respected.
 
 Universal approximation starts with a uniform ε-band. The second tab shows the logistic sigmoid σ(ax+b), with independent scale and bias sliders and reset. The third (Cybenko) tab shows 1–20 weighted sigmoid steps and their sum inside the band. Independent count and sharpness controls reveal the staircase construction; Reset steps restores eight units and sharpness 12. The Cybenko tab introduces the full theorem and optional construction/error-bound details. Tolerance is adjustable in the first and third views. Sampled errors are distinguished from the conservative uniform bound. The tape illustration plots x = encoded left stack and y = encoded right stack, retaining the last 30 positions with older points fading; Reset clears the trail.
 
 Select ELIZA in the history timeline to try ten local regex/substitution rules and inspect the matched rule. The computation section demonstrates a two-state controller using an affine map, ReLU, and a linear readout; its state feedback control is independent of the tape illustration. These explainers live in `src/explainers.ts`.
 
-Author equations with `data-tex` on a `div` (display) or `span` (inline). `src/math.ts` renders these with KaTeX and accessible MathML; speaker-note equations are rendered when the dialog opens.
+Author equations with `data-tex` on a `div` (display) or `span` (inline). `src/math.ts` renders these with KaTeX and accessible MathML.
 
 ```sh
 npx playwright install chromium

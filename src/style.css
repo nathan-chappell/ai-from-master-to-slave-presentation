@@ -1011,13 +1011,6 @@ dialog::backdrop {
   font: 12px var(--mono);
   color: var(--teal);
 }
-#speaker-content p {
-  font-size: 16px;
-  line-height: 1.7;
-}
-#speaker-content .sources {
-  font-size: 12px;
-}
 #data-dialog {
   width: min(1100px, 95vw);
 }

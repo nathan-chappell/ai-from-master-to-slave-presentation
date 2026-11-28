@@ -28,7 +28,7 @@ test("opens offline with rendered math and working data downloads", async ({
   }
 });
 
-test("keyboard navigation and notes work without throwing", async ({
+test("keyboard navigation and contents work without throwing", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -42,11 +42,12 @@ test("keyboard navigation and notes work without throwing", async ({
         .evaluate((e) => Math.round(e.getBoundingClientRect().top)),
     )
     .toBe(58);
-  await page.keyboard.press("n");
-  await expect(page.locator("#speaker-dialog")).toBeVisible();
+  await page.locator("#contents").click();
+  await expect(page.locator("#menu")).toBeVisible();
   await page.keyboard.press("PageDown");
   await expect(page).toHaveURL(/#perfection$/);
   await page.keyboard.press("Escape");
+  await page.locator("#contents").evaluate((el) => el.blur());
   await page.keyboard.press("PageUp");
   await expect(page).toHaveURL(/#start$/);
   expect(errors).toEqual([]);
@@ -296,8 +297,7 @@ test("practical history exposes the API progression and ends with the title", as
   await page.locator("#contents").click();
   await page.locator('#menu-list a[href="#ending"]').click();
   await expect(page).toHaveURL(/#ending$/);
-  await page.locator("#notes").click();
-  await expect(page.locator("#speaker-content")).toContainText(
+  await expect(page.locator("#ending")).toContainText(
     "AI is finally working for me",
   );
 });

@@ -18,7 +18,6 @@
       ><span id="position">Nathan Chappell · Osijek</span>
       <nav>
         <button id="contents">Contents</button
-        ><button id="notes">Notes & sources</button
         ><button id="previous" aria-label="Previous section">↑</button
         ><button id="next" aria-label="Next section">↓</button>
       </nav>
@@ -38,19 +37,6 @@
           </ol>
         </div>
         <a class="begin" href="#perfection">Scroll to begin <span>↓</span></a>
-        <template class="speaker"
-          ><p>
-            Ostensibly, the question I should be attempting to answer is why
-            LLMs are so good at programming. I also want to offer a positive and
-            pragmatic perspective on AI to the young folks.
-          </p>
-          <p>
-            I studied mathematics at Charles University in Prague. I now work on
-            applied AI at Protostar Labs in Osijek. This is a selective history,
-            followed by some mathematics and my experience building with
-            language models.
-          </p></template
-        >
       </section>
 
       <section id="perfection" data-name="The program of perfection">
@@ -139,31 +125,6 @@
             >Turing, 1936</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            Leibniz was an optimist. The hope was to turn reasoning into
-            calculation. Formalization made enormous progress, but the ambition
-            of a complete, effective foundation capable of establishing its own
-            consistency ran into fundamental limits.
-          </p>
-          <p>
-            “Undecidable in a theory” does not mean “neither true nor false.”
-            Independence is relative to the axioms. Gödel’s second theorem also
-            has specific hypotheses; it does not say that no consistency proof
-            of any kind is possible.
-          </p>
-          <p>
-            By counting, there are more decision problems than programs. The
-            surprising part is that an example as simple to state as the halting
-            problem is undecidable. Rice’s theorem extends the obstruction to
-            nontrivial semantic properties of programs.
-          </p>
-          <p>
-            Much of Gödel’s work is what we would now recognize as encoding data
-            structures and algorithms: formulas, proof sequences, and the
-            operations used to check them.
-          </p></template
-        >
       </section>
 
       <section id="history" data-name="AI proper">
@@ -211,45 +172,6 @@
           alongside one another. Success at a particular task did not settle the
           question of scalability.
         </div>
-        <template class="speaker"
-          ><p>
-            Rosenblatt’s perceptron was a success. It learned from examples. The
-            early machinery had fixed or random feature connections and
-            trainable output weights; this was not a modern end-to-end
-            convolutional network.
-          </p>
-          <p>
-            ELIZA is worth a mention because pattern matching remained a
-            practical way to build chatbots for a very long time. Its apparent
-            conversational ability did not require understanding the
-            conversation.
-          </p>
-          <p>
-            Funding disappointments were not one event: the US ALPAC report in
-            1966 concerned machine translation, while the Lighthill report in
-            1973 concerned British AI research. “Speech recognition caused the
-            AI winter” would conflate different histories.
-          </p>
-          <p>
-            Expert systems achieved real deployments, but extracting and
-            maintaining rules was expensive. Deep Blue combined search,
-            evaluation, domain expertise, and specialized hardware; it should
-            not be treated simply as a failed expert system.
-          </p>
-          <p>
-            Backpropagation had earlier antecedents; Rumelhart, Hinton and
-            Williams’s 1986 paper was influential rather than its sole
-            invention. Universal approximation, recurrent computation, and
-            statistical learning theory strengthened different parts of the
-            theoretical picture.
-          </p>
-          <p>
-            By the 2000s and 2010s there was a Cambrian explosion of models and
-            applications. Neural networks eventually dominated many major
-            benchmarks as data, computation, and scalable training methods came
-            together.
-          </p></template
-        >
       </section>
 
       <section id="scale" data-name="Model size & hardware">
@@ -312,65 +234,6 @@
             >Method & provenance</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            The model observations come from Epoch AI’s notable-models dataset,
-            downloaded 28 November 2026. It includes different architectures,
-            non-neural models, and both published and estimated counts. Missing
-            parameter counts are omitted. Hollow points have speculative or
-            ungraded record confidence. Parameter counts are total parameters,
-            not active parameters for mixture-of-experts models.
-          </p>
-          <p>
-            The chip observations are selected Intel CPUs and NVIDIA GPUs, not
-            an exhaustive series or the maximum transistor count in each year.
-            The dashed line is 2,300 × 2^((year − 1971)/2), anchored to Intel’s
-            4004. It shows the slope of the familiar two-year Moore’s-law
-            formulation, not a regression through these points. It begins at
-            1971; there are no invented chip observations before that date.
-          </p>
-          <p>
-            Moore’s original 1965 paper used observations from the late 1950s
-            onward and projected annual doubling. In 1975 he revised the future
-            rate to roughly two-year doubling. The chart uses the later rate as
-            a comparison.
-          </p>
-          <p>
-            Parameters and transistors are different quantities. The graph
-            compares growth in counts; it does not equate model size with
-            compute, memory, intelligence, or one chip’s capacity. A model can
-            be trained across many chips.
-          </p>
-          <p>
-            The recollection that model growth tracked hardware almost perfectly
-            should be treated cautiously. Epoch’s 2022 analysis estimated about
-            40 months per parameter doubling over 1952–2018, with faster growth
-            after 2018. This chart shows observations rather than fitting a
-            desired story.
-          </p>
-          <p>
-            <a
-              href="https://web.stanford.edu/class/cs114/readings/moore.pdf"
-              target="_blank"
-              rel="noopener"
-              >Moore’s original 1965 paper</a
-            >
-            ·
-            <a
-              href="https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.htm"
-              target="_blank"
-              rel="noopener"
-              >The 1975 revision</a
-            >
-            ·
-            <a
-              href="https://epoch.ai/publications/machine-learning-model-sizes-and-the-parameter-gap"
-              target="_blank"
-              rel="noopener"
-              >Epoch’s model-size analysis</a
-            >
-          </p></template
-        >
       </section>
 
       <section id="gamble" class="dark" data-name="GPT-2 and GPT-3">
@@ -414,26 +277,6 @@
             >The parameter gap</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            This is the jump I want to emphasize. GPT-2’s largest published
-            model had 1.5 billion parameters; GPT-3 had 175 billion. That is
-            about 117 times as large, not a normal incremental increase between
-            releases.
-          </p>
-          <p>
-            There were intermediate models from other groups, including 17B
-            Turing-NLG. GPT-3 was about an order of magnitude above the previous
-            non-sparse language-model record. The within-family jump and the
-            frontier jump are both important, and they answer different
-            questions.
-          </p>
-          <p>
-            The historical scatter retains Epoch’s 174.6B entry for GPT-3; this
-            comparison uses the paper’s rounded 175B. Neither value changes the
-            scale of the jump.
-          </p>
-        </template>
       </section>
 
       <section
@@ -702,41 +545,6 @@
             function</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            A sigmoid has limits 0 and 1 at negative and positive infinity. The
-            logistic function shown here is one example. Cybenko’s theorem
-            allows any continuous sigmoidal activation and applies in arbitrary
-            finite input dimension.
-          </p>
-          <p>
-            The picture is a constructive one-dimensional explanation, not
-            Cybenko’s original multidimensional proof. Uniform continuity gives
-            a common horizontal scale on which the function varies little. Small
-            height changes and sufficiently narrow sigmoid transitions then fit
-            into the error band.
-          </p>
-          <p>
-            One must account for the tails: a continuous sigmoid cannot
-            uniformly approximate a discontinuous step arbitrarily well at its
-            jump. We approximate the continuous target, reserving an error
-            budget for variation and smoothing.
-          </p>
-          <p>
-            For the displayed bound, extend f constantly beyond [0,1] and let g
-            be its nearest-grid-point staircase. Then |g − f| ≤ L/(2n). The
-            sigmoid sum equals E[g(x + Z)], where Z has a centered logistic
-            distribution with scale 1/k. Since the extension is L-Lipschitz and
-            E|Z| = 2 log(2)/k, the uniform bound follows by the triangle
-            inequality. The constant term can itself be represented by a
-            zero-input-weight sigmoid unit.
-          </p>
-          <p>
-            The weights here are calculated from the known target. This is not a
-            training run, and representational capacity alone says nothing about
-            how efficiently training finds a useful network.
-          </p></template
-        >
       </section>
 
       <section id="computation" data-name="Recurrent computation">
@@ -906,25 +714,6 @@
             >Siegelmann & Sontag · 1995</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            A recurrent update can represent the finite-state controller and
-            manipulate the encoded tape. The two stacks give two coordinates in
-            a Cantor-like set. The construction establishes computational
-            universality under idealized precision assumptions.
-          </p>
-          <p>
-            The encoding maps 0 as digit 1 and 1 as digit 3 in base four, so it
-            actually distinguishes stacks and leaves a gap for reading the
-            leading symbol.
-          </p>
-          <p>
-            A physical machine with fixed memory and fixed precision remains
-            finite. Unbounded tape storage requires unbounded precision in this
-            encoding. The result does not imply a deployed LLM automatically
-            learns arbitrary algorithms.
-          </p></template
-        >
       </section>
 
       <section id="language" data-name="Why programming?">
@@ -1050,47 +839,6 @@
             >InstructGPT · demonstrations, rankings, RLHF</a
           >
         </div>
-        <template class="speaker">
-          <p>
-            The preceding results concern what a network can represent. This
-            brings us back to the question in the title: why has programming
-            been a particularly productive application? The connection here is
-            from learning patterns, through following a task, to getting useful
-            feedback on the result.
-          </p>
-          <p>
-            Conceptually, tokens can be represented by one-hot vectors;
-            practical models use embedding lookups. The network produces one
-            logit per vocabulary item. Temperature adjusts the sampling
-            distribution.
-          </p>
-          <p>
-            A raw pretrained model may continue the user’s side of a
-            conversation rather than answer the question. Instruction tuning and
-            post-training make the conversational behavior we expect much more
-            reliable.
-          </p>
-          <p>
-            InstructGPT’s influential recipe used supervised demonstrations,
-            comparisons between responses, a learned reward model, and
-            reinforcement learning. A thumbs-up/down interface is an intuitive
-            example of feedback, not a complete description of that training
-            pipeline.
-          </p>
-          <p>
-            These are the reasons I think programming has been particularly
-            productive: abstraction opportunities across domains, abundant data,
-            strong commercial demand, and tasks with useful automatic reward
-            signals.
-          </p>
-          <p>
-            The models were already capable enough to find some successful
-            answers. That matters when using outcome-based reinforcement
-            learning. At deployment, a coding agent can also run tests and
-            revise its work; that is a tool-using inference loop, not
-            necessarily a training update.
-          </p>
-        </template>
       </section>
 
       <section
@@ -1169,26 +917,6 @@
             >BERT · extractive question answering</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            This is a history of NLP in practice as I experienced it, not an
-            exhaustive chronology. When I learned what models could extract from
-            language, I started asking what the application should actually do
-            with that information.
-          </p>
-          <p>
-            With extractive question answering, the model selected a span from a
-            supplied paragraph. Getting the right paragraph was an
-            information-retrieval problem of its own. Putting several models
-            behind a chatbot meant owning all the integration and operational
-            work.
-          </p>
-          <p>
-            The maintenance cost was often harder to justify than the model
-            performance. This is the first part of what I mean by working for
-            the AI.
-          </p></template
-        >
       </section>
 
       <section id="interfaces" data-name="Completions, chat, and multimodality">
@@ -1350,27 +1078,6 @@
             >Audio interfaces</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            The notes begin this part before ChatGPT, when the completion
-            interface was the natural way to use the model. You supplied a
-            prefix and received more text. A conversation could be encoded as
-            that text, and conversation quickly became a major application.
-          </p>
-          <p>
-            Chat messages and instruction following are related improvements,
-            but they are not the same thing. An API can structure roles and
-            turns; the model still has to learn to respond to the request rather
-            than continue the wrong side of the conversation.
-          </p>
-          <p>
-            Vision, speech recognition, and speech generation widened the
-            possible applications. These capabilities arrived through
-            overlapping models and interfaces, not one endpoint replacing every
-            other endpoint. The examples on this slide illustrate the
-            interaction shape rather than executable API requests.
-          </p></template
-        >
       </section>
 
       <section
@@ -1464,36 +1171,6 @@
             >Structured Outputs</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            The original chatbot prompt mixed apartment facts, conversation
-            examples, and several output schemas. It could handle several tasks
-            of NLP: classification, extraction, search requests, and user-facing
-            replies were all within reach of one model.
-          </p>
-          <p>
-            This worked surprisingly well, but early outputs still needed
-            tedious parsing and sanitation. Even when the output was valid JSON,
-            the model could choose the wrong category. Enforcing the format does
-            not establish that the decision is correct.
-          </p>
-          <p>
-            Function calling makes the request for an action explicit. A tool
-            call is not itself the execution: the application performs the
-            operation and returns the result.
-          </p>
-          <p>
-            Constrained decoding narrows token choices to satisfy a supported
-            grammar or schema. That makes the format more reliable, while
-            refusals, incomplete responses, API errors, and application-specific
-            rules still need handling.
-          </p>
-          <p>
-            Once structured actions were practical, the next problem was
-            deciding how to sequence them. Our earlier implementation encoded
-            the routes in application code.
-          </p></template
-        >
       </section>
 
       <section id="agents" data-name="Responses and the agent loop">
@@ -1583,32 +1260,6 @@
             >SDK integrations &amp; tracing</a
           >
         </div>
-        <template class="speaker"
-          ><p>
-            In the property-manager workflow, classification selected a branch.
-            Maintenance extracted details and prepared a form; renewal escalated
-            to a human; search retrieved text and fed another model call. A
-            final guardrail could check the reply. We maintained that graph.
-          </p>
-          <p>
-            The loop is simpler to describe: ask the model, perform requested
-            tools, return their results, and repeat until a final answer or a
-            stopping condition. The runtime still owns execution, permissions,
-            and limits.
-          </p>
-          <p>
-            Responses makes stored context, typed output items, and built-in
-            tools more explicit. Custom function execution remains the
-            responsibility of the application. SDKs and harnesses help manage
-            the surrounding work.
-          </p>
-          <p>
-            This is a progression in the integration burden, not a claim that
-            each new API immediately made the model capable enough for every
-            task. Earlier models could still be too slow, expensive, or
-            unreliable for the work we wanted to delegate.
-          </p></template
-        >
       </section>
 
       <section
@@ -1677,45 +1328,6 @@
           more concrete: an instruction-following model running in a loop, with
           a well-designed environment to work in.
         </div>
-        <template class="speaker"
-          ><p>
-            Around March 2026, I noticed these tools were useful for my own
-            development work. This is a personal recollection, not a precise
-            date at which coding agents became useful for everyone.
-          </p>
-          <p>
-            There was no single leap that I remember. Earlier systems often felt
-            too expensive, slow, or unreliable for the tasks I wanted them to
-            handle. I tried them again and noticed that they were actually
-            helpful.
-          </p>
-          <p>
-            Two ideas made the organization easier to understand: the agent
-            loop, and progressive disclosure. Give general guidance first, then
-            load detailed tools and skills when they are useful. A good working
-            environment matters as much as the names of the interfaces.
-          </p>
-          <p>
-            The ecosystem is not a tidy ladder. Chat Completions remains
-            supported, Responses adds other facilities, and realtime interfaces,
-            MCP, SDKs, plugins, and skills serve different roles. There have
-            been long betas, deprecations, and competing conventions.
-          </p>
-          <p>
-            An agent with web search is easy to put to work and needs little
-            setup. For many of the things I used to build retrieval systems for,
-            that is already a useful starting point. There are still reasons to
-            maintain a private collection, but I no longer assume a bespoke
-            retrieval pipeline is the first thing to build.
-          </p>
-          <p>
-            Nowadays, direct instructions and access to a Linux or Windows
-            environment can be enough to get a lot of development work done. The
-            UI and the behavior of several agents working together are still
-            being worked out. That brings us back to familiar engineering
-            problems: concurrency, shared state, and keeping track of the work.
-          </p></template
-        >
       </section>
 
       <section id="protostar" data-name="Protostar Labs">
@@ -1783,28 +1395,6 @@
             >protostar.ai</a
           >
         </p>
-        <template class="speaker"
-          ><p>
-            Since I’m here on behalf of Protostar, I should give a better
-            picture of what the company does. My talk has focused on language
-            models, but many colleagues work primarily with hardware or optics.
-            The work combines cameras, electronics, FPGA-based computing, and
-            AI.
-          </p>
-          <p>
-            The company was founded in 2019 and has offices in Osijek and
-            Zagreb. Its November 2026 presentation lists 25 team members and
-            more than 50 projects. Space and defense are central to its
-            direction, alongside industrial applications.
-          </p>
-          <p>
-            The ESA work is already concrete: a first contract in 2021 and an
-            in-orbit demonstration on OPS-SAT in 2024. The Photon Logic
-            acquisition in 2025 added to the optical and camera expertise. In
-            2026 the company expanded its defense work and partnered with
-            Lattice Semiconductor.
-          </p></template
-        >
       </section>
       <section
         id="protostar-projects"
@@ -1878,35 +1468,6 @@
           17–21. Industrial work and verification: my talk notes. LPCM and
           CROMIS are additional space projects in development.
         </p>
-        <template class="speaker"
-          ><p>
-            The OPS-SAT experiment in May 2024 demonstrated onboard anomaly
-            detection and in-orbit FPGA reconfiguration. That is a completed
-            demonstration. Other space projects in the company deck, including
-            the light-pollution monitoring payload LPCM and solar-monitoring
-            instrument CROMIS, are still in development.
-          </p>
-          <p>
-            ProtoSDK is a framework for getting models onto FPGA hardware. The
-            Data Processing Unit combines embedded processing with programmable
-            logic. Here deployment means making the computation fit the hardware
-            and the mission’s constraints.
-          </p>
-          <p>
-            The cloud-segmentation example is from CLIC-1 and CLIC-2 balloon
-            flights with UMass Lowell, described in the company deck as
-            NASA-funded and operated. This is one of the academic applications.
-            On the industrial side, our work includes quality assurance with
-            Saponia.
-          </p>
-          <p>
-            I am also researching formal methods for neural-network
-            verification. Years ago I met Prof. Wilhelm through Domagoj. His
-            work with AbsInt and verification for Airbus stayed with me. It is
-            funny to find myself returning to those questions now, in the
-            setting of neural networks.
-          </p></template
-        >
       </section>
 
       <section
@@ -1931,25 +1492,6 @@
           </p>
         </div>
         <a class="begin" href="#start">Back to the beginning ↑</a>
-        <template class="speaker"
-          ><p>
-            The title is “AI: from Master to Slave.” From my point of view,
-            there has been an intellectual tradition in pursuit of some of these
-            recently acquired capabilities that traces back hundreds, if not
-            thousands, of years.
-          </p>
-          <p>
-            People worry about AI enslaving humanity when humanity has already
-            toiled so much on its behalf, without always benefiting, and often
-            to no end. Finally, we are at a point where it is not hard to call
-            on a number of competent AI systems to do large amounts of work on
-            our behalf, at least in the information sphere.
-          </p>
-          <p>
-            I’m happy that it feels like AI is finally working for me and not
-            always the other way around.
-          </p></template
-        >
       </section>
     </main>
     <dialog id="menu">
@@ -1958,13 +1500,6 @@
         <button data-close aria-label="Close contents">×</button>
       </div>
       <div id="menu-list"></div>
-    </dialog>
-    <dialog id="speaker-dialog">
-      <div class="dialog-top">
-        <h2 id="speaker-title">Notes & sources</h2>
-        <button data-close aria-label="Close notes">×</button>
-      </div>
-      <div id="speaker-content"></div>
     </dialog>
     <dialog id="data-dialog">
       <div class="dialog-top">
