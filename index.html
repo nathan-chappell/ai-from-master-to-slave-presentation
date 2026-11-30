@@ -891,9 +891,18 @@
         <div>
           <h3>Extractive question answering</h3>
           <p>Retrieve a relevant paragraph, then select an answer span. Retrieval and extraction both had to work.</p>
-          <figure class="specialist-demo qa-demo" aria-label="Extractive QA example: the answer is selected from a retrieved paragraph">
+          <figure class="specialist-demo qa-demo" aria-label="Extractive QA example: retrieval chooses a paragraph, then the reader selects the answer span">
             <div class="demo-label">Question</div>
             <p class="qa-question">When does the office close?</p>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="qa-retrieval">
+              <div class="demo-label">Paragraph selection</div>
+              <ul class="qa-candidates">
+                <li>Parking permits are available at reception.</li>
+                <li><strong>The office opens at 09:00 and closes at 17:00 on weekdays.</strong></li>
+                <li>Maintenance requests can be submitted online.</li>
+              </ul>
+            </div>
             <div class="demo-arrow" aria-hidden="true">↓</div>
             <div class="qa-context">
               <div class="demo-label">Retrieved paragraph</div>
