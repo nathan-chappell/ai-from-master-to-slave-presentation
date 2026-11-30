@@ -1,403 +1,325 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#17212b" />
-    <title>AI: from Master to Slave · Nathan Chappell</title>
-    <meta
-      name="description"
-      content="A lecture on automated reasoning, the gamble on scale, and why language models finally became useful programming tools."
-    />
-    <script type="module" src="/src/main.ts"></script>
-  </head>
-  <body>
-    <a class="skip" href="#perfection">Skip to lecture</a>
-    <header>
-      <a class="wordmark" href="#start">Protostar <span>Labs</span></a
-      ><span id="position">Nathan Chappell · Osijek</span>
-      <nav>
-        <button id="contents">Contents</button
-        ><button id="previous" aria-label="Previous section">↑</button
-        ><button id="next" aria-label="Next section">↓</button>
-      </nav>
-      <div class="progress"><i id="progress"></i></div>
-    </header>
-    <main>
-      <section id="start" class="cover dark" data-name="Introduction">
-        <div class="eyebrow">Nathan Chappell / Protostar Labs / Osijek</div>
-        <h1>AI: from Master to <em>Slave.</em></h1>
-        <h3>Expensive servants or obedient overloards?</h3>
-        <div class="cover-bottom">
-          <div></div>
-          <ol class="route">
-            <li><span>01</span> The program of mathematical perfection</li>
-            <li><span>02</span> The computational power of Nerual Networks</li>
-            <li><span>03</span> The trajectory of AI in programming</li>
-          </ol>
-        </div>
-        <a class="begin" href="#perfection">Scroll to begin <span>↓</span></a>
-      </section>
 
-      <section id="perfection" data-name="The program of perfection">
-        <div class="eyebrow">01 / History</div>
-        <div class="section-head">
-          <h2>The program of perfection<br />in mathematics</h2>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#17212b" />
+  <title>AI: from Master to Slave · Nathan Chappell</title>
+  <meta name="description"
+    content="A lecture on automated reasoning, the gamble on scale, and why language models finally became useful programming tools." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+
+<body>
+  <a class="skip" href="#perfection">Skip to lecture</a>
+  <header>
+    <a class="wordmark" href="#start">Protostar <span>Labs</span></a><span id="position">Nathan Chappell · Osijek</span>
+    <nav>
+      <button id="contents">Contents</button><button id="previous" aria-label="Previous section">↑</button><button id="next" aria-label="Next section">↓</button>
+    </nav>
+    <div class="progress"><i id="progress"></i></div>
+  </header>
+  <main>
+    <section id="start" class="cover dark" data-name="Introduction">
+      <div class="eyebrow">Nathan Chappell / Protostar Labs / Osijek</div>
+      <h1>AI: from Master to <em>Slave.</em></h1>
+      <h3>Expensive servants or obedient overlords?</h3>
+      <div class="cover-bottom">
+        <div></div>
+        <ol class="route">
+          <li><span>01</span> The program of mathematical perfection</li>
+          <li><span>02</span> The computational power of Neural Networks</li>
+          <li><span>03</span> A history of LLMs in practice</li>
+        </ol>
+      </div>
+      <a class="begin" href="#perfection">Scroll to begin <span>↓</span></a>
+    </section>
+
+    <section id="perfection" data-name="The program of perfection">
+      <div class="eyebrow">01 / History</div>
+      <div class="section-head">
+        <h2>The program of perfection<br />in mathematics</h2>
+        <p>
+          Automating reasoning is an old ambition. Formalizing mathematics
+          made that ambition precise enough to discover its limits.
+        </p>
+      </div>
+      <div class="reasoning-grid">
+        <article>
+          <span class="date">17th century</span>
+          <h3>Leibniz</h3>
           <p>
-            Automating reasoning is an old ambition. Formalizing mathematics
-            made that ambition precise enough to discover its limits.
+            Optimism was a philosophical tradition that believed in nature and
+            God's perfection. It influenced his study of optimization and
+            inventing calculus. At this time, logic is some sort of primordial
+            essence...
           </p>
-        </div>
-        <div class="reasoning-grid">
-          <article>
-            <span class="date">17th century</span>
-            <h3>Leibniz</h3>
-            <p>
-              Optimism was a philosophical tradition that believed in nature and
-              God's perfection. It influenced his study of optimization and
-              inventing calculus.
-            </p>
-            <p>
-              <b
+          <p>
+            <b
                 >He conceived of a perfect language in which only truth could be
-                spoken...</b
-              >
-            </p>
-          </article>
-          <article>
-            <span class="date">1879–1913</span>
-            <h3>Frege, Russell & Whitehead</h3>
-            <p>
-              Symbolization of logic was a huge success in the program.
-              Russell's paradox was a concerning setback...
-            </p>
-            <div
-              class="math small"
-              data-tex="\exists X \forall x : x \in X \dots \\\\ R=\{x \in X:x\notin x\} \\\\ R\in R\iff R\notin R"
-            ></div>
-          </article>
-          <article>
-            <span class="date">1931</span>
-            <h3>Gödel</h3>
-            <p>
-              Second thing first: he proved that no proof of mathematic's
-              consistency could exist.<br />
+                spoken...</b>
+          </p>
+        </article>
+        <article>
+          <span class="date">1879–1913</span>
+          <h3>Frege, Russell & Whitehead</h3>
+          <p>
+            Symbolization of logic was a huge success in the program.
+            Russell's paradox was a concerning setback, and foreshadowed math's
+            eventual domination of logic...
+          </p>
+          <div class="math small"
+            data-tex="\exists X \forall x : x \in X \dots \\\\ R=\{x \in X:x\notin x\} \\\\ R\in R\iff R\notin R"></div>
+        </article>
+        <article>
+          <span class="date">1931</span>
+          <h3>Gödel</h3>
+          <p>
+            Second thing first: he proved that no proof of mathematics’
+            consistency could exist.<br />
               First thing second: he proves that no matter what there will be
               statements which can be proven neither true nor false.
-            </p>
-            <div
-              class="math small"
-              data-tex="\sigma_\psi [\phi] \Leftrightarrow^{Rec} \psi[\phi[\phi]] \\\\ \sigma_\psi [\sigma_\psi] \Leftrightarrow \psi[\sigma_\psi [\sigma_\psi]]"
-            ></div>
-            <div
-              class="math small"
-              data-tex="\boldsymbol{\forall \psi \exists \phi : \phi \Leftrightarrow \psi[\phi]}"
-            ></div>
-            <hr />
-            <div
-              class="math small"
-              data-tex=" \exists T : T[\phi] \Leftrightarrow \phi \dots \\\\ \exists \psi_{\lnot T} : \psi_{\lnot T} \Leftrightarrow \lnot T[\psi_{\lnot T}]"
-            ></div>
-          </article>
-          <article>
-            <span class="date">1936</span>
-            <h3>Turing</h3>
-            <p>
-              He provides a formal abstraction of mechanical computation we
-              still use today.<br />
+          </p>
+          <div class="math small"
+            data-tex="\sigma_\psi [\phi] \Leftrightarrow^{Rec} \psi[\phi[\phi]] \\\\ \sigma_\psi [\sigma_\psi] \Leftrightarrow \psi[\sigma_\psi [\sigma_\psi]]">
+          </div>
+          <div class="math small" data-tex="\boldsymbol{\forall \psi \exists \phi : \phi \Leftrightarrow \psi[\phi]}">
+          </div>
+          <hr />
+          <div class="math small"
+            data-tex=" \exists T : T[\phi] \Leftrightarrow \phi \dots \\\\ \exists \psi_{\lnot T} : \psi_{\lnot T} \Leftrightarrow \lnot T[\psi_{\lnot T}]">
+          </div>
+        </article>
+        <article>
+          <span class="date">1936</span>
+          <h3>Turing</h3>
+          <p>
+            He provides a formal abstraction of mechanical computation we
+            still use today.<br />
               Computation and logic turn out to have much in common, and
               theoretical issues in logic manifest in computation as
               undecidability.
-            </p>
-            <div
-              class="math small"
-              data-tex="UTM([T],x) = T(x) \\\\ U[T] := UTM([T], [T]) = T[T]"
-            ></div>
-            <div class="math small" data-tex="L_U = \{ n : U(n) = 0 \}"></div>
-            <hr />
-            <div
-              class="math small"
-              data-tex="\exists M : M(n) = 1 \Leftrightarrow n \in L_U \dots \\\\ M[M] = 1 \Leftrightarrow U[M] = 0 \Leftrightarrow M[M] = 0"
-            ></div>
-          </article>
-        </div>
-        <div class="bottom-note">
-          <strong>The machinery behind the proof:</strong> Gödel’s proof encodes
-          formulas and derivations as arithmetic. Before the deep result, there
-          is a lot of machinery to digest.
-        </div>
-        <div class="sources">
-          <a
-            href="https://plato.stanford.edu/entries/leibniz-logic-influence/"
-            target="_blank"
-            rel="noopener"
-            >Leibniz</a
-          ><a
-            href="https://plato.stanford.edu/entries/goedel-incompleteness/"
-            target="_blank"
-            rel="noopener"
-            >Incompleteness</a
-          ><a
-            href="https://doi.org/10.1112/plms/s2-42.1.230"
-            target="_blank"
-            rel="noopener"
-            >Turing, 1936</a
-          >
-        </div>
-      </section>
+          </p>
+          <div class="math small" data-tex="UTM([T],x) = T(x) \\\\ U[T] := UTM([T], [T]) = T[T]"></div>
+          <div class="math small" data-tex="L_U = \{ n : U(n) = 0 \}"></div>
+          <hr />
+          <div class="math small"
+            data-tex="\exists M : M(n) = 1 \Leftrightarrow n \in L_U \dots \\\\ M[M] = 1 \Leftrightarrow U[M] = 0 \Leftrightarrow M[M] = 0">
+          </div>
+        </article>
+      </div>
+      <div class="sources">
+        <a href="https://gtts.ehu.es/German/Docencia/2021/MTBYC/pdf/Godel.pdf" target="_blank" rel="noopener">Gödel’s proof</a>
+        <a href="https://plato.stanford.edu/entries/leibniz-logic-influence/" target="_blank"
+          rel="noopener">Leibniz</a><a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank"
+          rel="noopener">Incompleteness</a><a href="https://doi.org/10.1112/plms/s2-42.1.230" target="_blank"
+          rel="noopener">Turing, 1936</a>
+      </div>
+    </section>
 
-      <section id="history" data-name="AI proper">
-        <div class="eyebrow">02 / History</div>
-        <div class="section-head">
-          <h2>AI proper</h2>
-          <p>
-            A selective history: learning from examples, encoding expertise, and
-            eventually finding approaches that scale.
-          </p>
-        </div>
-        <div class="timeline-scroll">
-          <div id="timeline" aria-label="AI chronology from 1950 to 2020"></div>
-        </div>
-        <div id="event-detail" class="event-detail" aria-live="polite"></div>
-        <div id="eliza-demo" class="experiment" hidden>
-          <h3>A small ELIZA-style program</h3>
-          <p>
-            Ten ordered regex rules, substitutions, and a fallback. An
-            illustration of the method, not the original ELIZA script.
-          </p>
-          <div id="eliza-log" role="log" aria-label="ELIZA conversation"></div>
-          <form id="eliza-form" class="controls">
-            <label for="eliza-input">Say something</label>
-            <input
+    <section id="history" data-name="AI proper">
+      <div class="eyebrow">02 / History</div>
+      <div class="section-head">
+        <h2>AI proper</h2>
+        <p>
+          A selective history: learning from examples, encoding expertise, and
+          eventually finding approaches that scale.
+        </p>
+      </div>
+      <div class="timeline-scroll">
+        <div id="timeline" aria-label="AI chronology from 1950 to 2020"></div>
+      </div>
+      <div id="event-detail" class="event-detail" aria-live="polite"></div>
+      <div id="eliza-demo" class="experiment" hidden>
+        <h3>A small ELIZA-style program</h3>
+        <p>
+          Ten ordered regex rules, substitutions, and randomly chosen replies
+          with a fallback. An illustration of the method, not the original
+          ELIZA script.
+        </p>
+        <div id="eliza-log" role="log" aria-label="ELIZA conversation"></div>
+        <form id="eliza-form" class="controls">
+          <label for="eliza-input">Say something</label>
+          <input
               id="eliza-input"
               maxlength="240"
               placeholder="I feel tired"
               required
               autocomplete="off"
             />
-            <button type="submit">Reply</button
-            ><button type="button" id="eliza-reset">Clear</button>
-          </form>
-          <p id="eliza-rule" class="caption" aria-live="polite">
-            Try “I feel tired” or “I need my friends”.
-          </p>
-          <details>
-            <summary>Show the rules</summary>
-            <pre id="eliza-rules"></pre>
-          </details>
-        </div>
-      </section>
+          <button type="submit">Reply</button><button type="button" id="eliza-reset">Clear</button>
+        </form>
+        <p id="eliza-rule" class="caption" aria-live="polite">
+          Try “I feel tired” or “I need my friends”.
+        </p>
+        <details>
+          <summary>Show the rules</summary>
+          <pre id="eliza-rules"></pre>
+        </details>
+      </div>
+    </section>
 
-      <section id="scale" data-name="Model size & hardware">
-        <div class="eyebrow">03 / Scale</div>
-        <div class="section-head">
-          <h2>Moore's Law vs Model Size</h2>
-        </div>
-        <div class="chart-toolbar">
-          <div class="segmented" aria-label="Chart time range">
-            <button class="active" data-range="all" aria-pressed="true">
-              1950–2026</button
-            ><button data-range="jump" aria-pressed="false">
+    <section id="scale" data-name="Model size & hardware">
+      <div class="eyebrow">03 / Scale</div>
+      <div class="section-head">
+        <h2>Moore's Law vs Model Size</h2>
+      </div>
+      <div class="chart-toolbar">
+        <div class="segmented" aria-label="Chart time range">
+          <button class="active" data-range="all" aria-pressed="true">
+              1950–2026</button><button data-range="jump" aria-pressed="false">
               2016–2021 close-up
             </button>
-          </div>
-          <label
+        </div>
+        <label
             ><input id="language-only" type="checkbox" /> Language models
-            only</label
-          ><button class="text-button" id="open-data">Inspect data ↗</button>
-        </div>
-        <div class="legend">
-          <span><i class="model-dot"></i> Language parameters</span
-          ><span><i class="other-dot"></i> Other model parameters</span
-          ><span><i class="chip-dot"></i> Chip transistors</span
-          ><span><i class="dash"></i> 2-year doubling reference</span>
-        </div>
-        <div class="chart-scroll">
-          <div
-            id="scale-chart"
-            aria-label="Historical parameter counts and transistor counts"
-          ></div>
-        </div>
-        <div id="point-detail" class="point-detail" aria-live="polite">
-          Select a point to inspect its value and source.
-        </div>
-        <p class="caption" id="chart-caption"></p>
-        <div class="sources">
-          <a
-            href="https://epoch.ai/data/ai-models"
-            target="_blank"
-            rel="noopener"
-            >Epoch AI · CC BY 4.0</a
-          ><a
-            href="https://www.intel.com/pressroom/kits/quickreffam.htm"
-            target="_blank"
-            rel="noopener"
-            >Intel historical counts</a
-          ><a
-            href="https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"
-            target="_blank"
-            rel="noopener"
-            >NVIDIA counts</a
-          ><a href="#" data-download="models.csv" download>Model data ↓</a
-          ><a href="#" data-download="chips.csv" download>Chip data ↓</a
-          ><a href="#" data-download="README.txt" download="README.txt"
-            >Method & provenance</a
-          >
-        </div>
-      </section>
+            only</label><button class="text-button" id="open-data">Inspect data ↗</button>
+      </div>
+      <div class="legend">
+        <span><i class="model-dot"></i> Language parameters</span><span><i class="other-dot"></i> Other model parameters</span><span><i class="chip-dot"></i> Chip transistors</span><span><i class="dash"></i> 2-year doubling reference</span>
+      </div>
+      <div class="chart-scroll">
+        <div id="scale-chart" aria-label="Historical parameter counts and transistor counts"></div>
+      </div>
+      <div id="point-detail" class="point-detail" aria-live="polite">
+        Select a point to inspect its value and source.
+      </div>
+      <p class="caption" id="chart-caption"></p>
+      <div class="sources">
+        <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI · CC BY 4.0</a><a
+          href="https://www.intel.com/pressroom/kits/quickreffam.htm" target="_blank" rel="noopener">Intel historical
+          counts</a><a href="https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/" target="_blank"
+          rel="noopener">NVIDIA counts</a><a href="#" data-download="models.csv" download>Model data ↓</a><a href="#"
+          data-download="chips.csv" download>Chip data ↓</a><a href="#" data-download="README.txt"
+          download="README.txt">Method & provenance</a>
+      </div>
+    </section>
 
-      <section id="gamble" class="dark" data-name="GPT-2 and GPT-3">
-        <div class="eyebrow">04 / Parameter counts</div>
-        <div class="gamble-grid">
-          <div class="jump-panel">
-            <div class="jump-number">117<span>×</span></div>
-            <p class="jump-sub">GPT-2 → GPT-3 · approximately 15 months</p>
-            <div class="jump-bars">
-              <div>
-                <span>GPT-2 · February 2019</span><b>1.5B</b
-                ><i style="--width: 0.857%"></i>
-              </div>
-              <div>
-                <span>GPT-3 · May 2020</span><b>175B</b
-                ><i style="--width: 100%"></i>
-              </div>
+    <section id="gamble" class="dark" data-name="GPT-2 and GPT-3">
+      <div class="eyebrow">04 / Parameter counts</div>
+      <div class="gamble-grid">
+        <div class="jump-panel">
+          <div class="jump-number">117<span>×</span></div>
+          <p class="jump-sub">GPT-2 → GPT-3 · approximately 15 months</p>
+          <div class="jump-bars">
+            <div>
+              <span>GPT-2 · February 2019</span><b>1.5B</b><i style="--width: 0.857%"></i>
             </div>
-            <p class="caption">
-              Linear bar lengths · published, rounded parameter counts.<br />175
+            <div>
+              <span>GPT-3 · May 2020</span><b>175B</b><i style="--width: 100%"></i>
+            </div>
+          </div>
+          <p class="caption">
+            Linear bar lengths · published, rounded parameter counts.<br />175
               ÷ 1.5 = 116.7. More than two orders of magnitude.
-            </p>
-            <div class="comparison"></div>
-          </div>
-        </div>
-        <div class="sources">
-          <a
-            href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
-            target="_blank"
-            rel="noopener"
-            >GPT-2 · 2019</a
-          ><a
-            href="https://arxiv.org/abs/2005.14165"
-            target="_blank"
-            rel="noopener"
-            >GPT-3 · 2020</a
-          ><a
-            href="https://epoch.ai/publications/machine-learning-model-sizes-and-the-parameter-gap"
-            target="_blank"
-            rel="noopener"
-            >The parameter gap</a
-          >
-        </div>
-      </section>
-
-      <section
-        id="approximation"
-        data-name="Sigmoids & universal approximation"
-      >
-        <div class="eyebrow">05 / Computational power</div>
-        <div class="section-head">
-          <h2>Universal approximation</h2>
-          <p>
-            Why invest so much time, money, and effort in neural networks?
-            Before asking how to train one, we can ask a mathematical question:
-            <b
-              >what functions can this family of networks (architecture)
-              represent?</b
-            >
           </p>
+          <div class="comparison"></div>
         </div>
-        <div class="approx-layout">
-          <div class="approx-explanation">
-            <div class="approx-copy" data-step="band">
-              <span class="micro">1 / Function distance</span>
-              <p>
-                To formalize the notion of approximation, one way consider the
-                distance between two functions is to simply consider the maximal
-                disagreement in values - we consider a compact domain
-                <span data-tex="D"></span>.
-              </p>
-              <div
-                class="math small"
-                data-tex="\lVert f-N\rVert_\infty=\sup_x|f(x)-N(x)|&lt;\varepsilon"
-              ></div>
-              <p>
-                We would like for our family of networks
-                <span data-tex="\mathcal{N}"></span> to be able to approximate
-                any continuous function over our domain
-                <span data-tex="D"></span>.
-              </p>
-              <div
-                class="math small"
-                data-tex="\forall f \in C(D)\, \forall \epsilon \gt 0\, \exists N \in \mathcal{N} : \lVert f - N \rVert_\infty \lt \epsilon "
-              ></div>
-              <p>
-                This justifies the architecture as a general problem solver, at
-                least for the problem of approximating a continuous function.
-              </p>
+      </div>
+      <div class="sources">
+        <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+          target="_blank" rel="noopener">GPT-2 · 2019</a><a href="https://arxiv.org/abs/2005.14165" target="_blank"
+          rel="noopener">GPT-3 · 2020</a><a
+          href="https://epoch.ai/publications/machine-learning-model-sizes-and-the-parameter-gap" target="_blank"
+          rel="noopener">The parameter gap</a>
+      </div>
+    </section>
+
+    <section id="section-2" class="dark section-divider" data-name="Section 2 · The computational power of neural networks">
+      <div class="eyebrow">Section 2</div>
+      <h2>The computational power<br />of neural networks</h2>
+    </section>
+
+    <section id="approximation" data-name="Sigmoids & universal approximation">
+      <div class="eyebrow">06 / Computational power</div>
+      <div class="section-head">
+        <h2>Universal approximation</h2>
+        <p>
+          Why invest so much time, money, and effort in neural networks? We can
+          ask:
+          <b>what functions can this network architecture represent?</b>
+        </p>
+      </div>
+      <div class="approx-layout">
+        <div class="approx-explanation">
+          <div class="approx-copy" data-step="band">
+            <span class="micro">1 / Function distance</span>
+            <p>
+              To formalize the notion of approximation, one way to consider the
+              distance between two functions is to simply consider the maximal
+              disagreement in values - we consider a compact domain
+              <span data-tex="D"></span>.
+            </p>
+            <div class="math small" data-tex="\lVert f-N\rVert_\infty=\sup_x|f(x)-N(x)|&lt;\varepsilon"></div>
+            <p>
+              We would like for our family of networks
+              <span data-tex="\mathcal{N}"></span> to be able to approximate
+              any continuous function over our domain
+              <span data-tex="D"></span>.
+            </p>
+            <div class="math small"
+              data-tex="\forall f \in C(D)\, \forall \epsilon \gt 0\, \exists N \in \mathcal{N} : \lVert f - N \rVert_\infty \lt \epsilon ">
             </div>
-            <div class="approx-copy" data-step="sigmoid" hidden>
-              <span class="micro">2 / Activation Function</span>
-              <p>
-                A sigmoidal function is a monotonic function that satisfies:
-              </p>
-              <div
-                class="math small"
-                data-tex="\lim_{x \to -\infty}\sigma(x) = 0 \text{ and } \lim_{x \to \infty}\sigma(x) = 1"
-              ></div>
-              <p>The logistic sigmoid is a typical example, given by:</p>
-              <div
-                class="math small"
-                data-tex="\begin{array}{c|c}\text{logistic sigmoid} & \text{linear sigmoid} \\ \hline \sigma(x)=\dfrac{1}{1+e^{-x}} & \sigma(x)=\begin{cases} 0 & x \lt 0 \\ x & 0 \le x \le 1 \\ 1 & 1 \lt x \end{cases} \end{array}"
-              ></div>
-            </div>
-            <div class="approx-copy" data-step="fit" hidden>
-              <span class="micro">3 / Cybenko, 1989</span>
-              <p>
-                One of the earliest results was that any sigmoid would suffice
-                as an activation function to achieve universal approximation.
-                The proof only uses a single layer, highlighting the importance
-                of the activation function (i.e. adding more layers doesn't
-                theoretically increase your computational power...)
-              </p>
-              <div class="theorem">
-                <p>
-                  Consider
-                  <span
-                    data-tex="\mathcal{N} = {\sum_i w_i^1 \sigma(w_i^0 \cdot x + b_i): w_i^0, w_i^1, b_i \in R}"
-                  ></span
-                  >.<br />
-                  For every
-                  <span data-tex="f\in C([0,1]^d)"></span> and every
-                  <span data-tex="\varepsilon&gt;0"></span>, there exist an
-                  <span data-tex="N \in \mathcal{N}"></span>
-                  such that
-                </p>
-                <div
-                  class="math small"
-                  data-tex="|f(x)-N(x)|_\infty &lt;\varepsilon"
-                ></div>
-              </div>
+            <p>
+              This justifies the architecture as a general problem solver, at
+              least for the problem of approximating a continuous function.
+            </p>
+          </div>
+          <div class="approx-copy" data-step="sigmoid" hidden>
+            <span class="micro">2 / Activation Function</span>
+            <p>
+              A sigmoidal function is a monotonic function that satisfies:
+            </p>
+            <div class="math small"
+              data-tex="\lim_{x \to -\infty}\sigma(x) = 0 \text{ and } \lim_{x \to \infty}\sigma(x) = 1"></div>
+            <p>The logistic sigmoid is a typical example, given by:</p>
+            <div class="math small"
+              data-tex="\begin{array}{c|c}\text{logistic sigmoid} & \text{linear sigmoid} \\ \hline \sigma(x)=\dfrac{1}{1+e^{-x}} & \sigma(x)=\begin{cases} 0 & x \lt 0 \\ x & 0 \le x \le 1 \\ 1 & 1 \lt x \end{cases} \end{array}">
             </div>
           </div>
-          <figure class="experiment approx-figure">
-            <figcaption>
-              Constructive intuition / one input dimension
-            </figcaption>
-            <div
-              class="segmented approx-tabs"
-              aria-label="Approximation construction"
-            >
-              <button class="active" data-approx="band" aria-pressed="true">
+          <div class="approx-copy" data-step="fit" hidden>
+            <span class="micro">3 / Cybenko, 1989</span>
+            <p>
+              One of the earliest results was that any sigmoid would suffice
+              as an activation function to achieve universal approximation.
+              The proof only uses a single layer, highlighting the importance
+              of the activation function (i.e. adding more layers doesn't
+              theoretically increase your computational power...)
+            </p>
+            <div class="theorem">
+              <p>
+                Consider
+                <span
+                    data-tex="\mathcal{N} = {\sum_i w_i^1 \sigma(w_i^0 \cdot x + b_i): w_i^0, w_i^1, b_i \in R}"
+                  ></span>.<br />
+                  For every
+                <span data-tex="f\in C([0,1])"></span> and every
+                <span data-tex="\varepsilon&gt;0"></span>, there exists an
+                <span data-tex="N \in \mathcal{N}"></span>
+                such that
+              </p>
+              <div class="math small" data-tex="|f(x)-N(x)|_\infty &lt;\varepsilon"></div>
+            </div>
+          </div>
+        </div>
+        <figure class="experiment approx-figure">
+          <figcaption>
+            Constructive intuition / one input dimension
+          </figcaption>
+          <div class="segmented approx-tabs" aria-label="Approximation construction">
+            <button class="active" data-approx="band" aria-pressed="true">
                 1. ε-band
               </button>
-              <button data-approx="sigmoid" aria-pressed="false">
+            <button data-approx="sigmoid" aria-pressed="false">
                 2. Sigmoids
               </button>
-              <button data-approx="fit" aria-pressed="false">3. Cybenko</button>
-            </div>
-            <div id="logistic-demo" hidden>
-              <div id="logistic-chart"></div>
-              <div class="logistic-controls">
-                <label class="slider"
+            <button data-approx="fit" aria-pressed="false">3. Cybenko</button>
+          </div>
+          <div id="logistic-demo" hidden>
+            <div id="logistic-chart"></div>
+            <div class="logistic-controls">
+              <label class="slider"
                   ><span>Scale a</span>
                   <output id="sigmoid-a-value" for="sigmoid-a">1.0</output>
                   <input
@@ -410,7 +332,7 @@
                     value="1"
                   />
                 </label>
-                <label class="slider"
+              <label class="slider"
                   ><span>Bias b</span>
                   <output id="sigmoid-b-value" for="sigmoid-b">0.0</output>
                   <input
@@ -423,33 +345,80 @@
                     value="0"
                   />
                 </label>
-              </div>
-              <div class="logistic-reset-row">
-                <button id="logistic-reset" type="button">
+            </div>
+            <div class="logistic-reset-row">
+              <button id="logistic-reset" type="button">
                   Reset a = 1, b = 0
                 </button>
-                <span data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"></span>
-              </div>
-              <p id="logistic-caption" class="caption" aria-live="polite"></p>
+              <span data-tex="\sigma(ax+b)=\frac{1}{1+e^{-(ax+b)}}"></span>
             </div>
-            <div id="network-demo" hidden>
+            <p id="logistic-caption" class="caption" aria-live="polite"></p>
+          </div>
+          <div id="network-demo" hidden>
+            <form id="network-function-form" class="network-function-form">
+              <label for="network-function">Target f(x), x ∈ [0, 1]</label>
+              <input
+                  id="network-function"
+                  type="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-describedby="network-function-error"
+                  placeholder="x => Math.sin(x) + 2"
+                  required
+                />
+              <div class="controls">
+                <label for="network-count">Neurons</label>
+                <select id="network-count">
+                    <option>4</option>
+                    <option selected>8</option>
+                    <option>12</option>
+                    <option>16</option>
+                  </select>
+                <button id="network-fit" type="submit">Fit</button>
+                <button id="network-randomize" type="button">
+                    Randomize
+                  </button>
+                <button id="network-reset" type="button">Reset</button>
+                <span id="network-status" role="status">Ready</span>
+              </div>
+              <p id="network-function-error" role="alert"></p>
+            </form>
+          </div>
+          <div id="network-views" class="segmented approx-tabs" aria-label="Demonstration view" hidden>
+            <button
+                type="button"
+                data-network-view="network"
+                aria-pressed="false"
+              >
+                Network
+              </button>
+            <button
+                type="button"
+                data-network-view="graph"
+                aria-pressed="false"
+              >
+                Graph
+              </button>
+            <button
+                type="button"
+                data-network-view="both"
+                class="active"
+                aria-pressed="true"
+              >
+                Side by side
+              </button>
+          </div>
+          <div id="approx-views" data-view="graph">
+            <div id="network-panel" hidden>
               <div id="network-diagram"></div>
               <div class="network-inspector">
                 <label
-                  >Neuron
-                  <select id="network-unit" aria-label="Inspect neuron">
-                    <option value="0">1</option>
-                    <option value="1">2</option>
-                    <option value="2">3</option>
-                    <option value="3" selected>4</option>
-                    <option value="4">5</option>
-                    <option value="5">6</option>
-                    <option value="6">7</option>
-                    <option value="7">8</option>
-                    <option value="8">9</option>
-                    <option value="9">10</option>
-                  </select></label
-                >
+                    >Neuron
+                    <select
+                      id="network-unit"
+                      aria-label="Inspect neuron"
+                    ></select
+                  ></label>
                 <span>Scale a <output id="network-a"></output></span>
                 <span>Bias b <output id="network-b"></output></span>
                 <span>Weight c <output id="network-c"></output></span>
@@ -461,176 +430,218 @@
                 positive bias moves it left. Output bias:
                 <output id="network-bias"></output>.
               </p>
-              <div class="controls">
-                <button id="network-fit">Fit</button
-                ><button id="network-randomize">Randomize</button
-                ><button id="network-reset">Reset</button
-                ><span id="network-status" role="status">Ready</span>
-              </div>
+              <p id="network-interval" class="caption"></p>
               <p class="caption">
-                Fit eases the parameters toward a prepared fit over 2.4 seconds.
+                Split [0, 1] into n equal intervals. Start at f(0); each
+                neuron adds f((j+1)/n) − f(j/n), using a steep sigmoid
+                centered in its interval (a = 12n). Fit animates this
+                construction over 2.4 seconds.
               </p>
             </div>
-            <div id="approx-chart"></div>
-            <label class="slider" id="epsilon-control"
-              ><span>Tolerance <span data-tex="\varepsilon"></span></span>
-              <output id="epsilon-value">0.15</output
-              ><input
-                id="epsilon"
-                aria-label="Approximation tolerance"
-                type="range"
-                min="0.04"
-                max="0.24"
-                step="0.01"
-                value="0.15"
-            /></label>
-            <p class="caption" id="approx-error" aria-live="polite"></p>
-          </figure>
-        </div>
-        <div class="sources">
-          <a
-            href="https://doi.org/10.1007/BF02551274"
-            target="_blank"
-            rel="noopener"
-            >Cybenko · Approximation by superpositions of a sigmoidal
-            function</a
-          >
-        </div>
-      </section>
+            <div id="graph-panel">
+              <div id="approx-chart"></div>
+              <label class="slider" id="epsilon-control"
+                  ><span>Tolerance <span data-tex="\varepsilon"></span></span>
+                  <output id="epsilon-value">0.15</output
+                  ><input
+                    id="epsilon"
+                    aria-label="Approximation tolerance"
+                    type="range"
+                    min="0.04"
+                    max="0.24"
+                    step="0.01"
+                    value="0.15"
+                /></label>
+              <p class="caption" id="approx-error" aria-live="polite"></p>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="sources">
+        <a href="https://doi.org/10.1007/BF02551274" target="_blank" rel="noopener">Cybenko · Approximation by
+          superpositions of a sigmoidal
+          function</a>
+      </div>
+    </section>
 
-      <section id="computation" data-name="Recurrent computation">
-        <div class="eyebrow">06 / Computational power</div>
-        <div class="section-head">
-          <h2>Neural Networks as General Computers</h2>
-          <p>
-            Recurrent neural networks have similar universal properties, but
-            they carry out computations and carry state through time, so instead
-            of approximating a function, we ask about computational
-            expressiveness.
-          </p>
-        </div>
-        <div class="controller-demo experiment">
+    <section id="computation" data-name="Recurrent computation">
+      <div class="eyebrow">07 / Computational power</div>
+      <div class="section-head">
+        <h2>Neural Networks as General Computers</h2>
+        <p>
+          Recurrent neural networks have similar universal properties, but
+          they carry out computations and carry state through time, so instead
+          of approximating a function, we ask about computational
+          expressiveness.
+        </p>
+      </div>
+      <div class="computation-explanations">
+        <div id="controller-explanation" class="controller-demo experiment">
+          <h3>Encode state and input</h3>
           <p>
             For our RNNs to simulate Turing machines, we need to simulate the
             state transition, as well as the tape.
           </p>
-          <div class="controls">
-            <label
-              >State
-              <select id="machine-state">
-                <option>A</option>
-                <option>B</option>
-              </select></label
-            >
-            <label
-              >Read bit
-              <select id="machine-bit">
-                <option>0</option>
-                <option>1</option>
-              </select></label
-            >
-            <button id="machine-step">Use next state</button>
-          </div>
-          <div class="controller-grid">
-            <div>
-              <p>
-                Encode state and input as
-                <span data-tex="z=(s_A,s_B,u_0,u_1)^T"></span>.
-              </p>
-              <div
-                class="math"
-                data-tex="h=\operatorname{ReLU}\left(\begin{bmatrix}1&amp;0&amp;1&amp;0\\1&amp;0&amp;0&amp;1\\0&amp;1&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{bmatrix}z-\mathbf{1}\right)"
-              ></div>
-              <p>
-                Each hidden unit tests one state–symbol pair. Only the matching
-                pair gives <span data-tex="1+1-1=1"></span>; ReLU sets the other
-                entries to zero.
-              </p>
-              <div id="machine-calculation" class="math"></div>
-            </div>
-            <div>
-              <table class="machine-table">
-                <thead>
-                  <tr>
-                    <th>State / bit</th>
-                    <th>Next state</th>
-                    <th>Write</th>
-                    <th>Move</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr data-rule="0">
-                    <td>A / 0</td>
-                    <td>B</td>
-                    <td>1</td>
-                    <td>Right</td>
-                  </tr>
-                  <tr data-rule="1">
-                    <td>A / 1</td>
-                    <td>A</td>
-                    <td>0</td>
-                    <td>Left</td>
-                  </tr>
-                  <tr data-rule="2">
-                    <td>B / 0</td>
-                    <td>A</td>
-                    <td>0</td>
-                    <td>Right</td>
-                  </tr>
-                  <tr data-rule="3">
-                    <td>B / 1</td>
-                    <td>B</td>
-                    <td>1</td>
-                    <td>Left</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div
-                class="math"
-                data-tex="\begin{bmatrix}s'_A\\s'_B\\w\\r\end{bmatrix}=\begin{bmatrix}0&amp;1&amp;1&amp;0\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;1&amp;0\end{bmatrix}h"
-              ></div>
-              <p id="machine-result" aria-live="polite"></p>
-              <p class="caption">
-                w is the bit to write; r = 1 means right, r = 0 means left. “Use
-                next state” feeds back the controller state, keeping the
-                selected input bit fixed. The tape illustration below is
-                independent.
-              </p>
-            </div>
-          </div>
+          <div class="math" data-tex="z=(s_A,s_B,u_0,u_1)^T"></div>
+          <p>
+            Each hidden unit identifies one state–symbol pair and selects the
+            corresponding <span style="font-weight: bold;">transition:</span>
+          </p>
+          <table class="machine-table">
+            <thead>
+              <tr>
+                <th>State / bit</th>
+                <th>Next state</th>
+                <th>Write</th>
+                <th>Move</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-rule="0">
+                <td>A / 0</td>
+                <td>B</td>
+                <td>1</td>
+                <td>Right</td>
+              </tr>
+              <tr data-rule="1">
+                <td>A / 1</td>
+                <td>A</td>
+                <td>0</td>
+                <td>Left</td>
+              </tr>
+              <tr data-rule="2">
+                <td>B / 0</td>
+                <td>A</td>
+                <td>0</td>
+                <td>Right</td>
+              </tr>
+              <tr data-rule="3">
+                <td>B / 1</td>
+                <td>B</td>
+                <td>1</td>
+                <td>Left</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="two-col">
-          <div>
-            <h3>Two stacks, two coordinates</h3>
-            <p>
-              Split the tape at its head. Encode each stack as the digits of a
-              real number. Moving the head transfers a symbol from one stack to
-              the other.
-            </p>
-            <div
-              class="math"
-              data-tex="q=\sum_{i\geq1}\frac{2b_i+1}{4^i}"
-            ></div>
-            <div class="operations">
-              <span>Push bit b</span><span data-tex="q'=\frac{2b+1+q}{4}"></span
-              ><span>Pop bit b</span><span data-tex="q'=4q-(2b+1)"></span>
+        <div id="controller-example" class="controller-demo experiment">
+          <h3>Example · A reading 0</h3>
+          <div class="math"
+            data-tex="z=(1,0,1,0)^T \\[1em] h=\operatorname{ReLU}\left(\begin{bmatrix}1&amp;0&amp;1&amp;0\\1&amp;0&amp;0&amp;1\\0&amp;1&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{bmatrix}z-\mathbf{1}\right) = \operatorname{ReLU}\left(\begin{bmatrix}2 \\ 1 \\ 1 \\ 0\end{bmatrix} - \mathbf{1}\right) \\[1em] \;\;\; = (1,0,0,0)^T">
+          </div>
+          <p class="caption">
+            Only the matching pair gives 1 + 1 − 1 = 1. ReLU sets the other
+            entries to zero.
+          </p>
+          <div class="math"
+            data-tex="\begin{bmatrix}s'_A\\s'_B\\w\\r\end{bmatrix}=\begin{bmatrix}0&amp;1&amp;1&amp;0\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;1&amp;0\end{bmatrix}h = \begin{bmatrix}0 \\ 1 \\ 1 \\ 1 \end{bmatrix}">
+          </div>
+          <p class="example-result">A / 0 → B, write 1, move right.</p>
+          <p class="caption">
+            w is the bit to write; r = 1 means right and r = 0 means left.
+          </p>
+          <div hidden id="machine-calculation" class="math"></div>
+          <div hidden id="machine-output" class="math"></div>
+        </div>
+        <div id="stack-explanation" class="stack-explanation experiment">
+          <h3>Two stacks, two coordinates</h3>
+          <p>
+            The idea is that we interpret a sequence of 1's and 0's as "digits" in a base-4 expansion.
+          </p>
+
+          <div class="stack-example">
+            <div class="stack-digits" aria-label="Stack bits 0, 1, 1 encode as base-four fraction 0.133">
+              <div class="bits"><b>0</b><b>1</b><b>1</b></div>
+              <span data-tex="\to 0.133_4 \to \frac14+\frac3{16}+\frac3{64}=0.484375"></span>
             </div>
-            <p>
-              The gap between digits 1 and 3 also lets ReLU read the leading
-              bit:
-            </p>
-            <div
-              class="math"
-              data-tex="b=\operatorname{ReLU}(4q-2)-\operatorname{ReLU}(4q-3)"
-            ></div>
-            <p class="caption">
-              On valid encoded stacks, this is exactly 0 or 1 (and 0 for an
-              empty stack). An unbounded tape requires increasing numerical
-              precision.
+          </div>
+          <div class="operations">
+            <span>Embed stack</span><span data-tex="q=\sum_{i\geq1}\frac{2b_i+1}{4^i}"></span>
+            <span>Push bit b</span><span data-tex="q'=\frac{2b+1+q}{4}"></span>
+            <span>Pop bit b</span><span data-tex="q'=4q-(2b+1)"></span>
+            <span>Read top bit</span><span data-tex="\operatorname{ReLU}(4q-2)-\operatorname{ReLU}(4q-3)"></span>
+          </div>
+          <details class="stack-cantor">
+            <summary>Show Cantor dust zoom</summary>
+            <figure>
+            <img src="/src/assets/cantor-infinite-zoom.svg"
+              alt="Stylized infinite zoom into Cantor dust. Branches are widened for visibility, using contraction 0.38 instead of the base-4 contraction of 0.25."
+              width="1000" height="1000" />
+            <figcaption>Cantor dust · stylized infinite zoom</figcaption>
+            </figure>
+          </details>
+        </div>
+      </div>
+      <div id="machine-demo" class="controller-demo experiment" data-phase="ready">
+        <h3>Put them together · one machine, one tape</h3>
+        <div class="machine-illustration">
+          <div class="machine-run">
+            <div class="machine-live">
+              <div>
+                <div id="machine-fsm"></div>
+                <p class="caption">
+                  Arrow labels: read / write, move. Teal marks the rule
+                  selected by the current state and tape cell.
+                </p>
+              </div>
+              <div class="machine-tape-panel">
+                <span class="micro">Read / write head</span>
+                <div class="machine-tape-window">
+                  <div id="machine-tape"></div>
+                  <div class="machine-head" aria-hidden="true">▼</div>
+                </div>
+                <p class="caption">
+                  Head position
+                  <output id="machine-head-position">0</output> · Completed
+                  steps <output id="machine-step-count">0</output>. Unvisited
+                  cells read 0.
+                </p>
+                <div class="machine-vectors" aria-label="Current transition values">
+                  <div>
+                    <span class="micro">Encode input</span>
+                    <div id="machine-input" class="math"></div>
+                  </div>
+                  <div>
+                    <span class="micro">ReLU selector</span>
+                    <div id="machine-hidden-live" class="math"></div>
+                  </div>
+                  <div>
+                    <span class="micro">Decode output</span>
+                    <div id="machine-output-live" class="math"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <label
+                  >State
+                  <select id="machine-state">
+                    <option>A</option>
+                    <option>B</option>
+                  </select></label>
+              <label
+                  >Tape bit at head
+                  <select id="machine-bit">
+                    <option>0</option>
+                    <option>1</option>
+                  </select></label>
+              <button id="machine-step">Next →</button>
+              <button id="machine-reset">Reset machine</button>
+            </div>
+            <ol class="machine-stages" aria-label="Transition stages">
+              <li data-machine-stage="read">1. Read → z</li>
+              <li data-machine-stage="hidden">2. ReLU → h</li>
+              <li data-machine-stage="output">3. Decode output</li>
+              <li data-machine-stage="write">4. Write bit</li>
+              <li data-machine-stage="move">5. Move &amp; feed back</li>
+            </ol>
+            <p id="machine-result" aria-live="polite"></p>
+            <p id="machine-progress" class="caption" role="status">
+              Ready. Next runs one complete transition.
             </p>
           </div>
-          <figure class="experiment">
-            <figcaption>Tape state · nearest cell first</figcaption>
+          <figure class="machine-encoding">
+            <figcaption>The same tape in ℝ² · nearest cell first</figcaption>
             <div class="tape-state">
               <div id="tape"></div>
               <div class="tape-phase">
@@ -639,95 +650,74 @@
               </div>
             </div>
             <p class="caption tape-trail-legend">
-              <span>Orange: current position. Older positions fade.</span
-              ><span id="tape-trail-count"></span>
+              <span>Orange: current position. Older positions fade.</span><span id="tape-trail-count"></span>
             </p>
             <div class="controls">
-              <button data-tape="left">← Move head</button
-              ><button data-tape="right">Move head →</button
-              ><button data-tape="write">Flip current bit</button
-              ><button data-tape="reset">Reset</button>
+              <button data-tape="left">← Move head</button><button data-tape="right">Move head →</button><button data-tape="write">Flip current bit</button>
             </div>
             <p class="caption">
-              Finite illustration: at most 12 stored cells per stack. Outside
-              the stored tape, cells read 0. The theorem permits arbitrarily
-              increasing precision.
+              The finite stored span extends with 0 cells as the head moves.
+              Each write and move adds a point to the trace. Empty stacks
+              encode as 0; longer tapes require increasing numerical
+              precision.
             </p>
           </figure>
         </div>
-        <div class="sources">
-          <a
-            href="https://binds.cs.umass.edu/papers/1995_Siegelmann_JComSysSci.pdf"
-            target="_blank"
-            rel="noopener"
-            >Siegelmann & Sontag · 1995</a
-          >
-        </div>
-      </section>
+      </div>
+      <div class="sources">
+        <a href="https://binds.cs.umass.edu/papers/1995_Siegelmann_JComSysSci.pdf" target="_blank"
+          rel="noopener">Siegelmann & Sontag · 1995</a>
+      </div>
+    </section>
 
-      <section
-        id="language-models"
-        data-name="Language models: context to probabilities"
-      >
-        <div class="eyebrow">07 / From networks to language</div>
-        <div class="section-head">
-          <h2>What does a language<br />model actually model?</h2>
+    <section id="language-models" data-name="Language models: context to probabilities">
+      <div class="eyebrow">08 / From networks to language models</div>
+      <div class="section-head">
+        <h2>Language Models</h2>
+        <p>
+          Large Language Models were the first major success on the path towards "generalized intelligence".
+        </p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Language as probabilistic continuation</h3>
           <p>
-            We have asked what neural networks can compute. Now choose a task:
-            given some text, predict what could come next.
+            For our purposes, a language model takes a sequence of tokens <span data-tex="T"></span> from a language and produces a probability distribution over the next token.  Let <span data-tex="\boldsymbol{x_n} = (x_1, x_2, \dots, x_n)"></span>.
           </p>
+          <div class="math small" data-tex="p(x_{n+1} | \boldsymbol{x_n}) = f(\boldsymbol{x_n})"></div>
+          <p>
+            A common practice is to use a (recurrent) neural network <span data-tex="N"></span>, which takes a hidden state and an encoding of the input token, and returns a new hidden state and a logit for each token.
+          </p>
+          <div data-tex="N: H\times\{0,1\}^{|T|} \to H\times \mathbb{R}^{|T|}"></div>
+          <p>
+            For simplicity, <span data-tex="\hat N(\boldsymbol{x_n})"></span> denotes the logits with the hidden state left implicit.
+            We turn these values into a probability distribution with the <a href="https://en.wikipedia.org/wiki/Softmax_function">softmax</a> function.
+          </p>
+          <div class="math small" data-tex="p(x_{n+1} = t_i | \boldsymbol{x_n}) = \operatorname{softmax}\left(\hat N(\boldsymbol{x_n})\right)_i = \frac{e^{\hat N(\boldsymbol{x_n})_i}}{\sum_j e^{\hat N(\boldsymbol{x_n})_j}}"></div>
+          <!-- <div class="math small" data-tex="p_i=\operatorname{softmax}(z)_i=\frac{e^{z_i}}{\sum_j e^{z_j}}"></div> -->
+          <p>This procedure is applied sequentially to input tokens to generate the hidden state to start generating, and as each token is generated.</p>
         </div>
-        <div class="two-col">
-          <div>
-            <h3>A probability distribution over continuations</h3>
-            <p>
-              Split text into <b>tokens</b>: words, pieces of words,
-              punctuation, or other symbols. An autoregressive language model
-              (LM) assigns a probability to each possible next token,
-              conditioned on the tokens already in its context.
-            </p>
-            <div
-              class="math small"
-              data-tex="p(x_1,\ldots,x_n)=\prod_{t=1}^{n}p(x_t\mid x_{&lt;t})"
-            ></div>
-            <p>
-              The network produces a score, or <b>logit</b>, for each token in
-              its vocabulary. The softmax we discussed turns these scores into a
-              probability distribution:
-            </p>
-            <div
-              class="math small"
-              data-tex="p_i=\operatorname{softmax}(z)_i=\frac{e^{z_i}}{\sum_j e^{z_j}}"
-            ></div>
-            <p>
-              Choose a token, append it to the context, and evaluate again.
-              Repeating this gives us a continuation.
-            </p>
-          </div>
-          <figure class="experiment">
-            <figcaption>From scores to a next-token choice</figcaption>
-            <pre>def square(x):
+        <figure class="experiment">
+          <figcaption>From scores to a next-token choice</figcaption>
+          <pre>def square(x):
     <span id="sampled">▌</span></pre>
-            <p class="micro" id="softmax-mode">Softmax(z) · T = 1</p>
-            <div id="probabilities"></div>
-            <button id="sample">Sample next token</button>
-            <p class="caption">
-              Four illustrative candidates with fixed logits [3, 1.9, 1.1, 0].
-              Sampling repeats the same choice point here; a real model
-              recomputes its scores after each new token.
+          <p class="micro" id="softmax-mode">Softmax(z) · T = 1</p>
+          <div id="probabilities"></div>
+          <button id="sample">Sample next token</button>
+          <p class="caption">
+            Four illustrative candidates with fixed logits [3, 1.9, 1.1, 0].
+            Sampling repeats the same choice point here; a real model
+            recomputes its scores after each new token.
+          </p>
+          <details class="language-details">
+            <summary>Sampling: what does temperature change?</summary>
+            <p>
+              Once we have scores, we can adjust how concentrated the sampling
+              distribution is. Divide the logits by a positive temperature T
+              before applying the same softmax:
             </p>
-            <details class="language-details">
-              <summary>Sampling: what does temperature change?</summary>
-              <p>
-                Once we have scores, we can adjust how concentrated the sampling
-                distribution is. Divide the logits by a positive temperature T
-                before applying the same softmax:
-              </p>
-              <div
-                class="math small"
-                data-tex="p_i(T)=\operatorname{softmax}(z/T)_i"
-              ></div>
-              <label class="slider"
+            <div class="math small" data-tex="p_i(T)=\operatorname{softmax}(z/T)_i"></div>
+            <label class="slider"
                 >Temperature
                 <output id="temperature-value">1.0</output>
                 <input
@@ -740,861 +730,651 @@
                   step="0.1"
                 />
               </label>
-              <button id="temperature-reset">Reset T = 1</button>
-              <p class="caption">
-                T = 1 gives the original distribution. Lower T concentrates it
-                on higher scores; higher T spreads it out. The weights and
-                logits stay fixed. This changes sampling, without teaching the
-                model anything new.
-              </p>
-            </details>
+            <button id="temperature-reset">Reset T = 1</button>
+            <p class="caption">
+              T = 1 gives the original distribution. Lower T concentrates it
+              on higher scores; higher T spreads it out. The weights and
+              logits stay fixed. This changes sampling, without teaching the
+              model anything new.
+            </p>
+          </details>
+        </figure>
+      </div>
+      <div class="sources">
+        <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">GPT-3 · language modeling at scale</a>
+        <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
+      </div>
+    </section>
+
+    <section id="language" data-name="Language and Intelligence">
+      <span id="programming" class="section-alias" aria-hidden="true"></span>
+      <div class="eyebrow">09 / From Language Models to AI</div>
+      <div class="section-head">
+        <h2>Language and Intelligence</h2>
+        <p>
+          Apparently, understanding language requires a near general intelligence, however, it does not seem sufficient for it.
+        </p>
+      </div>
+      <div class="two-col language-layout">
+        <div id="language-commentary">
+            <p>
+              In order to improve at their training objectives, neural networks pack very complex and deep features of a language into their weights.
+            </p>
+            <aside class="threshold-note language-question" aria-labelledby="language-question-label">
+              <span class="micro" id="language-question-label">Question</span>
+              <p>Under what circumstances is the ability to <em>use words</em> indistinguishable from intelligence?</p>
+            </aside>
+        </div>
+        <div class="programming-reasons">
+        <article>
+          <span class="micro">01 / Linguistics</span>
+          <h3>The LLMs have some understanding of language.</h3>
+          <p class="caption">
+            However, just knowing about word distributions doesn't make you good at <b>conversation</b> (similar for humans).
+          </p>
+        </article>
+        <article>
+          <span class="micro">02 / Dynamics</span>
+          <h3>Conversation is a Dynamic System.</h3>
+          <p class="caption">
+            In order to participate in conversation, it must <b>react appropriately</b> (as hard as general intelligence).
+          </p>
+        </article>
+        <article>
+          <span class="micro">03 / Reinforcement</span>
+          <h3>We judge the model's ability to follow instructions</h3>
+          <p class="caption"> Grading is easy (specialists aren't required for initialization), and it trains the models to recognize human <em>intent</em>.
+          </p>
+        </article>
+        </div>
+      </div>
+      <!-- <div class="programming-payoff">
+        <h3>But a plausible continuation is only a starting point.</h3>
+        <p>
+          We want the model to follow our request, notice when an attempt
+          fails, and choose a useful next step. Why should predicting text
+          teach it to behave that way?
+        </p>
+      </div>
+      <div class="sources">
+        <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Codex · code training and executable
+          evaluation</a>
+      </div> -->
+    </section>
+
+    <!-- <section id="post-training" data-name="From continuation to useful behavior">
+      <div class="eyebrow">09 / Learning how to respond</div>
+      <div class="section-head">
+        <h2>From predicting text<br />to following a task</h2>
+        <p>
+          Knowing how code usually looks is useful. We also need behavior:
+          answer the question, use the available context, and respond
+          appropriately when new information arrives.
+        </p>
+      </div>
+      <div class="programming-story">
+        <article>
+          <span class="micro">01 / Demonstrations</span>
+          <h3>Show it the responses we want.</h3>
+          <p>
+            Supervised fine-tuning trains on examples of instructions and
+            useful responses. It gives the pretrained model practice at acting
+            as an assistant.
+          </p>
+        </article>
+        <article>
+          <span class="micro">02 / Human feedback</span>
+          <h3>Prefer the more useful response.</h3>
+          <p>
+            In a common RLHF recipe, people rank candidate responses. A reward
+            model learns these preferences; reinforcement learning then
+            adjusts the language model toward higher-reward behavior. RLHF
+            means reinforcement learning from human feedback.
+          </p>
+        </article>
+        <article>
+          <span class="micro">03 / Context and action</span>
+          <h3>Choose what to do next.</h3>
+          <p>
+            With the task, tool descriptions, and previous results in its
+            context, a model can propose the next action. The application
+            executes it and returns the result. This makes the model a
+            controller inside a feedback loop.
+          </p>
+        </article>
+      </div>
+      <div class="response-callout">
+        <div>
+          <span class="micro">A coding example</span>
+          <h3>The next action depends on the result.</h3>
+        </div>
+        <p>
+          Ask it to fix a parser. A failing test gives it a concrete case to
+          investigate; after a repair, it can run the test again and decide
+          whether to keep working or report the result.
+        </p>
+      </div>
+      <p class="caption programming-caveat">
+        Post-training changes weights. During a normal tool loop, new
+        observations change the context. RLHF is one important training route;
+        supervised and other preference methods also shape behavior. Tool
+        execution and feedback come from the surrounding application.
+      </p>
+      <div class="bottom-note">
+        That is the behavior we want. How did building an application around
+        these models change in practice?
+      </div>
+      <div class="sources">
+        <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">InstructGPT · demonstrations and
+          RLHF</a>
+        <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">DPO · learning from preferences</a>
+        <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct · actions and observations</a>
+      </div>
+    </section> -->
+
+    <section id="section-3" class="dark section-divider" data-name="Section 3 · A history of LLMs in practice">
+      <div class="eyebrow">Section 3</div>
+      <h2>A history of LLMs<br />in practice</h2>
+    </section>
+    <section id="engineering" data-name="Specialist models">
+      <div class="eyebrow">11 / Specialist models</div>
+      <div class="section-head">
+        <h2>Specialist models</h2>
+        <p>
+          By the late 2010s, we had models for individual language tasks. Applications connected them with retrieval and rules.
+        </p>
+      </div>
+      <ol class="evolution-rail" aria-label="The practical progression">
+        <li class="current">
+          <span class="stage-date">c. 2018–2020</span>Specialist NLP
+        </li>
+        <li><span class="stage-date">2020–2023</span>Completions & chat</li>
+        <li><span class="stage-date">2023–2024</span>Structured actions</li>
+        <li><span class="stage-date">2025 onward</span>Agent loops</li>
+        <li>
+          <span class="stage-date">2026</span><s>Context</s> Harness engineering.
+        </li>
+      </ol>
+
+      <div class="two-col era-reflection specialist-columns">
+        <div>
+          <h3>Extractive question answering</h3>
+          <p>Retrieve a relevant paragraph, then select an answer span. Retrieval and extraction both had to work.</p>
+          <figure class="specialist-demo qa-demo" aria-label="Extractive QA example: retrieval chooses a paragraph, then the reader selects the answer span">
+            <div class="demo-label">Question</div>
+            <p class="qa-question">When does the office close?</p>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="qa-retrieval">
+              <div class="demo-label">Paragraph selection</div>
+              <ul class="qa-candidates">
+                <li>Parking permits are available at reception.</li>
+                <li><strong>The office opens at 09:00 and closes at 17:00 on weekdays.</strong></li>
+                <li>Maintenance requests can be submitted online.</li>
+              </ul>
+            </div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="qa-context">
+              <div class="demo-label">Retrieved paragraph</div>
+              <p>The office opens at 09:00 and closes at <mark>17:00</mark> on weekdays.</p>
+            </div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="qa-answer"><span class="demo-label">Selected span</span><strong>17:00</strong></div>
           </figure>
         </div>
-        <div class="programming-payoff">
-          <h3>Where does the model get those scores?</h3>
-          <p>
-            Pretraining adjusts its weights to give the observed next tokens
-            higher probability across a large text corpus. A large language
-            model (LLM) does this at scale. GPT-style LLMs use transformers,
-            whose attention layers relate tokens within the context; the
-            generation loop feeds each new token back as input.
-          </p>
+        <div>
+          <h3>State-machine chatbots</h3>
+          <p>Classify intent, extract entities, then follow a state machine. Each new scenario added rules to maintain.</p>
+          <figure class="specialist-demo chatbot-demo" aria-label="Booking chatbot: extract book_table intent and two people; a missing date selects ASK_DATE, which asks what day to book">
+            <div class="demo-label">User</div>
+            <div class="chatbot-message">“Book a table for two.”</div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="chatbot-nlu">
+              <div><span class="demo-label">Intent</span><code>book_table</code></div>
+              <div><span class="demo-label">Entities</span><span>people: 2 · date: —</span></div>
+            </div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="chatbot-rule"><span>Date missing</span><span aria-hidden="true">→</span><strong>ASK_DATE</strong></div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="chatbot-message chatbot-reply">“What day would you like to book?”</div>
+            <ol class="chatbot-states" aria-label="Dialogue states">
+              <li>WAITING</li><li class="current" aria-current="step">ASK_DATE</li><li>CONFIRM</li><li>DONE</li>
+            </ol>
+            <figcaption>Application code chooses the next state and response.</figcaption>
+          </figure>
         </div>
-        <div class="sources">
-          <a
-            href="https://arxiv.org/abs/2005.14165"
-            target="_blank"
-            rel="noopener"
-            >GPT-3 · language modeling at scale</a
-          >
-          <a
-            href="https://arxiv.org/abs/1706.03762"
-            target="_blank"
-            rel="noopener"
-            >Attention Is All You Need</a
-          >
-        </div>
-      </section>
+      </div>
 
-      <section id="language" data-name="Why programming?">
-        <span id="programming" class="section-alias" aria-hidden="true"></span>
-        <div class="eyebrow">08 / Why programming?</div>
-        <div class="section-head">
-          <h2>Why does this work<br />so well for code?</h2>
-          <p>
-            Code is text, but it has two especially useful properties for
-            learning: lots of examples, and many tasks with a checkable result.
-          </p>
-        </div>
-        <div class="two-col programming-reasons">
-          <article>
-            <span class="micro">01 / Data</span>
-            <h3>A lot of people have written a lot of code.</h3>
-            <p>
-              Repositories, documentation, examples, and tests provide material
-              to learn from. Common operations appear in many forms: search,
-              parsing, iteration, state updates. Training on code gives the
-              model a useful starting point for new programming tasks.
-            </p>
-          </article>
-          <article>
-            <span class="micro">02 / Feedback</span>
-            <h3>We can run it and check.</h3>
-            <p>
-              Does it compile? Does the test pass? Did it produce the expected
-              output? Many programming tasks give us a clear success or failure
-              signal. That makes it possible to evaluate candidates and use
-              results as feedback.
-            </p>
-            <p class="caption">
-              Passing tests establishes what those tests check; it does not
-              settle every question about the program.
-            </p>
-          </article>
-        </div>
-        <div class="programming-payoff">
-          <h3>But a plausible continuation is only a starting point.</h3>
-          <p>
-            We want the model to follow our request, notice when an attempt
-            fails, and choose a useful next step. Why should predicting text
-            teach it to behave that way?
-          </p>
-        </div>
-        <div class="sources">
-          <a
-            href="https://arxiv.org/abs/2107.03374"
-            target="_blank"
-            rel="noopener"
-            >Codex · code training and executable evaluation</a
-          >
-        </div>
-      </section>
+      <div class="sources">
+        <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT · extractive question
+          answering</a>
+      </div>
+    </section>
 
-      <section
-        id="post-training"
-        data-name="From continuation to useful behavior"
-      >
-        <div class="eyebrow">09 / Learning how to respond</div>
-        <div class="section-head">
-          <h2>From predicting text<br />to following a task</h2>
-          <p>
-            Knowing how code usually looks is useful. We also need behavior:
-            answer the question, use the available context, and respond
-            appropriately when new information arrives.
-          </p>
-        </div>
-        <div class="programming-story">
-          <article>
-            <span class="micro">01 / Demonstrations</span>
-            <h3>Show it the responses we want.</h3>
-            <p>
-              Supervised fine-tuning trains on examples of instructions and
-              useful responses. It gives the pretrained model practice at acting
-              as an assistant.
-            </p>
-          </article>
-          <article>
-            <span class="micro">02 / Human feedback</span>
-            <h3>Prefer the more useful response.</h3>
-            <p>
-              In a common RLHF recipe, people rank candidate responses. A reward
-              model learns these preferences; reinforcement learning then
-              adjusts the language model toward higher-reward behavior. RLHF
-              means reinforcement learning from human feedback.
-            </p>
-          </article>
-          <article>
-            <span class="micro">03 / Context and action</span>
-            <h3>Choose what to do next.</h3>
-            <p>
-              With the task, tool descriptions, and previous results in its
-              context, a model can propose the next action. The application
-              executes it and returns the result. This makes the model a
-              controller inside a feedback loop.
-            </p>
-          </article>
-        </div>
-        <div class="response-callout">
-          <div>
-            <span class="micro">A coding example</span>
-            <h3>The next action depends on the result.</h3>
-          </div>
-          <p>
-            Ask it to fix a parser. A failing test gives it a concrete case to
-            investigate; after a repair, it can run the test again and decide
-            whether to keep working or report the result.
-          </p>
-        </div>
-        <p class="caption programming-caveat">
-          Post-training changes weights. During a normal tool loop, new
-          observations change the context. RLHF is one important training route;
-          supervised and other preference methods also shape behavior. Tool
-          execution and feedback come from the surrounding application.
+    <section id="interfaces" data-name="Completions, chat, and multimodality">
+      <div class="eyebrow">12 / The interface changes</div>
+      <div class="section-head">
+        <h2>Completions and chat</h2>
+        <p>
+          As language models became more capable their fate became more clear.  Accordingly, the APIs and models themselves started fitting to the desired use case.
         </p>
-        <div class="bottom-note">
-          That is the behavior we want. How did building an application around
-          these models change in practice?
-        </div>
-        <div class="sources">
-          <a
-            href="https://arxiv.org/abs/2203.02155"
-            target="_blank"
-            rel="noopener"
-            >InstructGPT · demonstrations and RLHF</a
-          >
-          <a
-            href="https://arxiv.org/abs/2305.18290"
-            target="_blank"
-            rel="noopener"
-            >DPO · learning from preferences</a
-          >
-          <a
-            href="https://arxiv.org/abs/2210.03629"
-            target="_blank"
-            rel="noopener"
-            >ReAct · actions and observations</a
-          >
-        </div>
-      </section>
-
-      <section
-        id="engineering"
-        data-name="Specialist NLP: the engineering burden"
-      >
-        <div class="eyebrow">10 / A history of LLMs in practice</div>
-        <div class="section-head">
-          <h2>Building applications<br />with specialist models</h2>
+      </div>
+      <ol class="evolution-rail" aria-label="The practical progression">
+        <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
+        <li class="current">
+          <span class="stage-date">2020–2023</span>Completions & chat
+        </li>
+        <li><span class="stage-date">2023–2024</span>Structured actions</li>
+        <li><span class="stage-date">2025 onward</span>Agent loops</li>
+        <li>
+          <span class="stage-date">2026</span><s>Context</s> Harness engineering.
+        </li>
+      </ol>
+      <div class="evolution-cards">
+        <article>
+          <span class="micro">Completions</span>
+          <div class="api-example">
+            <span>Prompt</span>
+            <p>A long, long time ago,</p>
+            <span>Possible continuation</span>
+            <p>in a galaxy far, far away.</p>
+          </div>
           <p>
-            For me, this started with specialist NLP models. Extracting
-            information from a sentence was already useful. Deciding what the
-            application should do with it was still our job.
+            <b>Low-level</b> use of language models
           </p>
-        </div>
-        <ol class="evolution-rail" aria-label="The practical progression">
-          <li class="current">
-            <span class="stage-date">c. 2018–2020</span>Specialist NLP
-          </li>
-          <li><span class="stage-date">2020–2023</span>Completions & chat</li>
-          <li><span class="stage-date">2023–2024</span>Structured actions</li>
-          <li><span class="stage-date">2025 onward</span>Agent loops</li>
-          <li>
-            <span class="stage-date">My experience: 2026</span>Useful work
-          </li>
-        </ol>
-        <div class="pipeline">
-          <div>
-            <span>Question</span>
-            <p>What does the user need?</p>
+        </article>
+        <article>
+          <span class="micro">Chat Completions</span>
+          <div class="api-example" style="border: solid 2px gray; border-radius: 4px;">
+            <span>Prompt</span>
+            <p style="font-size: .8em"><b>Instructions:</b> Answer for the property manager.<br />
+            <b>Conversation History:</b><br />User: Hello<br />Assistant: Hello, how can I help you?</p>
+            <span>User message</span>
+            <p>When is the office open?</p>
           </div>
-          <b>→</b>
-          <div class="emphasis">
-            <span>Information retrieval</span>
-            <p>Find the relevant text.</p>
-          </div>
-          <b>→</b>
-          <div>
-            <span>Extractive reader</span>
-            <p>Select the answer span.</p>
-          </div>
-          <b>→</b>
-          <div>
-            <span>Application</span>
-            <p>Decide what to do with it.</p>
-          </div>
-        </div>
-
-        <div class="two-col era-reflection">
-          <div>
-            <h3>“Get the paragraph with the answer.”</h3>
-            <p>
-              Given a question and a relevant paragraph, a model such as BERT
-              could select the answer. We still had to find that paragraph.
-              Retrieval was a separate part of the application.
-            </p>
-          </div>
-          <div>
-            <h3>Maintaining the application</h3>
-            <p>
-              Three or four specialist models, a chatbot state machine,
-              deployment, monitoring, maintenance. Even a good model could leave
-              us with a product that was too much work to keep alive.
-            </p>
-          </div>
-        </div>
-        <div class="bottom-note">
-          That was my starting point: a lot of engineering on behalf of the
-          models. Then the completion APIs arrived.
-        </div>
-        <div class="sources">
-          <a
-            href="https://arxiv.org/abs/1810.04805"
-            target="_blank"
-            rel="noopener"
-            >BERT · extractive question answering</a
-          >
-        </div>
-      </section>
-
-      <section id="interfaces" data-name="Completions, chat, and multimodality">
-        <div class="eyebrow">11 / The interface changes</div>
-        <div class="section-head">
-          <h2>Completion and<br />conversation APIs</h2>
           <p>
-            The early API asked for a piece of text to continue. Conversations
-            became a central use case, and the models and interfaces adapted
-            around them.
+            <b>Higher-level</b> use of language models
           </p>
-        </div>
-        <ol class="evolution-rail" aria-label="The practical progression">
-          <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
-          <li class="current">
-            <span class="stage-date">2020–2023</span>Completions & chat
-          </li>
-          <li><span class="stage-date">2023–2024</span>Structured actions</li>
-          <li><span class="stage-date">2025 onward</span>Agent loops</li>
-          <li>
-            <span class="stage-date">My experience: 2026</span>Useful work
-          </li>
-        </ol>
-        <div class="api-chronology">
-          <h3>OpenAI API milestones</h3>
-          <p class="caption">
-            Approximate release chronology. These interfaces overlap; a new one
-            does not immediately replace the others.
-          </p>
-          <ol class="api-dates" aria-label="API release timeline">
-            <li>
-              <time datetime="2020-06">Jun 2020</time
-              ><strong>Completions</strong
-              ><span>Text in, continuation out.</span>
-            </li>
-            <li>
-              <time datetime="2023-03">Mar 2023</time
-              ><strong>Chat &amp; Whisper</strong
-              ><span>Conversation messages and speech transcription.</span>
-            </li>
-            <li>
-              <time datetime="2023-06">Jun 2023</time
-              ><strong>Function calling</strong
-              ><span>Request an action with structured arguments.</span>
-            </li>
-            <li>
-              <time datetime="2023-11">Nov 2023</time
-              ><strong>Vision, speech, Assistants</strong
-              ><span>Image input, text-to-speech, and managed threads.</span>
-            </li>
-            <li>
-              <time datetime="2024-08">Aug 2024</time
-              ><strong>Structured Outputs</strong
-              ><span>Constrain outputs to a supported schema.</span>
-            </li>
-            <li>
-              <time datetime="2024-10">Oct 2024</time
-              ><strong>Realtime beta</strong
-              ><span>Low-latency speech interaction.</span>
-            </li>
-            <li>
-              <time datetime="2025-03">Mar 2025</time
-              ><strong>Responses &amp; Agents SDK</strong
-              ><span>Tool execution loops, state, and built-in tools.</span>
-            </li>
-          </ol>
-          <p class="timeline-personal">
-            <strong>My experience, around March 2026:</strong> I tried coding
-            agents again and noticed they were actually helpful. This was a
-            gradual change in usefulness, not another API launch.
-          </p>
-          <div class="sources">
-            <a
-              href="https://openai.com/index/openai-api/"
-              target="_blank"
-              rel="noopener"
-              >2020 API</a
-            ><a
-              href="https://openai.com/index/introducing-chatgpt-and-whisper-apis/"
-              target="_blank"
-              rel="noopener"
-              >Chat &amp; Whisper</a
-            ><a
-              href="https://openai.com/index/function-calling-and-other-api-updates/"
-              target="_blank"
-              rel="noopener"
-              >Function calling</a
-            ><a
-              href="https://developers.openai.com/api/docs/changelog"
-              target="_blank"
-              rel="noopener"
-              >2023–2025 release dates</a
-            >
+        </article>
+        <article>
+          <span class="micro">Vision & speech</span>
+          <div class="api-example">
+            <span>Prompt</span>
+            <p>[Images, text content, conversation...]</p>
+            <span>Audio interfaces</span>
+            <p>Transcribe a request, speak the reply, or generate an image.</p>
           </div>
-        </div>
-        <div class="evolution-cards">
-          <article>
-            <span class="micro">Completions</span>
-            <h3>Provide the beginning.</h3>
-            <div class="api-example">
-              <span>Prompt</span>
-              <p>A long, long time ago,</p>
-              <span>Possible continuation</span>
-              <p>in a galaxy far, far away.</p>
-            </div>
-            <p>
-              We assembled instructions, examples, and conversation turns into
-              one string.
-            </p>
-          </article>
-          <article>
-            <span class="micro">Chat Completions</span>
-            <h3>Send the conversation.</h3>
-            <div class="api-example">
-              <span>Instructions</span>
-              <p>Answer for the property manager.</p>
-              <span>User message</span>
-              <p>When is the office open?</p>
-            </div>
-            <p>
-              Messages and roles gave conversation a structure.
-              Instruction-following models made the replies more useful.
-            </p>
-          </article>
-          <article>
-            <span class="micro">Vision & speech</span>
-            <h3>Work beyond typed text.</h3>
-            <div class="api-example">
-              <span>Image input</span>
-              <p>A photograph of the problem.</p>
-              <span>Audio interfaces</span>
-              <p>Transcribe a request or speak the reply.</p>
-            </div>
-            <p>
-              More kinds of input and output became available. The application
-              still had to decide what happened next.
-            </p>
-          </article>
-        </div>
-        <div class="bottom-note">
-          A better conversation was useful. For our application, the next step
-          was a response that software could act on.
-        </div>
-        <div class="sources">
-          <a
-            href="https://developers.openai.com/api/docs/guides/migrate-to-responses"
-            target="_blank"
-            rel="noopener"
-            >Chat messages and Responses</a
-          ><a
-            href="https://developers.openai.com/api/docs/guides/images-vision"
-            target="_blank"
-            rel="noopener"
-            >Image inputs</a
-          ><a
-            href="https://developers.openai.com/api/docs/guides/audio"
-            target="_blank"
-            rel="noopener"
-            >Audio interfaces</a
-          >
-        </div>
-      </section>
-
-      <section
-        id="structured-actions"
-        data-name="A property-manager chatbot: from JSON to tools"
-      >
-        <div class="eyebrow">12 / One model, several jobs</div>
-        <div class="section-head">
-          <h2>Structured outputs<br />in a chatbot</h2>
           <p>
-            Our property-manager chatbot needed to answer questions, handle
-            maintenance, and route lease renewals. One model could choose an
-            output shape for each job.
+            Additional <b>modalities</b> push capabilities forward.
           </p>
-        </div>
-        <ol class="evolution-rail" aria-label="The practical progression">
-          <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
-          <li><span class="stage-date">2020–2023</span>Completions & chat</li>
-          <li class="current">
-            <span class="stage-date">2023–2024</span>Structured actions
-          </li>
-          <li><span class="stage-date">2025 onward</span>Agent loops</li>
-          <li>
-            <span class="stage-date">My experience: 2026</span>Useful work
-          </li>
-        </ol>
-        <div class="two-col property-story">
-          <div>
-            <h3>Selecting an application action</h3>
-            <p>
-              The prompt supplied apartment information, examples, and output
-              formats for search, maintenance, renewal, or a plain-text reply.
-            </p>
-            <div class="example">
-              <div class="micro">Tenant</div>
-              <p>“My sink is clogged. I need to report it.”</p>
-              <div class="micro">Structured output</div>
-              <pre>
+        </article>
+      </div>
+      <div class="sources">
+        <a href="https://developers.openai.com/api/docs/guides/migrate-to-responses" target="_blank" rel="noopener">Chat
+          messages and Responses</a><a href="https://developers.openai.com/api/docs/guides/images-vision"
+          target="_blank" rel="noopener">Image inputs</a><a href="https://developers.openai.com/api/docs/guides/audio"
+          target="_blank" rel="noopener">Audio interfaces</a>
+      </div>
+    </section>
+
+    <section id="structured-actions" data-name="Structured outputs">
+      <div class="eyebrow">13 / One model, several jobs</div>
+      <div class="section-head">
+        <h2>Structured outputs</h2>
+        <p>
+          Being able to make guarantees on the model output became necessary for deeper integration into existing systems.
+        </p>
+      </div>
+      <ol class="evolution-rail" aria-label="The practical progression">
+        <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
+        <li><span class="stage-date">2020–2023</span>Completions & chat</li>
+        <li class="current">
+          <span class="stage-date">2023–2024</span>Structured actions
+        </li>
+        <li><span class="stage-date">2025 onward</span>Agent loops</li>
+        <li>
+          <span class="stage-date">2026</span><s>Context</s> Harness engineering.
+        </li>
+      </ol>
+      <div class="two-col property-story">
+        <div>
+          <h3>The <em>BFG (noob-tube)</em> of NLP</h3>
+          <p>
+            When we ask the model to output different fields of a JSON based off the input text, we are effectively solving multiple (possibly not independent) NLP tasks at once.
+          </p>
+          <div class="example">
+            <div class="micro">Tenant</div>
+            <p>“My sink is clogged. I need to report it.”</p>
+            <div class="micro">Structured output</div>
+            <pre>
 {
   "type": "maintenance-request",
   "category": "plumbing",
   "priority": "medium"
 }</pre>
-            </div>
-            <p class="caption">
-              Illustrative result for the original project. The application
-              creates the request and returns a link.
-            </p>
-          </div>
-          <div class="integration-steps">
-            <article>
-              <span class="micro">Prompted JSON</span>
-              <h3>Useful, but fragile.</h3>
-              <p>
-                One call could classify the request and extract its details. We
-                still had to parse, validate, repair, and retry the output.
-              </p>
-            </article>
-            <article>
-              <span class="micro">Function calling</span>
-              <h3>An explicit request for an action.</h3>
-              <p>
-                The model names a tool and supplies arguments. Our application
-                executes it and sends the result back.
-              </p>
-            </article>
-            <article>
-              <span class="micro">Structured Outputs</span>
-              <h3>Enforcing an output schema</h3>
-              <p>
-                A supported schema gives us predictable fields and types. The
-                application still checks the decision and handles failures.
-              </p>
-            </article>
           </div>
         </div>
-        <div class="bottom-note">
-          The missing piece was orchestration: after search, or after creating a
-          request, who decides which call comes next?
-        </div>
-        <div class="sources">
-          <a
-            href="https://developers.openai.com/api/docs/guides/function-calling"
-            target="_blank"
-            rel="noopener"
-            >Function calling</a
-          ><a
-            href="https://developers.openai.com/api/docs/guides/structured-outputs"
-            target="_blank"
-            rel="noopener"
-            >Structured Outputs</a
-          >
-        </div>
-      </section>
-
-      <section id="agents" data-name="Responses and the agent loop">
-        <div class="eyebrow">13 / Orchestration becomes explicit</div>
-        <div class="section-head">
-          <h2>Fixed workflows<br />and agent loops</h2>
-          <p>
-            Our first chatbot followed routes we wrote in code. Now put the
-            task, available tools, and their results in the context: the model
-            can choose what to do next. This is the controller idea in practice.
-          </p>
-        </div>
-        <ol class="evolution-rail" aria-label="The practical progression">
-          <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
-          <li><span class="stage-date">2020–2023</span>Completions & chat</li>
-          <li><span class="stage-date">2023–2024</span>Structured actions</li>
-          <li class="current">
-            <span class="stage-date">2025 onward</span>Agent loops
-          </li>
-          <li>
-            <span class="stage-date">My experience: 2026</span>Useful work
-          </li>
-        </ol>
-        <div class="systems-grid">
-          <figure>
-            <figcaption>Application chooses the route</figcaption>
-            <div class="workflow">
-              <div class="node">Input classification</div>
-              <div class="branches">
-                <div>
-                  <b>Maintenance</b
-                  ><span>Extract details<br />Prepare form</span>
-                </div>
-                <div>
-                  <b>Renewal</b><span>Escalate<br />to a person</span>
-                </div>
-                <div>
-                  <b>Information</b><span>Search<br />Generate answer</span>
-                </div>
-              </div>
-              <div class="node">Check output → respond</div>
-            </div>
-            <p class="caption">
-              A fixed workflow, specified in application code.
-            </p>
-          </figure>
-          <figure>
-            <figcaption>Model chooses the next action</figcaption>
-            <div id="agent-diagram"></div>
-            <p class="caption">
-              The runtime executes tools, returns results, and enforces limits.
-            </p>
-          </figure>
-        </div>
-
-        <div class="response-callout">
-          <div>
-            <span class="micro">Responses & agent tooling</span>
-            <h3>Managing tool calls and context</h3>
-          </div>
-          <p>
-            Tool calls, tool results, conversation state, and built-in tools
-            become explicit parts of the interface. SDKs help organize execution
-            and tracing.
-          </p>
-        </div>
-        <p class="caption">
-          Chat Completions and Responses coexist. An agent loop is a control
-          pattern; it does not depend on one particular API name.
-        </p>
-        <div class="sources">
-          <a
-            href="https://developers.openai.com/api/docs/guides/migrate-to-responses"
-            target="_blank"
-            rel="noopener"
-            >Responses and state</a
-          ><a
-            href="https://developers.openai.com/api/docs/guides/function-calling"
-            target="_blank"
-            rel="noopener"
-            >The tool-call cycle</a
-          >
-          <a
-            href="https://developers.openai.com/api/docs/guides/agents/integrations-observability"
-            target="_blank"
-            rel="noopener"
-            >SDK integrations &amp; tracing</a
-          >
-        </div>
-      </section>
-
-      <section
-        id="useful-work"
-        data-name="When coding agents became useful to me"
-      >
-        <div class="eyebrow">14 / Capabilities catch up</div>
-        <div class="section-head">
-          <h2>Using coding agents<br />in practice</h2>
-          <p>
-            The loop alone was not enough. Improvements in the models, speed,
-            and cost made it practical for the development work I was doing.
-          </p>
-        </div>
-        <ol class="evolution-rail" aria-label="The practical progression">
-          <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
-          <li><span class="stage-date">2020–2023</span>Completions & chat</li>
-          <li><span class="stage-date">2023–2024</span>Structured actions</li>
-          <li><span class="stage-date">2025 onward</span>Agent loops</li>
-          <li class="current">
-            <span class="stage-date">My experience: 2026</span>Useful work
-          </li>
-        </ol>
-        <div class="two-col capability-story">
-          <div class="threshold-note">
-            <span class="micro">My experience / around March 2026</span>
-            <blockquote>“There was no big leap that I remember.”</blockquote>
+        <div class="integration-steps">
+          <article>
+            <span class="micro">Asking for JSON nicely</span>
             <p>
-              The improvements were incremental. When I tried the tools again, I
-              noticed I could give them a substantial piece of development work
-              and get useful results.
+              We prompt the model to output JSON, then try to parse it (hilarity ensues)
             </p>
-          </div>
-          <div class="integration-steps">
-            <article>
-              <span class="micro">A capable model</span>
-              <h3>Follow the task and use feedback.</h3>
-              <p>
-                With instructions and a working development environment, I could
-                ask for a change, let the model run checks, and review the
-                result.
-              </p>
-            </article>
-            <article>
-              <span class="micro">Progressive disclosure</span>
-              <h3>Load details when they matter.</h3>
-              <p>
-                Start with general guidance. Bring in tools, skills, and
-                task-specific instructions as the work calls for them.
-              </p>
-            </article>
-            <article>
-              <span class="micro">The next engineering problems</span>
-              <h3>Coordinate the work.</h3>
-              <p>
-                Several agents introduce concurrency, shared state, progress
-                tracking, and questions about which context should continue.
-              </p>
-            </article>
-          </div>
+          </article>
+          <article>
+            <span class="micro">Function calling</span>
+            <p>
+              A common format for providing different "functions" to the model becomes widespread. We start seeing capabilities to <em>force JSON output</em>.
+            </p>
+          </article>
+          <article>
+            <span class="micro">Structured Outputs</span>
+            <p>
+              We can provide a (recursive) JSON schema, or other grammar described with <a href="https://github.com/lark-parser/lark#fruit-flies-like-bananas">Lark</a> and the model is guaranteed to generate conforming output.
+            </p>
+          </article>
         </div>
-        <div class="ecosystem-note">
-          <strong>It is still a mess of competing interfaces.</strong> Chat
-          Completions, Responses, realtime APIs, MCP, plugins, skills, SDKs. The
-          names and conventions keep changing. What has become useful to me is
-          more concrete: an instruction-following model running in a loop, with
-          a well-designed environment to work in.
-        </div>
-      </section>
+      </div>
+      <div class="sources">
+        <a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener">Function
+          calling</a><a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank"
+          rel="noopener">Structured Outputs</a>
+      </div>
+    </section>
 
-      <section id="protostar" data-name="Protostar Labs">
-        <div class="eyebrow">15 / Protostar Labs</div>
-        <div class="section-head">
-          <h2>Cameras, electronics,<br />and onboard AI</h2>
-          <p>
-            That is my experience with language models. At Protostar Labs, we
-            also work with AI in physical systems. The company brings together
-            optics, hardware, and software for space, defense, and industrial
-            applications.
+    <section id="agents" data-name="Workflows and agent loops">
+      <div class="eyebrow">14 / Orchestration becomes explicit</div>
+      <div class="section-head">
+        <h2>Workflows and agent loops</h2>
+        <p>
+          Many people independently discovered many sequential or branching LLM calls were desirable for their applications.
+        </p>
+      </div>
+      <ol class="evolution-rail" aria-label="The practical progression">
+        <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
+        <li><span class="stage-date">2020–2023</span>Completions & chat</li>
+        <li><span class="stage-date">2023–2024</span>Structured actions</li>
+        <li class="current">
+          <span class="stage-date">2025 onward</span>Agent loops
+        </li>
+        <li>
+          <span class="stage-date">2026</span><s>Context</s> Harness engineering.
+        </li>
+      </ol>
+      <div class="systems-grid">
+        <figure>
+          <figcaption>Fixed workflow</figcaption>
+          <div class="workflow-dag">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-labelledby="workflow-dag-title workflow-dag-desc">
+              <title id="workflow-dag-title">Application-defined workflow DAG</title>
+              <desc id="workflow-dag-desc">Input classification branches into maintenance, renewal, and information chains. Maintenance extracts details then prepares a form. Renewal looks up the lease then escalates to a person. Information searches documents then generates an answer. All paths join at checking the output and responding. Arrows point forward only.</desc>
+              <defs><marker id="workflow-dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08776b"/></marker></defs>
+              <g class="workflow-dag-edges" fill="none" stroke="#08776b" stroke-width="1.5" marker-end="url(#workflow-dag-arrow)">
+                <path d="M240 46V68H76V92"/>
+                <path d="M240 46V92"/>
+                <path d="M240 46V68H404V92"/>
+                <path d="M76 142V190"/>
+                <path d="M240 142V190"/>
+                <path d="M404 142V190"/>
+                <path d="M76 228V260H216V292"/>
+                <path d="M240 228V292"/>
+                <path d="M404 228V260H264V292"/>
+              </g>
+              <g class="workflow-dag-node shared"><rect x="151" y="10" width="178" height="36" rx="5"/><text x="240" y="33">Input classification</text></g>
+              <g class="workflow-dag-node"><rect x="4" y="92" width="144" height="50" rx="5"/><text class="workflow-dag-route" x="76" y="111">Maintenance</text><text x="76" y="131">Extract details</text></g>
+              <g class="workflow-dag-node"><rect x="4" y="190" width="144" height="38" rx="5"/><text x="76" y="214">Prepare form</text></g>
+              <g class="workflow-dag-node"><rect x="168" y="92" width="144" height="50" rx="5"/><text class="workflow-dag-route" x="240" y="111">Renewal</text><text x="240" y="131">Look up lease</text></g>
+              <g class="workflow-dag-node"><rect x="168" y="190" width="144" height="38" rx="5"/><text x="240" y="214">Escalate to person</text></g>
+              <g class="workflow-dag-node"><rect x="332" y="92" width="144" height="50" rx="5"/><text class="workflow-dag-route" x="404" y="111">Information</text><text x="404" y="131">Search documents</text></g>
+              <g class="workflow-dag-node"><rect x="332" y="190" width="144" height="38" rx="5"/><text x="404" y="214">Generate answer</text></g>
+              <g class="workflow-dag-node shared"><rect x="139" y="292" width="202" height="38" rx="5"/><text x="240" y="316">Check output / respond</text></g>
+            </svg>
+          </div>
+          <p class="caption">
+            Task-specific chains and joins, written in application code.
           </p>
+        </figure>
+        <figure>
+          <figcaption>Agent loop</figcaption>
+          <div id="agent-diagram"></div>
+          <p class="micro">Responses · tool calls and results</p>
+          <p class="caption">
+            The runtime executes the loop; the application developer declares and implements tools.
+          </p>
+        </figure>
+      </div>
+
+      <div class="sources">
+        <a href="https://developers.openai.com/api/docs/guides/migrate-to-responses" target="_blank"
+          rel="noopener">Responses and state</a><a href="https://developers.openai.com/api/docs/guides/function-calling"
+          target="_blank" rel="noopener">The tool-call cycle</a>
+        <a href="https://developers.openai.com/api/docs/guides/agents/integrations-observability" target="_blank"
+          rel="noopener">SDK integrations &amp; tracing</a>
+      </div>
+    </section>
+
+    <section id="useful-work" data-name="...">
+      <div class="eyebrow">15 / Horizon</div>
+      <div class="section-head">
+        <h2>2026: Broken Masquerade</h2>
+        <p>
+          As of this year, it's typical that you don't need to even write an application, just impart your expertise and judgement into a <em>harness</em>
+        </p>
+      </div>
+      <ol class="evolution-rail" aria-label="The practical progression">
+        <li><span class="stage-date">c. 2018–2020</span>Specialist NLP</li>
+        <li><span class="stage-date">2020–2023</span>Completions & chat</li>
+        <li><span class="stage-date">2023–2024</span>Structured actions</li>
+        <li><span class="stage-date">2025 onward</span>Agent loops</li>
+        <li class="current">
+          <span class="stage-date">2026</span><s>Context</s> Harness engineering.
+        </li>
+      </ol>
+      <div class="two-col capability-story">
+        <div class="threshold-note">
+          <span class="micro">My experience / around March 2026</span>
+          <p>By around <em>March 2026</em>, even the skeptics were no longer able to deny the capabilities at the frontier.</p>
+          <blockquote style="font-size:1em">Models went from negligible to impressive <b>suddenly.</b></blockquote>
+          <blockquote style="font-size:1em">Models went from impressive to useful <b>incrementally.</b></blockquote>
         </div>
-        <div class="company-overview">
-          <figure class="company-team">
-            <img
+        <div class="integration-steps">
+          <article>
+            <span class="micro">A capable model</span>
+            <h3>Development tasks</h3>
+            <p>
+              Give the model instructions and a working environment.
+            </p>
+          </article>
+          <article>
+            <span class="micro">Progressive disclosure</span>
+            <h3>Context</h3>
+            <p>
+              Start with general guidance. Add tools, skills, and task-specific details as needed.
+            </p>
+          </article>
+          <article>
+            <span class="micro">The next engineering problems</span>
+            <h3>Coordination</h3>
+            <p>
+              Several agents need coordination, shared state, and progress tracking.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="protostar" data-name="Protostar Labs">
+      <div class="eyebrow">16 / Protostar Labs</div>
+      <div class="section-head">
+        <h2>Cameras, electronics,<br />and onboard AI</h2>
+        <p>
+          That is my experience with language models. At Protostar Labs, we
+          also work with AI in physical systems. The company brings together
+          optics, hardware, and software for space, defense, and industrial
+          applications.
+        </p>
+      </div>
+      <div class="company-overview">
+        <figure class="company-team">
+          <img
               src="/src/assets/protostar-team.jpg"
               alt="The Protostar Labs team outside their building"
             />
-            <figcaption>
-              Protostar Labs team · company presentation, November 2026
-            </figcaption>
-          </figure>
-          <div>
-            <div class="company-facts">
-              <p><strong>2019</strong><span>Founded</span></p>
-              <p><strong>25</strong><span>Team members</span></p>
-              <p><strong>50+</strong><span>Projects</span></p>
-            </div>
-            <p>
-              Based in Croatia, with offices in Osijek and Zagreb. Engineers and
-              scientists work across optical systems, fault-tolerant
-              electronics, computer vision, and machine learning.
-            </p>
-            <ol class="company-capabilities">
-              <li>
-                <strong>Optics and sensors</strong
-                ><span>Imaging systems, detectors, and camera design.</span>
-              </li>
-              <li>
-                <strong>Electronics and onboard computing</strong
-                ><span
-                  >Sensor interfaces, FPGA processing, and data handling.</span
-                >
-              </li>
-              <li>
-                <strong>Edge AI</strong
-                ><span
-                  >Detection, classification, and segmentation close to the
-                  sensor.</span
-                >
-              </li>
-            </ol>
+          <figcaption>
+            Protostar Labs team · company presentation, November 2026
+          </figcaption>
+        </figure>
+        <div>
+          <div class="company-facts">
+            <p><strong>2019</strong><span>Founded</span></p>
+            <p><strong>25</strong><span>Team members</span></p>
+            <p><strong>50+</strong><span>Projects</span></p>
           </div>
-        </div>
-        <div class="company-milestones">
-          <span><b>2021</b> First ESA contract</span
-          ><span><b>2024</b> OPS-SAT in-orbit demonstration</span
-          ><span><b>2025</b> Photon Logic acquisition</span
-          ><span><b>2026</b> Defense expansion; Lattice partnership</span>
-        </div>
-        <p class="caption">
-          Company figures and milestones: Protostar Labs presentation to Sidus
-          Space, November 2026, slides 2–9.
-          <a href="https://www.protostar.ai" target="_blank" rel="noopener"
-            >protostar.ai</a
-          >
-        </p>
-      </section>
-      <section
-        id="protostar-projects"
-        data-name="Protostar: projects and research"
-      >
-        <div class="eyebrow">16 / Projects and research</div>
-        <div class="section-head">
-          <h2>AI outside<br />the language-model setting</h2>
           <p>
-            Here, the model has to work with a sensor, a hardware platform, and
-            limits on power, size, and communication.
+            Based in Croatia, with offices in Osijek and Zagreb. Engineers and
+            scientists work across optical systems, fault-tolerant
+            electronics, computer vision, and machine learning.
           </p>
+          <ol class="company-capabilities">
+            <li>
+              <strong>Optics and sensors</strong><span>Imaging systems, detectors, and camera design.</span>
+            </li>
+            <li>
+              <strong>Electronics and onboard computing</strong><span
+                  >Sensor interfaces, FPGA processing, and data handling.</span>
+            </li>
+            <li>
+              <strong>Edge AI</strong><span
+                  >Detection, classification, and segmentation close to the
+                  sensor.</span>
+            </li>
+          </ol>
         </div>
-        <div class="company-projects">
-          <article>
-            <figure>
-              <img
+      </div>
+      <div class="company-milestones">
+        <span><b>2021</b> First ESA contract</span><span><b>2024</b> OPS-SAT in-orbit demonstration</span><span><b>2025</b> Photon Logic acquisition</span><span><b>2026</b> Defense expansion; Lattice partnership</span>
+      </div>
+      <p class="caption">
+        Company figures and milestones: Protostar Labs presentation to Sidus
+        Space, November 2026, slides 2–9.
+        <a href="https://www.protostar.ai" target="_blank" rel="noopener">protostar.ai</a>
+      </p>
+    </section>
+    <section id="protostar-projects" data-name="Protostar: projects and research">
+      <div class="eyebrow">17 / Projects and research</div>
+      <div class="section-head">
+        <h2>AI outside<br />the language-model setting</h2>
+        <p>
+          Here, the model has to work with a sensor, a hardware platform, and
+          limits on power, size, and communication.
+        </p>
+      </div>
+      <div class="company-projects">
+        <article>
+          <figure>
+            <img
                 src="/src/assets/ops-sat.png"
                 alt="ESA OPS-SAT satellite illustration from the company deck"
               />
-            </figure>
-            <span class="micro">Completed · May 2024</span>
-            <h3>ESA OPS-SAT</h3>
-            <p>
-              In-orbit demonstration of onboard anomaly detection and dynamic
-              FPGA reconfiguration using ProtoSDK.
-            </p>
-          </article>
-          <article>
-            <figure>
-              <img
+          </figure>
+          <span class="micro">Completed · May 2024</span>
+          <h3>ESA OPS-SAT</h3>
+          <p>
+            In-orbit demonstration of onboard anomaly detection and dynamic
+            FPGA reconfiguration using ProtoSDK.
+          </p>
+        </article>
+        <article>
+          <figure>
+            <img
                 src="/src/assets/protostar-dpu.png"
                 alt="Protostar Labs Data Processing Unit hardware"
               />
-            </figure>
-            <span class="micro">Onboard processing</span>
-            <h3>ProtoSDK and the DPU</h3>
-            <p>
-              A framework for deploying AI models to FPGAs, paired with a Data
-              Processing Unit for onboard inference and image processing.
-            </p>
-          </article>
-          <article>
-            <figure>
-              <img
+          </figure>
+          <span class="micro">Onboard processing</span>
+          <h3>ProtoSDK and the DPU</h3>
+          <p>
+            A framework for deploying AI models to FPGAs, paired with a Data
+            Processing Unit for onboard inference and image processing.
+          </p>
+        </article>
+        <article>
+          <figure>
+            <img
                 src="/src/assets/clic-clouds.png"
                 alt="Cloud segmentation example with pink mask, from the CLIC balloon-flight slide"
               />
-            </figure>
-            <span class="micro">CLIC-1 and CLIC-2</span>
-            <h3>Cloud segmentation in flight</h3>
-            <p>
-              Cloud segmentation models running on balloon flights with UMass
-              Lowell, in a NASA-funded and operated mission.
-            </p>
-          </article>
-        </div>
-        <div class="company-research">
-          <div>
-            <h3>Industry and verification</h3>
-            <p>
-              Our vision work also includes industrial quality assurance,
-              including Saponia. My own research concerns formal verification of
-              neural networks: proving a property for a whole set of inputs.
-            </p>
-          </div>
-          <div class="math" data-tex="\forall x\in X:\ P(N(x))"></div>
-        </div>
-        <p class="caption">
-          Images and project descriptions: company presentation, slides 13,
-          17–21. Industrial work and verification: my talk notes. LPCM and
-          CROMIS are additional space projects in development.
-        </p>
-      </section>
-
-      <section
-        id="ending"
-        class="dark final-section"
-        data-name="Finally working for me"
-      >
-        <div class="eyebrow">17 / From Master to Slave</div>
-        <h2>Finally working for me.</h2>
-        <div class="final-reflection">
+          </figure>
+          <span class="micro">CLIC-1 and CLIC-2</span>
+          <h3>Cloud segmentation in flight</h3>
           <p>
-            From my point of view, the pursuit of some of these capabilities
-            stretches back hundreds, perhaps thousands, of years. We have spent
-            a lot of intellectual and practical effort on it, often without much
-            benefit.
+            Cloud segmentation models running on balloon flights with UMass
+            Lowell, in a NASA-funded and operated mission.
           </p>
+        </article>
+      </div>
+      <div class="company-research">
+        <div>
+          <h3>Industry and verification</h3>
           <p>
-            Now it is possible to call on competent AI systems to do substantial
-            work on our behalf, at least in the information sphere. I’m happy
-            that it feels like AI is finally working for me, and not always the
-            other way around.
+            Our vision work also includes industrial quality assurance,
+            including Saponia. My own research concerns formal verification of
+            neural networks: proving a property for a whole set of inputs.
           </p>
         </div>
-        <a class="begin" href="#start">Back to the beginning ↑</a>
-      </section>
-    </main>
-    <dialog id="menu">
-      <div class="dialog-top">
-        <h2>Contents</h2>
-        <button data-close aria-label="Close contents">×</button>
+        <div class="math" data-tex="\forall x\in X:\ P(N(x))"></div>
       </div>
-      <div id="menu-list"></div>
-    </dialog>
-    <dialog id="data-dialog">
-      <div class="dialog-top">
-        <h2>Chart observations</h2>
-        <button data-close aria-label="Close data">×</button>
-      </div>
-      <p>
-        Epoch AI model counts and selected manufacturer chip counts. Search by
-        name. Model confidence is the source’s record-level assessment.
+      <p class="caption">
+        Images and project descriptions: company presentation, slides 13,
+        17–21. Industrial work and verification: my talk notes. LPCM and
+        CROMIS are additional space projects in development.
       </p>
-      <label class="search-label"
+    </section>
+
+    <section id="ending" class="dark final-section" data-name="Finally working for me">
+      <div class="eyebrow">18 / From Master to Slave</div>
+      <h2>Finally working for me.</h2>
+      <div class="final-reflection">
+        <p>
+          From my point of view, the pursuit of some of these capabilities
+          stretches back hundreds, perhaps thousands, of years. We have spent
+          a lot of intellectual and practical effort on it, often without much
+          benefit.
+        </p>
+        <p>
+          Now it is possible to call on competent AI systems to do substantial
+          work on our behalf, at least in the information sphere. I’m happy
+          that it feels like AI is finally working for me, and not always the
+          other way around.
+        </p>
+      </div>
+      <a class="begin" href="#start">Back to the beginning ↑</a>
+    </section>
+  </main>
+  <dialog id="menu">
+    <div class="dialog-top">
+      <h2>Contents</h2>
+      <button data-close aria-label="Close contents">×</button>
+    </div>
+    <div id="menu-list"></div>
+  </dialog>
+  <dialog id="data-dialog">
+    <div class="dialog-top">
+      <h2>Chart observations</h2>
+      <button data-close aria-label="Close data">×</button>
+    </div>
+    <p>
+      Epoch AI model counts and selected manufacturer chip counts. Search by
+      name. Model confidence is the source’s record-level assessment.
+    </p>
+    <label class="search-label"
         >Search data
         <input
           id="data-search"
           type="search"
           placeholder="e.g. GPT, perceptron, Intel"
       /></label>
-      <div id="data-table"></div>
-    </dialog>
-  </body>
+    <div id="data-table"></div>
+  </dialog>
+</body>
+
 </html>
