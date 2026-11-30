@@ -1,5 +1,7 @@
 import {
   networkValue,
+  approxTarget,
+  targetRange,
   drawNetwork,
   initNetwork,
   stopNetworkFit,
@@ -33,6 +35,7 @@ interface Controls {
   "#menu": HTMLDialogElement;
   "#data-dialog": HTMLDialogElement;
   "#epsilon": HTMLInputElement;
+  "#network-count": HTMLSelectElement;
   "#sigmoid-a": HTMLInputElement;
   "#sigmoid-b": HTMLInputElement;
   "#temperature": HTMLInputElement;
@@ -507,13 +510,9 @@ $("#open-data").onclick = () => {
 $("#data-search").oninput = dataTable;
 drawScale();
 
-// Shared target for the error band and the ten-neuron network.
-const approxTarget = (x: number) =>
-  0.51 +
-  0.28 * Math.sin(2 * Math.PI * x - 0.3) +
-  0.12 * Math.cos(5 * Math.PI * x + 0.5);
 const logistic = (z: number) => 1 / (1 + Math.exp(-z));
 let approxStep = "band";
+let networkView = "both";
 function drawLogistic() {
   const a = Number($("#sigmoid-a").value),
     b = Number($("#sigmoid-b").value);
@@ -547,8 +546,14 @@ function drawLogistic() {
 function drawApprox() {
   const epsilon = Number($("#epsilon").value),
     showFit = approxStep === "fit",
-    X = (v: number) => 48 + 484 * v,
-    Y = (v: number) => 279 - 212 * v;
+    X = (v: number) => 48 + 484 * v;
+  const [targetMin, targetMax] = targetRange();
+  const padding = Math.max(epsilon, (targetMax - targetMin) * 0.12, 0.05);
+  const yMin = targetMin - padding,
+    yMax = targetMax + padding;
+  const Y = (v: number) => 295 - (270 * (v - yMin)) / (yMax - yMin);
+  $("#approx-chart").dataset.yMin = String(yMin);
+  $("#approx-chart").dataset.yMax = String(yMax);
   const path = (f: (x: number) => number, start = 0, end = 1, n = 1200) =>
     Array.from({ length: n + 1 }, (_, i) => {
       const x = start + ((end - start) * i) / n;
@@ -557,8 +562,9 @@ function drawApprox() {
   let b =
     '<defs><clipPath id="approx-clip"><rect x="48" y="15" width="484" height="300"/></clipPath></defs>';
   for (let i = 0; i <= 4; i++) {
-    const v = i / 4;
-    b += `<line x1="48" x2="532" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce2e8"/><text x="37" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text><line x1="${X(v)}" x2="${X(v)}" y1="35" y2="279" stroke="#e8edf1"/><text x="${X(v)}" y="325" text-anchor="middle">${v}</text>`;
+    const v = i / 4,
+      y = yMin + v * (yMax - yMin);
+    b += `<line x1="48" x2="532" y1="${Y(y)}" y2="${Y(y)}" stroke="#dce2e8"/><text x="37" y="${Y(y) + 4}" text-anchor="end">${Math.abs(y) >= 1e4 ? y.toExponential(1) : Number(y.toFixed(2))}</text><line x1="${X(v)}" x2="${X(v)}" y1="25" y2="295" stroke="#e8edf1"/><text x="${X(v)}" y="325" text-anchor="middle">${v}</text>`;
   }
   const top = Array.from(
     { length: 601 },
@@ -569,17 +575,33 @@ function drawApprox() {
     (_, i) => `${X(1 - i / 600)},${Y(approxTarget(1 - i / 600) - epsilon)}`,
   ).join(" ");
   b += `<g clip-path="url(#approx-clip)"><polygon id="approx-band" points="${top} ${bottom}" fill="#08776b" fill-opacity=".12"/><path d="${path((x) => approxTarget(x) + epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path((x) => approxTarget(x) - epsilon)}" fill="none" stroke="#08776b" stroke-opacity=".3"/><path d="${path(approxTarget)}" fill="none" stroke="#556574" stroke-width="2"/>`;
-  if (showFit)
+  if (showFit) {
+    const count = Number($("#network-count").value);
+    for (let j = 0; j <= count; j++) {
+      const x = j / count;
+      b += `<path d="M${X(x)} 25V295" stroke="#ae6333" stroke-opacity=".18" stroke-dasharray="3 4"/><circle cx="${X(x)}" cy="${Y(approxTarget(x))}" r="3" fill="#556574"/>`;
+    }
     b += `<path id="sigmoid-sum" d="${path(networkValue)}" fill="none" stroke="#08776b" stroke-width="2.5"/>`;
+  }
   b += '</g><text x="547" y="325">x</text>';
   $("#approx-chart").innerHTML = svg(
     b,
     "0 0 570 345",
     showFit
-      ? "Target and the function computed by a ten-neuron sigmoid network"
+      ? "Target, interval endpoint samples, and the function computed by a sigmoid network"
       : "Continuous target with a uniform epsilon band",
   );
   $("#network-demo").hidden = !showFit;
+  $("#network-views").hidden = !showFit;
+  $("#approx-views").dataset.view = showFit ? networkView : "graph";
+  $("#network-panel").hidden = !showFit || networkView === "graph";
+  $("#graph-panel").hidden =
+    approxStep === "sigmoid" || (showFit && networkView === "network");
+  $$("[data-network-view]").forEach((button) => {
+    const active = button.dataset.networkView === networkView;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   if (showFit) drawNetwork();
   $("#logistic-demo").hidden = approxStep !== "sigmoid";
   $("#approx-chart").hidden = approxStep === "sigmoid";
@@ -592,7 +614,7 @@ function drawApprox() {
     ),
   );
   $("#approx-error").textContent = showFit
-    ? `Green: network output. Gray: target. Maximum error on 2,001 sampled points: ${err.toFixed(4)}. Ten sigmoid neurons plus an output bias; the curve is computed from the weights shown above.`
+    ? `Green: network output. Gray: target. Maximum error on 2,001 sampled points: ${err.toFixed(4)}. ${$("#network-count").value} sigmoid neurons plus an output bias; the curve is computed from the weights shown above.`
     : `Gray: target f(x). Shaded band: f(x) ± ε, with the same vertical tolerance ε = ${epsilon.toFixed(2)} everywhere. Narrow the band to ask for a more accurate approximation.`;
   $$("[data-step]").forEach(
     (el) => (el.hidden = el.dataset.step !== approxStep),
@@ -610,6 +632,12 @@ $$("[data-approx]").forEach(
       drawApprox();
     }),
 );
+$$("[data-network-view]").forEach((button) => {
+  button.onclick = () => {
+    networkView = button.dataset.networkView!;
+    drawApprox();
+  };
+});
 $("#epsilon").oninput = drawApprox;
 $("#sigmoid-a").oninput = drawLogistic;
 $("#sigmoid-b").oninput = drawLogistic;
@@ -622,79 +650,6 @@ initNetwork(drawApprox);
 drawLogistic();
 drawApprox();
 
-let left = [1, 0],
-  right = [1, 1, 0];
-const stackVal = (bits: number[]) =>
-  bits.reduce((v, b, i) => v + (2 * b + 1) / 4 ** (i + 1), 0);
-const tapeHistory: { x: number; y: number }[] = [];
-const tapeHistoryLimit = 30;
-function recordTapePosition() {
-  tapeHistory.push({ x: stackVal(left), y: stackVal(right) });
-  if (tapeHistory.length > tapeHistoryLimit) tapeHistory.shift();
-}
-function drawTapePlot() {
-  const X = (x: number) => 42 + 240 * x;
-  const Y = (y: number) => 264 - 240 * y;
-  let body = "";
-  for (let i = 0; i <= 4; i++) {
-    const value = i / 4;
-    body += `<path d="M${X(value)} 24V264 M42 ${Y(value)}H282" stroke="#d5dfe5" fill="none"/><text x="${X(value)}" y="282" text-anchor="middle">${value}</text><text x="34" y="${Y(value) + 3}" text-anchor="end">${value}</text>`;
-  }
-  body +=
-    '<text x="162" y="305" text-anchor="middle">x · left stack</text><text x="42" y="13">y · at / right of head</text>';
-  tapeHistory.forEach((point, index) => {
-    const opacity = (
-      0.12 +
-      (0.73 * index) / Math.max(1, tapeHistory.length - 1)
-    ).toFixed(3);
-    const previous = tapeHistory[index - 1];
-    if (previous)
-      body += `<path class="tape-trail-segment" d="M${X(previous.x)} ${Y(previous.y)}L${X(point.x)} ${Y(point.y)}" stroke="#08776b" stroke-width="1.5" opacity="${opacity}" fill="none"/>`;
-    body += `<circle class="tape-trail-point" data-x="${point.x}" data-y="${point.y}" cx="${X(point.x)}" cy="${Y(point.y)}" r="3" fill="#08776b" opacity="${opacity}"><title>Position ${index + 1}: (${point.x}, ${point.y})</title></circle>`;
-  });
-  const current = tapeHistory[tapeHistory.length - 1];
-  body += `<circle id="tape-current-point" data-x="${current.x}" data-y="${current.y}" cx="${X(current.x)}" cy="${Y(current.y)}" r="5" fill="#ae6333" stroke="#fff" stroke-width="1.5"/>`;
-  $("#tape-plot").innerHTML = svg(
-    body,
-    "0 0 310 318",
-    `Encoded tape position: x ${current.x}, y ${current.y}. Last ${tapeHistory.length} positions; older positions fade.`,
-  );
-  $("#tape-coordinates").textContent =
-    `x = ${current.x.toFixed(6)}, y = ${current.y.toFixed(6)}`;
-  $("#tape-trail-count").textContent =
-    `${tapeHistory.length} / ${tapeHistoryLimit} positions`;
-}
-function drawTape() {
-  const box = (bits: number[], label: string) =>
-    `<div><span class="micro">${label}</span><div class="bits">${bits.length ? bits.map((b) => `<b>${b}</b>`).join("") : "<small>empty</small>"}</div><div class="stack-coordinate">0.${bits.map((b) => 2 * b + 1).join("") || "0"}₄<br>q = ${stackVal(bits).toFixed(6)}</div></div>`;
-  $("#tape").innerHTML =
-    `<div class="tape-stacks">${box(left, "Left of head")}${box(right, "At / right of head")}</div>`;
-  drawTapePlot();
-  $$<HTMLButtonElement>("[data-tape]").forEach(
-    (b) =>
-      (b.disabled =
-        (b.dataset.tape === "left" && right.length >= 12) ||
-        (b.dataset.tape === "right" && left.length >= 12)),
-  );
-}
-$$<HTMLButtonElement>("[data-tape]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      const a = b.dataset.tape;
-      if (a === "left" && right.length < 12) right.unshift(left.shift() || 0);
-      if (a === "right" && left.length < 12) left.unshift(right.shift() || 0);
-      if (a === "write") right[0] = right[0] ? 0 : 1;
-      if (a === "reset") {
-        left = [1, 0];
-        right = [1, 1, 0];
-        tapeHistory.length = 0;
-      }
-      recordTapePosition();
-      drawTape();
-    }),
-);
-recordTapePosition();
-drawTape();
 const tokenNames = ["return", "if", "raise", "pass"];
 let probs: number[] = [];
 function drawSoftmax() {
