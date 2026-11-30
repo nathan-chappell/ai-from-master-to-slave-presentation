@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test("opens offline with rendered math and working data downloads", async ({
   page,
 }) => {
-  await expect(page.locator("main > section")).toHaveCount(20);
+  await expect(page.locator("main > section")).toHaveCount(19);
   expect(await page.locator(".katex").count()).toBeGreaterThan(20);
   await expect(page.locator(".katex-error")).toHaveCount(0);
   const resources = await page.evaluate(() =>
@@ -440,13 +440,13 @@ test("language models introduce softmax before code and explain temperature as s
   ).toHaveCount(1);
   await expect(
     page.locator("#language .programming-reasons article"),
-  ).toHaveCount(2);
+  ).toHaveCount(3);
   const ids = await page
     .locator("main > section")
     .evaluateAll((els) => els.map((el) => el.id));
   expect(
-    ids.slice(ids.indexOf("computation"), ids.indexOf("post-training") + 1),
-  ).toEqual(["computation", "language-models", "language", "post-training"]);
+    ids.slice(ids.indexOf("computation"), ids.indexOf("section-3")),
+  ).toEqual(["computation", "language-models", "language"]);
   await expect(page.locator("#softmax-mode")).toHaveText("Softmax(z) · T = 1");
   const probability = () =>
     page.locator(".prob-row").first().locator("span").last().textContent();
@@ -487,6 +487,16 @@ test("practical history exposes the API progression and ends with the title", as
     "protostar-projects",
     "ending",
   ]);
+  await expect(page.locator("#engineering .qa-answer strong")).toHaveText(
+    await page.locator("#engineering .qa-context mark").innerText(),
+  );
+  await expect(
+    page.locator("#engineering .chatbot-states .current"),
+  ).toHaveText("ASK_DATE");
+  await expect(page.locator("#interfaces .api-chronology")).toHaveCount(0);
+  await expect(
+    page.locator("#interfaces .bottom-note, #structured-actions .bottom-note"),
+  ).toHaveCount(0);
   await expect(page.locator("#interfaces")).toContainText("Chat Completions");
   await expect(page.locator("#structured-actions")).toContainText(
     "Structured Outputs",

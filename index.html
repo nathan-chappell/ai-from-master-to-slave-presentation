@@ -109,13 +109,8 @@
           </div>
         </article>
       </div>
-      <div class="bottom-note">
-        <strong>Godel: the first hacker?</strong>
-        <a href="https://gtts.ehu.es/German/Docencia/2021/MTBYC/pdf/Godel.pdf">Gödel’s proof (p. 52-55)</a>
-        essentially involves very techincal "programming" to encode logical
-        formulas and derivations of proofs as arithmetic formula.
-      </div>
       <div class="sources">
+        <a href="https://gtts.ehu.es/German/Docencia/2021/MTBYC/pdf/Godel.pdf" target="_blank" rel="noopener">Gödel’s proof</a>
         <a href="https://plato.stanford.edu/entries/leibniz-logic-influence/" target="_blank"
           rel="noopener">Leibniz</a><a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank"
           rel="noopener">Incompleteness</a><a href="https://doi.org/10.1112/plms/s2-42.1.230" target="_blank"
@@ -566,6 +561,15 @@
             <span>Pop bit b</span><span data-tex="q'=4q-(2b+1)"></span>
             <span>Read top bit</span><span data-tex="\operatorname{ReLU}(4q-2)-\operatorname{ReLU}(4q-3)"></span>
           </div>
+          <details class="stack-cantor">
+            <summary>Show Cantor dust zoom</summary>
+            <figure>
+            <img src="/src/assets/cantor-infinite-zoom.svg"
+              alt="Stylized infinite zoom into Cantor dust. Branches are widened for visibility, using contraction 0.38 instead of the base-4 contraction of 0.25."
+              width="1000" height="1000" />
+            <figcaption>Cantor dust · stylized infinite zoom</figcaption>
+            </figure>
+          </details>
         </div>
       </div>
       <div id="machine-demo" class="controller-demo experiment" data-phase="ready">
@@ -667,7 +671,7 @@
     </section>
 
     <section id="language-models" data-name="Language models: context to probabilities">
-      <div class="eyebrow">07 / From networks to language</div>
+      <div class="eyebrow">07 / From networks to language models</div>
       <div class="section-head">
         <h2>Language Models</h2>
         <p>
@@ -684,8 +688,7 @@
           <p>
             A common practice is to use a (recurrent) neural network <span data-tex="N"></span>, which takes a hidden-state and encoding of the input token, and returns a new hidden state and a logit for each token.
           </p>
-          <div data-tex="N: H\times\{0,1\}^{|T|} \to H\times R^{|T|}"></div>
-          <p>Let <span data-tex="\hat N: H\times\{0,1\}^{|T|} \to R^{|T|} = N \circ \pi_T"></span> be our network followed by a projection to the token logits.<br />
+          <div data-tex="N: H\times\{0,1\}^{|T|} \to H\times \mathbb{R}^{|T|}\;\;\;\; \mathrm{ let }\; \hat N: H\times\{0,1\}^{|T|} \to \mathbb{R}^{|T|} = \pi_T \circ N "></div>
             Note that we can interpret the vector of arbitrary values as a probability distrbution with the <a href="https://en.wikipedia.org/wiki/Softmax_function">softmax</a> function.</p>
           <div class="math small" data-tex="p(x_{n+1} = t_i | \boldsymbol{x_n}) = \operatorname{softmax}\left(\hat N(\boldsymbol{x_n})\right)_i = \frac{e^{\hat N(\boldsymbol{x_n})_i}}{\sum_j e^{\hat N(\boldsymbol{x_n})_j}}"></div>
           <!-- <div class="math small" data-tex="p_i=\operatorname{softmax}(z)_i=\frac{e^{z_i}}{\sum_j e^{z_j}}"></div> -->
@@ -742,41 +745,41 @@
 
     <section id="language" data-name="Why programming?">
       <span id="programming" class="section-alias" aria-hidden="true"></span>
-      <div class="eyebrow">08 / Why programming?</div>
+      <div class="eyebrow">08 / From Language Models to AI</div>
       <div class="section-head">
         <h2>Language and Intelligence</h2>
         <p>
-          Code is text, but it has two especially useful properties for
-          learning: lots of examples, and many tasks with a checkable result.
+          Apparently, understanding language requires a near general intelligence.  However, it is apparently not sufficient for it.
         </p>
       </div>
-      <div class="two-col programming-reasons">
+      <div class="two-col language-layout">
+        <div id="language-commentary">
+          <p>Now, it seems turns out that there is enough information about the world and representations of</p>
+        </div>
+        <div class="programming-reasons">
         <article>
-          <span class="micro">01 / Data</span>
-          <h3>A lot of people have written a lot of code.</h3>
-          <p>
-            Repositories, documentation, examples, and tests provide material
-            to learn from. Common operations appear in many forms: search,
-            parsing, iteration, state updates. Training on code gives the
-            model a useful starting point for new programming tasks.
-          </p>
-        </article>
-        <article>
-          <span class="micro">02 / Feedback</span>
-          <h3>We can run it and check.</h3>
-          <p>
-            Does it compile? Does the test pass? Did it produce the expected
-            output? Many programming tasks give us a clear success or failure
-            signal. That makes it possible to evaluate candidates and use
-            results as feedback.
-          </p>
+          <span class="micro">01 / Linguistics</span>
+          <h3>The LLMs have some understanding of language.</h3>
           <p class="caption">
-            Passing tests establishes what those tests check; it does not
-            settle every question about the program.
+            However, just knowing about word distributions doesn't make you good at <b>conversation</b> (similar for humans).
           </p>
         </article>
+        <article>
+          <span class="micro">02 / Dynamics</span>
+          <h3>Converstation is a Dynamic System.</h3>
+          <p class="caption">
+            In order to participate in conversation, it must <b>react appropriately</b> (as hard as general intelligence).
+          </p>
+        </article>
+        <article>
+          <span class="micro">03 / Reinforcement</span>
+          <h3>We judge the model's ability to follow instruction</h3>
+          <p class="caption"> Grading is easy (specialists aren't required for initialization), and it trains the models to recognize human <em>intent</em>.
+          </p>
+        </article>
+        </div>
       </div>
-      <div class="programming-payoff">
+      <!-- <div class="programming-payoff">
         <h3>But a plausible continuation is only a starting point.</h3>
         <p>
           We want the model to follow our request, notice when an attempt
@@ -787,10 +790,10 @@
       <div class="sources">
         <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Codex · code training and executable
           evaluation</a>
-      </div>
+      </div> -->
     </section>
 
-    <section id="post-training" data-name="From continuation to useful behavior">
+    <!-- <section id="post-training" data-name="From continuation to useful behavior">
       <div class="eyebrow">09 / Learning how to respond</div>
       <div class="section-head">
         <h2>From predicting text<br />to following a task</h2>
@@ -858,20 +861,18 @@
         <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">DPO · learning from preferences</a>
         <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct · actions and observations</a>
       </div>
-    </section>
+    </section> -->
 
     <section id="section-3" class="dark section-divider" data-name="Section 3 · A history of LLMs in practice">
       <div class="eyebrow">Section 3</div>
       <h2>The trajectory of AI<br />in programming</h2>
     </section>
-    <section id="engineering" data-name="Specialist NLP: the engineering burden">
-      <div class="eyebrow">10 / In the beginning</div>
+    <section id="engineering" data-name="Specialist models">
+      <div class="eyebrow">10 / Specialist models</div>
       <div class="section-head">
-        <h2>Building applications<br />with specialist models</h2>
+        <h2>Specialist models</h2>
         <p>
-          For me, this started with specialist NLP models. Extracting
-          information from a sentence was already useful. Deciding what the
-          application should do with it was still our job.
+          By the late 2010s, we had models for individual language tasks. Applications connected them with retrieval and rules.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -885,50 +886,46 @@
           <span class="stage-date">My experience: 2026</span>Useful work
         </li>
       </ol>
-      <div class="pipeline">
+
+      <div class="two-col era-reflection specialist-columns">
         <div>
-          <span>Question</span>
-          <p>What does the user need?</p>
+          <h3>Extractive question answering</h3>
+          <p>Retrieve a relevant paragraph, then select an answer span. Retrieval and extraction both had to work.</p>
+          <figure class="specialist-demo qa-demo" aria-label="Extractive QA example: the answer is selected from a retrieved paragraph">
+            <div class="demo-label">Question</div>
+            <p class="qa-question">When does the office close?</p>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="qa-context">
+              <div class="demo-label">Retrieved paragraph</div>
+              <p>The office opens at 09:00 and closes at <mark>17:00</mark> on weekdays.</p>
+            </div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="qa-answer"><span class="demo-label">Selected span</span><strong>17:00</strong></div>
+            <figcaption>The answer is part of the source text.</figcaption>
+          </figure>
         </div>
-        <b>→</b>
-        <div class="emphasis">
-          <span>Information retrieval</span>
-          <p>Find the relevant text.</p>
-        </div>
-        <b>→</b>
         <div>
-          <span>Extractive reader</span>
-          <p>Select the answer span.</p>
-        </div>
-        <b>→</b>
-        <div>
-          <span>Application</span>
-          <p>Decide what to do with it.</p>
+          <h3>State-machine chatbots</h3>
+          <p>Classify intent, extract entities, then follow a state machine. Each new scenario added rules to maintain.</p>
+          <figure class="specialist-demo chatbot-demo" aria-label="Booking chatbot: extract book_table intent and two people; a missing date selects ASK_DATE, which asks what day to book">
+            <div class="chatbot-message">“Book a table for two.”</div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="chatbot-nlu">
+              <div><span class="demo-label">Intent</span><code>book_table</code></div>
+              <div><span class="demo-label">Entities</span><span>people: 2 · date: —</span></div>
+            </div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="chatbot-rule"><span>Date missing</span><span aria-hidden="true">→</span><strong>ASK_DATE</strong></div>
+            <div class="demo-arrow" aria-hidden="true">↓</div>
+            <div class="chatbot-message chatbot-reply">“What day would you like to book?”</div>
+            <ol class="chatbot-states" aria-label="Dialogue states">
+              <li>WAITING</li><li class="current" aria-current="step">ASK_DATE</li><li>CONFIRM</li><li>DONE</li>
+            </ol>
+            <figcaption>Application code chooses the next state and response.</figcaption>
+          </figure>
         </div>
       </div>
 
-      <div class="two-col era-reflection">
-        <div>
-          <h3>“Get the paragraph with the answer.”</h3>
-          <p>
-            Given a question and a relevant paragraph, a model such as BERT
-            could select the answer. We still had to find that paragraph.
-            Retrieval was a separate part of the application.
-          </p>
-        </div>
-        <div>
-          <h3>Maintaining the application</h3>
-          <p>
-            Three or four specialist models, a chatbot state machine,
-            deployment, monitoring, maintenance. Even a good model could leave
-            us with a product that was too much work to keep alive.
-          </p>
-        </div>
-      </div>
-      <div class="bottom-note">
-        That was my starting point: a lot of engineering on behalf of the
-        models. Then the completion APIs arrived.
-      </div>
       <div class="sources">
         <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT · extractive question
           answering</a>
@@ -938,11 +935,9 @@
     <section id="interfaces" data-name="Completions, chat, and multimodality">
       <div class="eyebrow">11 / The interface changes</div>
       <div class="section-head">
-        <h2>Completion and<br />conversation APIs</h2>
+        <h2>Completions and chat</h2>
         <p>
-          The early API asked for a piece of text to continue. Conversations
-          became a central use case, and the models and interfaces adapted
-          around them.
+          A prompt was a string to continue. Chat added messages and roles; images and audio expanded the inputs and outputs.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -956,58 +951,10 @@
           <span class="stage-date">My experience: 2026</span>Useful work
         </li>
       </ol>
-      <div class="api-chronology">
-        <h3>OpenAI API milestones</h3>
-        <p class="caption">
-          Approximate release chronology. These interfaces overlap; a new one
-          does not immediately replace the others.
-        </p>
-        <ol class="api-dates" aria-label="API release timeline">
-          <li>
-            <time datetime="2020-06">Jun 2020</time><strong>Completions</strong><span>Text in, continuation out.</span>
-          </li>
-          <li>
-            <time datetime="2023-03">Mar
-              2023</time><strong>Chat &amp; Whisper</strong><span>Conversation messages and speech transcription.</span>
-          </li>
-          <li>
-            <time datetime="2023-06">Jun
-              2023</time><strong>Function calling</strong><span>Request an action with structured arguments.</span>
-          </li>
-          <li>
-            <time datetime="2023-11">Nov
-              2023</time><strong>Vision, speech, Assistants</strong><span>Image input, text-to-speech, and managed threads.</span>
-          </li>
-          <li>
-            <time datetime="2024-08">Aug
-              2024</time><strong>Structured Outputs</strong><span>Constrain outputs to a supported schema.</span>
-          </li>
-          <li>
-            <time datetime="2024-10">Oct
-              2024</time><strong>Realtime beta</strong><span>Low-latency speech interaction.</span>
-          </li>
-          <li>
-            <time datetime="2025-03">Mar
-              2025</time><strong>Responses &amp; Agents SDK</strong><span>Tool execution loops, state, and built-in tools.</span>
-          </li>
-        </ol>
-        <p class="timeline-personal">
-          <strong>My experience, around March 2026:</strong> I tried coding
-          agents again and noticed they were actually helpful. This was a
-          gradual change in usefulness, not another API launch.
-        </p>
-        <div class="sources">
-          <a href="https://openai.com/index/openai-api/" target="_blank" rel="noopener">2020 API</a><a
-            href="https://openai.com/index/introducing-chatgpt-and-whisper-apis/" target="_blank" rel="noopener">Chat
-            &amp; Whisper</a><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank"
-            rel="noopener">Function calling</a><a href="https://developers.openai.com/api/docs/changelog"
-            target="_blank" rel="noopener">2023–2025 release dates</a>
-        </div>
-      </div>
       <div class="evolution-cards">
         <article>
           <span class="micro">Completions</span>
-          <h3>Provide the beginning.</h3>
+          <h3>Text completion</h3>
           <div class="api-example">
             <span>Prompt</span>
             <p>A long, long time ago,</p>
@@ -1015,13 +962,12 @@
             <p>in a galaxy far, far away.</p>
           </div>
           <p>
-            We assembled instructions, examples, and conversation turns into
-            one string.
+            Instructions, examples, and conversation history went into one string.
           </p>
         </article>
         <article>
           <span class="micro">Chat Completions</span>
-          <h3>Send the conversation.</h3>
+          <h3>Conversation</h3>
           <div class="api-example">
             <span>Instructions</span>
             <p>Answer for the property manager.</p>
@@ -1029,13 +975,12 @@
             <p>When is the office open?</p>
           </div>
           <p>
-            Messages and roles gave conversation a structure.
-            Instruction-following models made the replies more useful.
+            Messages separated instructions from conversation history.
           </p>
         </article>
         <article>
           <span class="micro">Vision & speech</span>
-          <h3>Work beyond typed text.</h3>
+          <h3>Images and audio</h3>
           <div class="api-example">
             <span>Image input</span>
             <p>A photograph of the problem.</p>
@@ -1043,14 +988,9 @@
             <p>Transcribe a request or speak the reply.</p>
           </div>
           <p>
-            More kinds of input and output became available. The application
-            still had to decide what happened next.
+            Applications could accept images, transcribe speech, and speak replies.
           </p>
         </article>
-      </div>
-      <div class="bottom-note">
-        A better conversation was useful. For our application, the next step
-        was a response that software could act on.
       </div>
       <div class="sources">
         <a href="https://developers.openai.com/api/docs/guides/migrate-to-responses" target="_blank" rel="noopener">Chat
@@ -1063,11 +1003,9 @@
     <section id="structured-actions" data-name="A property-manager chatbot: from JSON to tools">
       <div class="eyebrow">12 / One model, several jobs</div>
       <div class="section-head">
-        <h2>Structured outputs<br />in a chatbot</h2>
+        <h2>Structured outputs</h2>
         <p>
-          Our property-manager chatbot needed to answer questions, handle
-          maintenance, and route lease renewals. One model could choose an
-          output shape for each job.
+          Our property-manager chatbot answered questions and routed maintenance and renewal requests.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -1083,10 +1021,9 @@
       </ol>
       <div class="two-col property-story">
         <div>
-          <h3>Selecting an application action</h3>
+          <h3>Request routing</h3>
           <p>
-            The prompt supplied apartment information, examples, and output
-            formats for search, maintenance, renewal, or a plain-text reply.
+            The prompt supplied apartment information and output formats for each request type.
           </p>
           <div class="example">
             <div class="micro">Tenant</div>
@@ -1100,40 +1037,32 @@
 }</pre>
           </div>
           <p class="caption">
-            Illustrative result for the original project. The application
-            creates the request and returns a link.
+            Example output. The application creates the request and returns a link.
           </p>
         </div>
         <div class="integration-steps">
           <article>
             <span class="micro">Prompted JSON</span>
-            <h3>Useful, but fragile.</h3>
+            <h3>JSON parsing</h3>
             <p>
-              One call could classify the request and extract its details. We
-              still had to parse, validate, repair, and retry the output.
+              One call classified the request and extracted its details. We handled parsing, validation, and retries.
             </p>
           </article>
           <article>
             <span class="micro">Function calling</span>
-            <h3>An explicit request for an action.</h3>
+            <h3>Tool calls</h3>
             <p>
-              The model names a tool and supplies arguments. Our application
-              executes it and sends the result back.
+              The model names a tool and supplies arguments. The application runs it and returns the result.
             </p>
           </article>
           <article>
             <span class="micro">Structured Outputs</span>
-            <h3>Enforcing an output schema</h3>
+            <h3>Schema constraints</h3>
             <p>
-              A supported schema gives us predictable fields and types. The
-              application still checks the decision and handles failures.
+              A schema constrains fields and types. The application checks the decision and handles failures.
             </p>
           </article>
         </div>
-      </div>
-      <div class="bottom-note">
-        The missing piece was orchestration: after search, or after creating a
-        request, who decides which call comes next?
       </div>
       <div class="sources">
         <a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener">Function
@@ -1145,11 +1074,9 @@
     <section id="agents" data-name="Responses and the agent loop">
       <div class="eyebrow">13 / Orchestration becomes explicit</div>
       <div class="section-head">
-        <h2>Fixed workflows<br />and agent loops</h2>
+        <h2>Workflows and agent loops</h2>
         <p>
-          Our first chatbot followed routes we wrote in code. Now put the
-          task, available tools, and their results in the context: the model
-          can choose what to do next. This is the controller idea in practice.
+          A fixed workflow follows routes written in code. In an agent loop, the model selects a tool; the runtime executes it and returns the result.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -1165,7 +1092,7 @@
       </ol>
       <div class="systems-grid">
         <figure>
-          <figcaption>Application chooses the route</figcaption>
+          <figcaption>Fixed workflow</figcaption>
           <div class="workflow">
             <div class="node">Input classification</div>
             <div class="branches">
@@ -1182,33 +1109,19 @@
             <div class="node">Check output → respond</div>
           </div>
           <p class="caption">
-            A fixed workflow, specified in application code.
+            Routes are specified in application code.
           </p>
         </figure>
         <figure>
-          <figcaption>Model chooses the next action</figcaption>
+          <figcaption>Agent loop</figcaption>
           <div id="agent-diagram"></div>
+          <p class="micro">Responses · tool calls and results</p>
           <p class="caption">
-            The runtime executes tools, returns results, and enforces limits.
+            The runtime executes tools and enforces limits.
           </p>
         </figure>
       </div>
 
-      <div class="response-callout">
-        <div>
-          <span class="micro">Responses & agent tooling</span>
-          <h3>Managing tool calls and context</h3>
-        </div>
-        <p>
-          Tool calls, tool results, conversation state, and built-in tools
-          become explicit parts of the interface. SDKs help organize execution
-          and tracing.
-        </p>
-      </div>
-      <p class="caption">
-        Chat Completions and Responses coexist. An agent loop is a control
-        pattern; it does not depend on one particular API name.
-      </p>
       <div class="sources">
         <a href="https://developers.openai.com/api/docs/guides/migrate-to-responses" target="_blank"
           rel="noopener">Responses and state</a><a href="https://developers.openai.com/api/docs/guides/function-calling"
@@ -1221,10 +1134,9 @@
     <section id="useful-work" data-name="When coding agents became useful to me">
       <div class="eyebrow">14 / Capabilities catch up</div>
       <div class="section-head">
-        <h2>Using coding agents<br />in practice</h2>
+        <h2>Coding agents in practice</h2>
         <p>
-          The loop alone was not enough. Improvements in the models, speed,
-          and cost made it practical for the development work I was doing.
+          By around March 2026, coding agents were useful for larger pieces of development work.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -1241,45 +1153,32 @@
           <span class="micro">My experience / around March 2026</span>
           <blockquote>“There was no big leap that I remember.”</blockquote>
           <p>
-            The improvements were incremental. When I tried the tools again, I
-            noticed I could give them a substantial piece of development work
-            and get useful results.
+            The change was gradual. When I tried the tools again, they could complete useful pieces of development work.
           </p>
         </div>
         <div class="integration-steps">
           <article>
             <span class="micro">A capable model</span>
-            <h3>Follow the task and use feedback.</h3>
+            <h3>Development tasks</h3>
             <p>
-              With instructions and a working development environment, I could
-              ask for a change, let the model run checks, and review the
-              result.
+              Give the model instructions and a working environment. Let it make changes and run checks, then review the result.
             </p>
           </article>
           <article>
             <span class="micro">Progressive disclosure</span>
-            <h3>Load details when they matter.</h3>
+            <h3>Context</h3>
             <p>
-              Start with general guidance. Bring in tools, skills, and
-              task-specific instructions as the work calls for them.
+              Start with general guidance. Add tools, skills, and task-specific details as needed.
             </p>
           </article>
           <article>
             <span class="micro">The next engineering problems</span>
-            <h3>Coordinate the work.</h3>
+            <h3>Coordination</h3>
             <p>
-              Several agents introduce concurrency, shared state, progress
-              tracking, and questions about which context should continue.
+              Several agents need coordination, shared state, and progress tracking.
             </p>
           </article>
         </div>
-      </div>
-      <div class="ecosystem-note">
-        <strong>It is still a mess of competing interfaces.</strong> Chat
-        Completions, Responses, realtime APIs, MCP, plugins, skills, SDKs. The
-        names and conventions keep changing. What has become useful to me is
-        more concrete: an instruction-following model running in a loop, with
-        a well-designed environment to work in.
       </div>
     </section>
 

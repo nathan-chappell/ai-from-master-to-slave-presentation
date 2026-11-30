@@ -31,6 +31,8 @@ Universal approximation starts with a uniform ε-band. The second tab shows the 
 
 Select ELIZA in the history timeline to try ten local regex/substitution rules and inspect the matched rule. The computation section demonstrates a two-state controller using an affine map, ReLU, and a linear readout; its animated two-state diagram is connected to a read/write tape. Next highlights input encoding, ReLU selection, and output decoding, then writes the cell, moves the head, and feeds the new state and tape bit into the next transition. State and the current tape cell are editable, Reset cancels an active step, and reduced motion completes each transition immediately. The matrix/table example and stack-encoding explanation come first, followed by one illustration combining the FSM, tape, live vectors, base-4 stack values, and their ℝ² trace. Tape exploration controls operate on the same machine state. These explainers live in `src/explainers.ts`.
 
+The specialist-model section shows an extractive-QA example with a highlighted source span and a booking chatbot driven by intent, entities, and dialogue state. Dates remain in the evolution rail; the duplicate API milestones block and closing commentary have been removed.
+
 Author equations with `data-tex` on a `div` (display) or `span` (inline). `src/math.ts` renders these with KaTeX and accessible MathML.
 
 ```sh
