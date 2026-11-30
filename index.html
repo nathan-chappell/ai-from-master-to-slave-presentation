@@ -749,7 +749,7 @@
       <div class="section-head">
         <h2>Language and Intelligence</h2>
         <p>
-          Apparently, understanding language requires a near general intelligence.  However, it is apparently not sufficient for it.
+          Apparently, understanding language requires a near general intelligence, however, it does not seem sufficient for it.
         </p>
       </div>
       <div class="two-col language-layout">
@@ -910,13 +910,13 @@
             </div>
             <div class="demo-arrow" aria-hidden="true">↓</div>
             <div class="qa-answer"><span class="demo-label">Selected span</span><strong>17:00</strong></div>
-            <figcaption>The answer is part of the source text.</figcaption>
           </figure>
         </div>
         <div>
           <h3>State-machine chatbots</h3>
           <p>Classify intent, extract entities, then follow a state machine. Each new scenario added rules to maintain.</p>
           <figure class="specialist-demo chatbot-demo" aria-label="Booking chatbot: extract book_table intent and two people; a missing date selects ASK_DATE, which asks what day to book">
+            <div class="demo-label">User</div>
             <div class="chatbot-message">“Book a table for two.”</div>
             <div class="demo-arrow" aria-hidden="true">↓</div>
             <div class="chatbot-nlu">
@@ -946,7 +946,7 @@
       <div class="section-head">
         <h2>Completions and chat</h2>
         <p>
-          A prompt was a string to continue. Chat added messages and roles; images and audio expanded the inputs and outputs.
+          As language models became more capable their fate became more clear.  Accordingly, the APIs and models themselves started fitting to the desired use case.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -963,7 +963,6 @@
       <div class="evolution-cards">
         <article>
           <span class="micro">Completions</span>
-          <h3>Text completion</h3>
           <div class="api-example">
             <span>Prompt</span>
             <p>A long, long time ago,</p>
@@ -971,33 +970,32 @@
             <p>in a galaxy far, far away.</p>
           </div>
           <p>
-            Instructions, examples, and conversation history went into one string.
+            <b>Low-level</b> use of language models
           </p>
         </article>
         <article>
           <span class="micro">Chat Completions</span>
-          <h3>Conversation</h3>
-          <div class="api-example">
-            <span>Instructions</span>
-            <p>Answer for the property manager.</p>
+          <div class="api-example" style="border: solid 2px gray; border-radius: 4px;">
+            <span>Prompt</span>
+            <p style="font-size: .8em"><b>Instructions:</b> Answer for the property manager.<br />
+            <b>Conversation History:</b><br />User: Hello<br />Assistant: Hello, how can I help you?</p>
             <span>User message</span>
             <p>When is the office open?</p>
           </div>
           <p>
-            Messages separated instructions from conversation history.
+            <b>Higher-level</b> use of language models
           </p>
         </article>
         <article>
           <span class="micro">Vision & speech</span>
-          <h3>Images and audio</h3>
           <div class="api-example">
-            <span>Image input</span>
-            <p>A photograph of the problem.</p>
+            <span>Prompt</span>
+            <p>[Images, text content, conversation...]</p>
             <span>Audio interfaces</span>
-            <p>Transcribe a request or speak the reply.</p>
+            <p>Transcribe a request, speak the reply, or generate an image.</p>
           </div>
           <p>
-            Applications could accept images, transcribe speech, and speak replies.
+            Additional <b>modalities</b> push capabilities forward.
           </p>
         </article>
       </div>
@@ -1014,7 +1012,7 @@
       <div class="section-head">
         <h2>Structured outputs</h2>
         <p>
-          Our property-manager chatbot answered questions and routed maintenance and renewal requests.
+          Being able to make guarantees on the model output became necessary for deeper integration into existing systems.
         </p>
       </div>
       <ol class="evolution-rail" aria-label="The practical progression">
@@ -1030,9 +1028,9 @@
       </ol>
       <div class="two-col property-story">
         <div>
-          <h3>Request routing</h3>
+          <h3>The <em>BFG (noob-tube)</em> of NLP</h3>
           <p>
-            The prompt supplied apartment information and output formats for each request type.
+            When we ask the model to output different fields of a JSON based off the input text, we are effectively solving multiple (possibly not independent) NLP tasks at once.
           </p>
           <div class="example">
             <div class="micro">Tenant</div>
@@ -1045,30 +1043,24 @@
   "priority": "medium"
 }</pre>
           </div>
-          <p class="caption">
-            Example output. The application creates the request and returns a link.
-          </p>
         </div>
         <div class="integration-steps">
           <article>
-            <span class="micro">Prompted JSON</span>
-            <h3>JSON parsing</h3>
+            <span class="micro">Asking for JSON nicely</span>
             <p>
-              One call classified the request and extracted its details. We handled parsing, validation, and retries.
+              We prompt the model to output JSON, then try to parse it (hilarity ensues)
             </p>
           </article>
           <article>
             <span class="micro">Function calling</span>
-            <h3>Tool calls</h3>
             <p>
-              The model names a tool and supplies arguments. The application runs it and returns the result.
+              A common format for providing different "functions" to the model becomes widespread, first capabilities to <em>force JSON output</em>
             </p>
           </article>
           <article>
             <span class="micro">Structured Outputs</span>
-            <h3>Schema constraints</h3>
             <p>
-              A schema constrains fields and types. The application checks the decision and handles failures.
+              We can provide a (recursive) JSON schema, or other grammar described with <a href="https://github.com/lark-parser/lark#fruit-flies-like-bananas">Lark</a> and the model is guaranteed to generate conforming output.
             </p>
           </article>
         </div>
@@ -1102,23 +1094,34 @@
       <div class="systems-grid">
         <figure>
           <figcaption>Fixed workflow</figcaption>
-          <div class="workflow">
-            <div class="node">Input classification</div>
-            <div class="branches">
-              <div>
-                <b>Maintenance</b><span>Extract details<br />Prepare form</span>
-              </div>
-              <div>
-                <b>Renewal</b><span>Escalate<br />to a person</span>
-              </div>
-              <div>
-                <b>Information</b><span>Search<br />Generate answer</span>
-              </div>
-            </div>
-            <div class="node">Check output → respond</div>
+          <div class="workflow-dag">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-labelledby="workflow-dag-title workflow-dag-desc">
+              <title id="workflow-dag-title">Application-defined workflow DAG</title>
+              <desc id="workflow-dag-desc">Input classification branches into maintenance, renewal, and information chains. Maintenance extracts details then prepares a form. Renewal looks up the lease then escalates to a person. Information searches documents then generates an answer. All paths join at checking the output and responding. Arrows point forward only.</desc>
+              <defs><marker id="workflow-dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08776b"/></marker></defs>
+              <g class="workflow-dag-edges" fill="none" stroke="#08776b" stroke-width="1.5" marker-end="url(#workflow-dag-arrow)">
+                <path d="M240 46V68H76V92"/>
+                <path d="M240 46V92"/>
+                <path d="M240 46V68H404V92"/>
+                <path d="M76 142V190"/>
+                <path d="M240 142V190"/>
+                <path d="M404 142V190"/>
+                <path d="M76 228V260H216V292"/>
+                <path d="M240 228V292"/>
+                <path d="M404 228V260H264V292"/>
+              </g>
+              <g class="workflow-dag-node shared"><rect x="151" y="10" width="178" height="36" rx="5"/><text x="240" y="33">Input classification</text></g>
+              <g class="workflow-dag-node"><rect x="4" y="92" width="144" height="50" rx="5"/><text class="workflow-dag-route" x="76" y="111">Maintenance</text><text x="76" y="131">Extract details</text></g>
+              <g class="workflow-dag-node"><rect x="4" y="190" width="144" height="38" rx="5"/><text x="76" y="214">Prepare form</text></g>
+              <g class="workflow-dag-node"><rect x="168" y="92" width="144" height="50" rx="5"/><text class="workflow-dag-route" x="240" y="111">Renewal</text><text x="240" y="131">Look up lease</text></g>
+              <g class="workflow-dag-node"><rect x="168" y="190" width="144" height="38" rx="5"/><text x="240" y="214">Escalate to person</text></g>
+              <g class="workflow-dag-node"><rect x="332" y="92" width="144" height="50" rx="5"/><text class="workflow-dag-route" x="404" y="111">Information</text><text x="404" y="131">Search documents</text></g>
+              <g class="workflow-dag-node"><rect x="332" y="190" width="144" height="38" rx="5"/><text x="404" y="214">Generate answer</text></g>
+              <g class="workflow-dag-node shared"><rect x="139" y="292" width="202" height="38" rx="5"/><text x="240" y="316">Check output / respond</text></g>
+            </svg>
           </div>
           <p class="caption">
-            Routes are specified in application code.
+            Task-specific chains and joins, written in application code.
           </p>
         </figure>
         <figure>

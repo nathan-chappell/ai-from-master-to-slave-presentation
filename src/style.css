@@ -839,53 +839,30 @@ blockquote cite {
   margin: 0;
   min-width: 0;
 }
-.workflow {
-  padding: 8px 0;
-}
-.node {
-  border: 1px solid #92aa9b;
-  padding: 14px;
-  text-align: center;
-  font: 14px var(--mono);
-  background: #edf1f4;
-}
-.branches {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  padding: 28px 0;
-  position: relative;
-}
-.branches > div {
-  border-block: 1px solid var(--line);
-  padding: 15px 7px;
-  text-align: center;
-  font-size: 14px;
-  position: relative;
-}
-.branches > div:before,
-.branches > div:after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  height: 29px;
-  background: #92aa9b;
-}
-.branches > div:before {
-  top: -29px;
-}
-.branches > div:after {
-  bottom: -29px;
-}
-.branches b {
-  font-weight: 600;
+.workflow-dag svg {
   display: block;
-  margin-bottom: 10px;
+  width: 100%;
+  height: 300px;
 }
-.branches span {
-  font-size: 13px;
-  color: var(--muted);
+.workflow-dag-node rect {
+  fill: #f8fafb;
+  stroke: #a2b6bd;
+}
+.workflow-dag-node.shared rect {
+  fill: #e8f2ed;
+  stroke: #80a99c;
+}
+.workflow-dag-node text {
+  text-anchor: middle;
+  fill: var(--ink);
+  font: 13px var(--mono);
+}
+.workflow-dag-node .workflow-dag-route {
+  fill: var(--teal);
+  font-size: 10px;
+}
+@media (max-width: 700px) {
+  .workflow-dag svg { height: auto; }
 }
 #agent-diagram svg {
   width: 100%;
@@ -2034,7 +2011,7 @@ blockquote {
 .api-example {
   background: #e8eef3;
   padding: 18px 20px;
-  min-height: 190px;
+  min-height: 260px;
 }
 .api-example > span {
   font: 10px var(--mono);
