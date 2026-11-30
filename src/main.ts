@@ -66,6 +66,15 @@ const svg = (body: string, view = "0 0 1100 370", label = "Diagram") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="${label}">${body}</svg>`;
 const sections = $$("main>section"),
   reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const slideNumber = (index: number) => String(index).padStart(2, "0");
+sections.forEach((section, index) => {
+  const eyebrow = section.querySelector<HTMLElement>(":scope > .eyebrow");
+  if (eyebrow)
+    eyebrow.textContent = eyebrow.textContent!.replace(
+      /^\d+ \/ /,
+      `${slideNumber(index)} / `,
+    );
+});
 let active = 0,
   scrollFrame = 0;
 let pendingTarget: number | null = null;
@@ -86,7 +95,7 @@ function updatePosition() {
   scrollFrame = 0;
   active = currentSection();
   $("#position").textContent =
-    String(active).padStart(2, "0") + " / " + sections[active].dataset.name;
+    slideNumber(active) + " / " + sections[active].dataset.name;
   $("#previous").disabled = active === 0;
   $("#next").disabled = active === sections.length - 1;
   $("#progress").style.transform =
@@ -164,7 +173,7 @@ addEventListener(
 $("#menu-list").innerHTML = sections
   .map(
     (s, i) =>
-      `<a href="#${s.id}"><span>${String(i).padStart(2, "0")}</span>${s.dataset.name}</a>`,
+      `<a href="#${s.id}"><span>${slideNumber(i)}</span>${s.dataset.name}</a>`,
   )
   .join("");
 $("#contents").onclick = () => $("#menu").showModal();

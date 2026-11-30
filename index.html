@@ -24,12 +24,12 @@
     <section id="start" class="cover dark" data-name="Introduction">
       <div class="eyebrow">Nathan Chappell / Protostar Labs / Osijek</div>
       <h1>AI: from Master to <em>Slave.</em></h1>
-      <h3>Expensive servants or obedient overloards?</h3>
+      <h3>Expensive servants or obedient overlords?</h3>
       <div class="cover-bottom">
         <div></div>
         <ol class="route">
           <li><span>01</span> The program of mathematical perfection</li>
-          <li><span>02</span> The computational power of Nerual Networks</li>
+          <li><span>02</span> The computational power of Neural Networks</li>
           <li><span>03</span> A history of LLMs in practice</li>
         </ol>
       </div>
@@ -66,7 +66,7 @@
           <h3>Frege, Russell & Whitehead</h3>
           <p>
             Symbolization of logic was a huge success in the program.
-            Russell's paradox was a concerning setback, and forshadowed math's
+            Russell's paradox was a concerning setback, and foreshadowed math's
             eventual domination of logic...
           </p>
           <div class="math small"
@@ -76,7 +76,7 @@
           <span class="date">1931</span>
           <h3>Gödel</h3>
           <p>
-            Second thing first: he proved that no proof of mathematic's
+            Second thing first: he proved that no proof of mathematics’
             consistency could exist.<br />
               First thing second: he proves that no matter what there will be
               statements which can be proven neither true nor false.
@@ -232,11 +232,11 @@
     </section>
 
     <section id="approximation" data-name="Sigmoids & universal approximation">
-      <div class="eyebrow">05 / Computational power</div>
+      <div class="eyebrow">06 / Computational power</div>
       <div class="section-head">
         <h2>Universal approximation</h2>
         <p>
-          Why invest so much time, money, and effort in neural networks? W can
+          Why invest so much time, money, and effort in neural networks? We can
           ask:
           <b>what functions can this network architecture represent?</b>
         </p>
@@ -246,7 +246,7 @@
           <div class="approx-copy" data-step="band">
             <span class="micro">1 / Function distance</span>
             <p>
-              To formalize the notion of approximation, one way consider the
+              To formalize the notion of approximation, one way to consider the
               distance between two functions is to simply consider the maximal
               disagreement in values - we consider a compact domain
               <span data-tex="D"></span>.
@@ -294,8 +294,8 @@
                     data-tex="\mathcal{N} = {\sum_i w_i^1 \sigma(w_i^0 \cdot x + b_i): w_i^0, w_i^1, b_i \in R}"
                   ></span>.<br />
                   For every
-                <span data-tex="f\in C([0,1]^d)"></span> and every
-                <span data-tex="\varepsilon&gt;0"></span>, there exist an
+                <span data-tex="f\in C([0,1])"></span> and every
+                <span data-tex="\varepsilon&gt;0"></span>, there exists an
                 <span data-tex="N \in \mathcal{N}"></span>
                 such that
               </p>
@@ -465,7 +465,7 @@
     </section>
 
     <section id="computation" data-name="Recurrent computation">
-      <div class="eyebrow">06 / Computational power</div>
+      <div class="eyebrow">07 / Computational power</div>
       <div class="section-head">
         <h2>Neural Networks as General Computers</h2>
         <p>
@@ -485,7 +485,7 @@
           <div class="math" data-tex="z=(s_A,s_B,u_0,u_1)^T"></div>
           <p>
             Each hidden unit identifies one state–symbol pair and selects the
-            corresponding <span style="font-weight: bold;">transition:</bold>
+            corresponding <span style="font-weight: bold;">transition:</span>
           </p>
           <table class="machine-table">
             <thead>
@@ -671,7 +671,7 @@
     </section>
 
     <section id="language-models" data-name="Language models: context to probabilities">
-      <div class="eyebrow">07 / From networks to language models</div>
+      <div class="eyebrow">08 / From networks to language models</div>
       <div class="section-head">
         <h2>Language Models</h2>
         <p>
@@ -686,10 +686,13 @@
           </p>
           <div class="math small" data-tex="p(x_{n+1} | \boldsymbol{x_n}) = f(\boldsymbol{x_n})"></div>
           <p>
-            A common practice is to use a (recurrent) neural network <span data-tex="N"></span>, which takes a hidden-state and encoding of the input token, and returns a new hidden state and a logit for each token.
+            A common practice is to use a (recurrent) neural network <span data-tex="N"></span>, which takes a hidden state and an encoding of the input token, and returns a new hidden state and a logit for each token.
           </p>
-          <div data-tex="N: H\times\{0,1\}^{|T|} \to H\times \mathbb{R}^{|T|}\;\;\;\; \mathrm{ let }\; \hat N: H\times\{0,1\}^{|T|} \to \mathbb{R}^{|T|} = \pi_T \circ N "></div>
-            Note that we can interpret the vector of arbitrary values as a probability distrbution with the <a href="https://en.wikipedia.org/wiki/Softmax_function">softmax</a> function.</p>
+          <div data-tex="N: H\times\{0,1\}^{|T|} \to H\times \mathbb{R}^{|T|}"></div>
+          <p>
+            For simplicity, <span data-tex="\hat N(\boldsymbol{x_n})"></span> denotes the logits with the hidden state left implicit.
+            We turn these values into a probability distribution with the <a href="https://en.wikipedia.org/wiki/Softmax_function">softmax</a> function.
+          </p>
           <div class="math small" data-tex="p(x_{n+1} = t_i | \boldsymbol{x_n}) = \operatorname{softmax}\left(\hat N(\boldsymbol{x_n})\right)_i = \frac{e^{\hat N(\boldsymbol{x_n})_i}}{\sum_j e^{\hat N(\boldsymbol{x_n})_j}}"></div>
           <!-- <div class="math small" data-tex="p_i=\operatorname{softmax}(z)_i=\frac{e^{z_i}}{\sum_j e^{z_j}}"></div> -->
           <p>This procedure is applied sequentially to input tokens to generate the hidden state to start generating, and as each token is generated.</p>
@@ -743,9 +746,9 @@
       </div>
     </section>
 
-    <section id="language" data-name="Why programming?">
+    <section id="language" data-name="Language and Intelligence">
       <span id="programming" class="section-alias" aria-hidden="true"></span>
-      <div class="eyebrow">08 / From Language Models to AI</div>
+      <div class="eyebrow">09 / From Language Models to AI</div>
       <div class="section-head">
         <h2>Language and Intelligence</h2>
         <p>
@@ -754,7 +757,12 @@
       </div>
       <div class="two-col language-layout">
         <div id="language-commentary">
-          <p>Now, it seems turns out that there is enough information about the world and representations of</p>
+            <p>
+              In order to improve at their training objectives, neural networks pack very complex and deep features of a language into their weights.
+            </p>
+            <p>
+              <b>Question:</b> under what circumstances is the ability to <em>use words</em> indistinguishable from intelligence?
+            </p>
         </div>
         <div class="programming-reasons">
         <article>
@@ -766,14 +774,14 @@
         </article>
         <article>
           <span class="micro">02 / Dynamics</span>
-          <h3>Converstation is a Dynamic System.</h3>
+          <h3>Conversation is a Dynamic System.</h3>
           <p class="caption">
             In order to participate in conversation, it must <b>react appropriately</b> (as hard as general intelligence).
           </p>
         </article>
         <article>
           <span class="micro">03 / Reinforcement</span>
-          <h3>We judge the model's ability to follow instruction</h3>
+          <h3>We judge the model's ability to follow instructions</h3>
           <p class="caption"> Grading is easy (specialists aren't required for initialization), and it trains the models to recognize human <em>intent</em>.
           </p>
         </article>
@@ -865,10 +873,10 @@
 
     <section id="section-3" class="dark section-divider" data-name="Section 3 · A history of LLMs in practice">
       <div class="eyebrow">Section 3</div>
-      <h2>The trajectory of AI<br />in programming</h2>
+      <h2>A history of LLMs<br />in practice</h2>
     </section>
     <section id="engineering" data-name="Specialist models">
-      <div class="eyebrow">10 / Specialist models</div>
+      <div class="eyebrow">11 / Specialist models</div>
       <div class="section-head">
         <h2>Specialist models</h2>
         <p>
@@ -942,7 +950,7 @@
     </section>
 
     <section id="interfaces" data-name="Completions, chat, and multimodality">
-      <div class="eyebrow">11 / The interface changes</div>
+      <div class="eyebrow">12 / The interface changes</div>
       <div class="section-head">
         <h2>Completions and chat</h2>
         <p>
@@ -1007,8 +1015,8 @@
       </div>
     </section>
 
-    <section id="structured-actions" data-name="A property-manager chatbot: from JSON to tools">
-      <div class="eyebrow">12 / One model, several jobs</div>
+    <section id="structured-actions" data-name="Structured outputs">
+      <div class="eyebrow">13 / One model, several jobs</div>
       <div class="section-head">
         <h2>Structured outputs</h2>
         <p>
@@ -1054,7 +1062,7 @@
           <article>
             <span class="micro">Function calling</span>
             <p>
-              A common format for providing different "functions" to the model becomes widespread, first capabilities to <em>force JSON output</em>
+              A common format for providing different "functions" to the model becomes widespread. We start seeing capabilities to <em>force JSON output</em>.
             </p>
           </article>
           <article>
@@ -1072,8 +1080,8 @@
       </div>
     </section>
 
-    <section id="agents" data-name="Responses and the agent loop">
-      <div class="eyebrow">13 / Orchestration becomes explicit</div>
+    <section id="agents" data-name="Workflows and agent loops">
+      <div class="eyebrow">14 / Orchestration becomes explicit</div>
       <div class="section-head">
         <h2>Workflows and agent loops</h2>
         <p>
@@ -1129,7 +1137,7 @@
           <div id="agent-diagram"></div>
           <p class="micro">Responses · tool calls and results</p>
           <p class="caption">
-            The runtime executes loop, the application developer declares and implements tools.
+            The runtime executes the loop; the application developer declares and implements tools.
           </p>
         </figure>
       </div>
@@ -1143,8 +1151,8 @@
       </div>
     </section>
 
-    <section id="useful-work" data-name="When coding agents became useful to me">
-      <div class="eyebrow">14 / Horizon</div>
+    <section id="useful-work" data-name="Coding agents in practice">
+      <div class="eyebrow">15 / Horizon</div>
       <div class="section-head">
         <h2>Coding agents in practice</h2>
         <p>
@@ -1164,10 +1172,8 @@
         <div class="threshold-note">
           <span class="micro">My experience / around March 2026</span>
           <p>By around <em>March 2026</em>, even the skeptics were no longer able to deny the capabilities at the frontier.</p>
-          <p>
-            <blockquote style="font-size:1em">Models went from negligible to impressive <b>suddenly.</b></blockquote>
-            <blockquote style="font-size:1em">Models went from impressive to useful <b>incrementally.</b></blockquote>
-          </p>
+          <blockquote style="font-size:1em">Models went from negligible to impressive <b>suddenly.</b></blockquote>
+          <blockquote style="font-size:1em">Models went from impressive to useful <b>incrementally.</b></blockquote>
         </div>
         <div class="integration-steps">
           <article>
@@ -1196,7 +1202,7 @@
     </section>
 
     <section id="protostar" data-name="Protostar Labs">
-      <div class="eyebrow">15 / Protostar Labs</div>
+      <div class="eyebrow">16 / Protostar Labs</div>
       <div class="section-head">
         <h2>Cameras, electronics,<br />and onboard AI</h2>
         <p>
@@ -1253,7 +1259,7 @@
       </p>
     </section>
     <section id="protostar-projects" data-name="Protostar: projects and research">
-      <div class="eyebrow">16 / Projects and research</div>
+      <div class="eyebrow">17 / Projects and research</div>
       <div class="section-head">
         <h2>AI outside<br />the language-model setting</h2>
         <p>
@@ -1324,7 +1330,7 @@
     </section>
 
     <section id="ending" class="dark final-section" data-name="Finally working for me">
-      <div class="eyebrow">17 / From Master to Slave</div>
+      <div class="eyebrow">18 / From Master to Slave</div>
       <h2>Finally working for me.</h2>
       <div class="final-reflection">
         <p>

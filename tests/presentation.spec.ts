@@ -12,6 +12,19 @@ test("opens offline with rendered math and working data downloads", async ({
   page,
 }) => {
   await expect(page.locator("main > section")).toHaveCount(19);
+  const numbering = await page
+    .locator("main > section")
+    .evaluateAll((sections) =>
+      sections
+        .map((section, index) => ({
+          index,
+          text: section.querySelector(":scope > .eyebrow")?.textContent ?? "",
+        }))
+        .filter(({ text }) => /^\d+ \/ /.test(text)),
+    );
+  for (const { index, text } of numbering)
+    expect(text.slice(0, 2)).toBe(String(index).padStart(2, "0"));
+
   expect(await page.locator(".katex").count()).toBeGreaterThan(20);
   await expect(page.locator(".katex-error")).toHaveCount(0);
   const resources = await page.evaluate(() =>
@@ -436,7 +449,7 @@ test("language models introduce softmax before code and explain temperature as s
   page,
 }) => {
   await expect(
-    page.locator('main > section[data-name="Why programming?"]'),
+    page.locator('main > section[data-name="Language and Intelligence"]'),
   ).toHaveCount(1);
   await expect(
     page.locator("#language .programming-reasons article"),
